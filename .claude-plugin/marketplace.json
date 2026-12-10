@@ -12,7 +12,7 @@
     {
       "name": "skills-library",
       "source": "./",
-      "description": "The full curated library (95 skills across 9 buckets)."
+      "description": "The full curated library (100 skills across 9 buckets)."
     },
     {
       "name": "general",
@@ -42,7 +42,7 @@
     {
       "name": "agent-infrastructure",
       "source": "./plugins/agent-infrastructure",
-      "description": "Building and running agents: design patterns, orchestration, scheduling, memory. (14 skills)"
+      "description": "Building and running agents: design patterns, orchestration, scheduling, memory. (19 skills)"
     },
     {
       "name": "dev-operations",

@@ -59,8 +59,8 @@ Buckets are metadata, not folders — a skill can live in more than one.
 
 | Bucket | Skills | Status |
 |---|---:|---|
+| agent-infrastructure | 19 | active |
 | personal-assistant | 14 | active |
-| agent-infrastructure | 14 | active |
 | attorney-workflow | 13 | active |
 | dev-operations | 12 | active |
 | market-analysis | 11 | active |
@@ -68,25 +68,6 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | web-application | 9 | active |
 | software-architecture | 8 | active |
 | hedera | 5 | active |
-
-### personal-assistant (from Bari + Cowork, plus reviewed third-party)
-
-| Skill | Use it for |
-|---|---|
-| [`morning-brief`](skills/morning-brief/SKILL.md) | Daily start-of-day brief: calendar, filtered email signal, tasks |
-| [`evening-wrap`](skills/evening-wrap/SKILL.md) | End-of-workday wrap: tomorrow's calendar, honest review of today |
-| [`weekly-wrap`](skills/weekly-wrap/SKILL.md) | Friday synthesis of the week's logs: themes, time allocation |
-| [`memory-maintenance`](skills/memory-maintenance/SKILL.md) | Weekly distillation of raw logs into durable long-term memory |
-| [`assistant-heartbeat`](skills/assistant-heartbeat/SKILL.md) | Periodic rotating check (email/calendar/cron health) |
-| [`meeting-reminder`](skills/meeting-reminder/SKILL.md) | Deterministic no-LLM voice reminders 20 minutes before meetings |
-| [`morning-music-alarm`](skills/morning-music-alarm/SKILL.md) | Sonos wake-up music via curl-only SOAP |
-| [`daily-brief-export`](skills/daily-brief-export/SKILL.md) | Token-protected JSON endpoint exporting calendar/email/tasks |
-| [`internal-comms`](skills/internal-comms/SKILL.md) | Status reports, leadership updates, and newsletters in repeatable formats (Anthropic) |
-| [`time-ledger`](skills/time-ledger/SKILL.md) | Natural-language time tracking into user's own Notion DB |
-| [`privacy-mask`](skills/privacy-mask/SKILL.md) | PII/secret redaction in screenshots via OCR — ⚠ see manifest |
-| [`proactive-announce-policy`](skills/proactive-announce-policy/SKILL.md) | Deterministic voice/chat/silence announce routing with state-file dedup |
-| [`task-capture`](skills/task-capture/SKILL.md) | Parse chat task requests, post to task API, confirm, fallback |
-| [`vip-list-management`](skills/vip-list-management/SKILL.md) | VIP-senders file with manual tiers and protected auto-generated block |
 
 ### agent-infrastructure (third-party AAS + distilled first-party)
 
@@ -106,6 +87,30 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [`model-delegation`](skills/model-delegation/SKILL.md) | Two-dial task triage (model tier x effort): orchestrator assesses, delegates to cheapest capable tier, gates output via risk-tiered verify loop |
 | [`session-gate`](skills/session-gate/SKILL.md) | Enforcement layer: PreToolUse gate blocks edits until Phase-0 triage recorded; manifest injection, self-silencing nudge, audited log with non-compliance tracking — ⚠ see manifest |
 | [`begin-task`](skills/begin-task/SKILL.md) | Human-invoked Phase-0 ritual: dispatcher route, model-delegation triage, covenant check, gate record — the front door session-gate verifies |
+| [`build-mcp-server`](skills/build-mcp-server/SKILL.md) | Entry point for building an MCP server: deployment model, tool design, auth, scaffold (Anthropic) — ⚠ see manifest |
+| [`build-mcp-app`](skills/build-mcp-app/SKILL.md) | Add interactive UI widgets to an MCP server: forms, pickers, dashboards rendered in chat (Anthropic) — ⚠ see manifest |
+| [`build-mcpb`](skills/build-mcpb/SKILL.md) | Package a local MCP server with its runtime as an installable .mcpb bundle (Anthropic) — ⚠ see manifest |
+| [`skill-scanner`](skills/skill-scanner/SKILL.md) | Scan a skill for prompt injection, risky scripts, secrets and excess permissions before intake (Sentry; locally modified) — ⚠ see manifest |
+| [`gha-security-review`](skills/gha-security-review/SKILL.md) | Review GitHub Actions workflows for attacks an outsider could run, with traced exploit paths (Sentry) — ⚠ see manifest |
+
+### personal-assistant (from Bari + Cowork, plus reviewed third-party)
+
+| Skill | Use it for |
+|---|---|
+| [`morning-brief`](skills/morning-brief/SKILL.md) | Daily start-of-day brief: calendar, filtered email signal, tasks |
+| [`evening-wrap`](skills/evening-wrap/SKILL.md) | End-of-workday wrap: tomorrow's calendar, honest review of today |
+| [`weekly-wrap`](skills/weekly-wrap/SKILL.md) | Friday synthesis of the week's logs: themes, time allocation |
+| [`memory-maintenance`](skills/memory-maintenance/SKILL.md) | Weekly distillation of raw logs into durable long-term memory |
+| [`assistant-heartbeat`](skills/assistant-heartbeat/SKILL.md) | Periodic rotating check (email/calendar/cron health) |
+| [`meeting-reminder`](skills/meeting-reminder/SKILL.md) | Deterministic no-LLM voice reminders 20 minutes before meetings |
+| [`morning-music-alarm`](skills/morning-music-alarm/SKILL.md) | Sonos wake-up music via curl-only SOAP |
+| [`daily-brief-export`](skills/daily-brief-export/SKILL.md) | Token-protected JSON endpoint exporting calendar/email/tasks |
+| [`internal-comms`](skills/internal-comms/SKILL.md) | Status reports, leadership updates, and newsletters in repeatable formats (Anthropic) |
+| [`time-ledger`](skills/time-ledger/SKILL.md) | Natural-language time tracking into user's own Notion DB |
+| [`privacy-mask`](skills/privacy-mask/SKILL.md) | PII/secret redaction in screenshots via OCR — ⚠ see manifest |
+| [`proactive-announce-policy`](skills/proactive-announce-policy/SKILL.md) | Deterministic voice/chat/silence announce routing with state-file dedup |
+| [`task-capture`](skills/task-capture/SKILL.md) | Parse chat task requests, post to task API, confirm, fallback |
+| [`vip-list-management`](skills/vip-list-management/SKILL.md) | VIP-senders file with manual tiers and protected auto-generated block |
 
 ### attorney-workflow
 
@@ -225,6 +230,8 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | Cowork (`~/Documents/Claude/Scheduled`) | 4 scheduled-task skills |
 | [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills) @ `5e31f23` | 23 skills: 9 web-application, 5 agent-infrastructure, 5 general, 4 personal-assistant (intake 2026-07-15; 11 rejected — see manifest.json) |
 | [hedera-skills](https://github.com/hedera-dev/hedera-skills) @ `8b1fccd` | 5 hedera skills: agent-kit-plugin, agent-kit-hook, agent-kit-policy, hedera-consensus-service, hedera-token-service (intake 2026-11-07, Apache-2.0; other 20 skills not taken) |
+| [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) @ `4e594c2` | 3 agent-infrastructure skills from Anthropic's `mcp-server-dev` plugin: build-mcp-server, build-mcp-app, build-mcpb (intake 2026-12-09, Apache-2.0; replaces the retired `mcp-builder`) |
+| [getsentry/skills](https://github.com/getsentry/skills) @ `a582c51` | 2 agent-infrastructure skills: skill-scanner (locally modified, see manifest.json), gha-security-review (intake 2026-12-10, Apache-2.0) |
 
 **Last upstream sync: 2026-11-19.** 31 Agentic Awesome Skills entries were diff-reviewed and re-pinned to `444f05e`; one (`react-best-practices`) is held at its earlier pin, with the reason and trigger in [DEFERRED.md](DEFERRED.md). Three others held at that sync (`gemini-deep-research`, `audio-transcriber`, `mcp-builder`) were retired on 2026-12-09; reasons and restore steps are under `retired` in [manifest.json](manifest.json). The commits in the table above are the original intake commits; the current pin for every third-party skill is in [manifest.json](manifest.json). One adopted update changed a skill's character rather than its details: upstream rewrote `frontend-design`, dropping its opinionated anti-template stance. It is adopted on trial, and the revert steps and trigger are in [DEFERRED.md](DEFERRED.md).
 

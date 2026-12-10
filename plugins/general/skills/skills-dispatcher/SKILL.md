@@ -5,7 +5,7 @@ description: Routing map of Amanuel's entire skill library. Consult FIRST when d
 
 # Skills Dispatcher
 
-Generated from index.json (94 skills). Do not edit by hand — run `python3 tools/build.py`.
+Generated from index.json (99 skills). Do not edit by hand — run `python3 tools/build.py`.
 
 How to use: find the bucket matching the task domain, pick the skill whose
 one-liner fits, then CHECK the routing rules and caveats below before invoking.
@@ -13,22 +13,6 @@ one-liner fits, then CHECK the routing rules and caveats below before invoking.
 Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/evals/spec.json).
 
 ## Skills by bucket
-
-### personal-assistant
-- `morning-brief` — Daily start-of-day brief: calendar, filtered email signal, tasks
-- `evening-wrap` — End-of-workday wrap: tomorrow's calendar, honest review of today
-- `weekly-wrap` — Friday synthesis of the week's logs: themes, time allocation
-- `memory-maintenance` — Weekly distillation of raw logs into durable long-term memory
-- `assistant-heartbeat` — Periodic rotating check (email/calendar/cron health)
-- `meeting-reminder` — Deterministic no-LLM voice reminders 20 minutes before meetings
-- `morning-music-alarm` — Sonos wake-up music via curl-only SOAP
-- `daily-brief-export` — Token-protected JSON endpoint exporting calendar/email/tasks
-- `internal-comms` — Status reports, leadership updates, and newsletters in repeatable formats (Anthropic)
-- `time-ledger` — Natural-language time tracking into user's own Notion DB
-- `privacy-mask` ⚠ — PII/secret redaction in screenshots via OCR
-- `proactive-announce-policy` — Deterministic voice/chat/silence announce routing with state-file dedup
-- `task-capture` — Parse chat task requests, post to task API, confirm, fallback
-- `vip-list-management` — VIP-senders file with manual tiers and protected auto-generated block
 
 ### agent-infrastructure
 - `ai-agents-architect` — Agent system design patterns and sharp edges
@@ -45,6 +29,27 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `model-delegation` — Two-dial task triage (model tier x effort): orchestrator assesses, delegates to cheapest capable tier, gates output via risk-tiered verify loop
 - `session-gate` ⚠ — Enforcement layer: PreToolUse gate blocks edits until Phase-0 triage recorded; manifest injection, self-silencing nudge, audited log with non-compliance tracking
 - `begin-task` — Human-invoked Phase-0 ritual: dispatcher route, model-delegation triage, covenant check, gate record — the front door session-gate verifies
+- `build-mcp-server` ⚠ — Entry point for building an MCP server: deployment model, tool design, auth, scaffold (Anthropic)
+- `build-mcp-app` ⚠ — Add interactive UI widgets to an MCP server: forms, pickers, dashboards rendered in chat (Anthropic)
+- `build-mcpb` ⚠ — Package a local MCP server with its runtime as an installable .mcpb bundle (Anthropic)
+- `skill-scanner` ⚠ — Scan a skill for prompt injection, risky scripts, secrets and excess permissions before intake (Sentry; locally modified)
+- `gha-security-review` ⚠ — Review GitHub Actions workflows for attacks an outsider could run, with traced exploit paths (Sentry)
+
+### personal-assistant
+- `morning-brief` — Daily start-of-day brief: calendar, filtered email signal, tasks
+- `evening-wrap` — End-of-workday wrap: tomorrow's calendar, honest review of today
+- `weekly-wrap` — Friday synthesis of the week's logs: themes, time allocation
+- `memory-maintenance` — Weekly distillation of raw logs into durable long-term memory
+- `assistant-heartbeat` — Periodic rotating check (email/calendar/cron health)
+- `meeting-reminder` — Deterministic no-LLM voice reminders 20 minutes before meetings
+- `morning-music-alarm` — Sonos wake-up music via curl-only SOAP
+- `daily-brief-export` — Token-protected JSON endpoint exporting calendar/email/tasks
+- `internal-comms` — Status reports, leadership updates, and newsletters in repeatable formats (Anthropic)
+- `time-ledger` — Natural-language time tracking into user's own Notion DB
+- `privacy-mask` ⚠ — PII/secret redaction in screenshots via OCR
+- `proactive-announce-policy` — Deterministic voice/chat/silence announce routing with state-file dedup
+- `task-capture` — Parse chat task requests, post to task API, confirm, fallback
+- `vip-list-management` — VIP-senders file with manual tiers and protected auto-generated block
 
 ### attorney-workflow
 - `daily-legal-workflow-app-ideas` — Daily legal-AI research digest + app-idea brainstorm with run-memory dedup [SALI: Legal Services Industry]
@@ -159,6 +164,8 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `begin-task` → `session-gate`
 - `agent-kit-plugin` → `agent-kit-policy` — every mutation tool an agent can call should ship with a policy capping what it can do
 - `hedera-consensus-service` → `agent-kit-hook` — HCS topics are the natural sink for an agent audit-trail hook
+- `build-mcp-server` → `build-mcp-app` — build-mcp-server settles the deployment model, then hands off for UI widgets
+- `build-mcp-server` → `build-mcpb` — build-mcp-server hands off when the server must run locally and be packaged
 
 ## Dependencies (what a skill needs before it works)
 
@@ -179,6 +186,11 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `privacy-mask` — third-party, DELEGATED TRUST: external pip package unvetted — see manifest
 - `product-manager-toolkit` — third-party, RUNS SCRIPTS (clean, stdlib-only, no network)
 - `session-gate` — first-party ⚠ — RUNS SCRIPTS + WRITES GLOBAL CONFIG: installer merges hooks into ~/.claude/settings.json (explicit user request + proposed-diff gate + backup only); hook scripts execute on every session start, prompt, and edit; kill switch SESSION_GATE_DISABLE=1 at claude launch; fail-open
+- `build-mcp-server` — third-party (Anthropic, official), markdown only; RUNS COMMANDS: fetches claude.com docs at start, guides npm/npx/pip installs and wrangler deploy
+- `build-mcp-app` — third-party (Anthropic, official), markdown only; RUNS COMMANDS: guides npm installs and npx mcp-remote for testing
+- `build-mcpb` — third-party (Anthropic, official), markdown only; RUNS COMMANDS: guides npm/pip installs and npx @anthropic-ai/mcpb pack/sign
+- `skill-scanner` — third-party (Sentry), RUNS SCRIPTS: bundled Python scanner, locally modified to be stdlib-only, read-only, no network
+- `gha-security-review` — third-party (Sentry), markdown only; RUNS COMMANDS: read-only grep/ls over workflow files; declares Bash and Task
 
 ## Standing rules
 

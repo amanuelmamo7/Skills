@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "description": "Source of truth for this repo. Nodes are skills, sources, and humans. Edges are typed relationships. README bucket tables are generated from this file.",
   "buckets": [
     "general",
@@ -1302,6 +1302,70 @@
       "description": "Hedera Token Service (HTS) in JS: create/mint/transfer tokens and NFTs, compliance keys, fees",
       "review_date": "2026-11-07",
       "risk": "third-party, markdown + example TypeScript; guides code that signs Hedera transactions"
+    },
+    {
+      "id": "src-claude-plugins-official",
+      "type": "source",
+      "name": "anthropics/claude-plugins-official (Anthropic's official plugin directory)",
+      "location": "https://github.com/anthropics/claude-plugins-official",
+      "pinned_commit": "4e594c24ccc40b701c7e2966896132f353cb8503"
+    },
+    {
+      "id": "build-mcp-server",
+      "type": "skill",
+      "buckets": [
+        "agent-infrastructure"
+      ],
+      "description": "Entry point for building an MCP server: deployment model, tool design, auth, scaffold (Anthropic)",
+      "review_date": "2026-12-09",
+      "risk": "third-party (Anthropic, official), markdown only; RUNS COMMANDS: fetches claude.com docs at start, guides npm/npx/pip installs and wrangler deploy"
+    },
+    {
+      "id": "build-mcp-app",
+      "type": "skill",
+      "buckets": [
+        "agent-infrastructure"
+      ],
+      "description": "Add interactive UI widgets to an MCP server: forms, pickers, dashboards rendered in chat (Anthropic)",
+      "review_date": "2026-12-09",
+      "risk": "third-party (Anthropic, official), markdown only; RUNS COMMANDS: guides npm installs and npx mcp-remote for testing"
+    },
+    {
+      "id": "build-mcpb",
+      "type": "skill",
+      "buckets": [
+        "agent-infrastructure"
+      ],
+      "description": "Package a local MCP server with its runtime as an installable .mcpb bundle (Anthropic)",
+      "review_date": "2026-12-09",
+      "risk": "third-party (Anthropic, official), markdown only; RUNS COMMANDS: guides npm/pip installs and npx @anthropic-ai/mcpb pack/sign"
+    },
+    {
+      "id": "src-getsentry-skills",
+      "type": "source",
+      "name": "getsentry/skills (Sentry's internal agent skills, published)",
+      "location": "https://github.com/getsentry/skills",
+      "pinned_commit": "a582c51ee29d0f35e6ac321340796f77d43da733"
+    },
+    {
+      "id": "skill-scanner",
+      "type": "skill",
+      "buckets": [
+        "agent-infrastructure"
+      ],
+      "description": "Scan a skill for prompt injection, risky scripts, secrets and excess permissions before intake (Sentry; locally modified)",
+      "review_date": "2026-12-10",
+      "risk": "third-party (Sentry), RUNS SCRIPTS: bundled Python scanner, locally modified to be stdlib-only, read-only, no network"
+    },
+    {
+      "id": "gha-security-review",
+      "type": "skill",
+      "buckets": [
+        "agent-infrastructure"
+      ],
+      "description": "Review GitHub Actions workflows for attacks an outsider could run, with traced exploit paths (Sentry)",
+      "review_date": "2026-12-10",
+      "risk": "third-party (Sentry), markdown only; RUNS COMMANDS: read-only grep/ls over workflow files; declares Bash and Task"
     }
   ],
   "edges": [
@@ -2265,6 +2329,68 @@
       "to": "agent-kit-hook",
       "type": "use-with",
       "note": "HCS topics are the natural sink for an agent audit-trail hook"
+    },
+    {
+      "from": "build-mcp-server",
+      "to": "src-claude-plugins-official",
+      "type": "copied-from"
+    },
+    {
+      "from": "build-mcp-server",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "build-mcp-app",
+      "to": "src-claude-plugins-official",
+      "type": "copied-from"
+    },
+    {
+      "from": "build-mcp-app",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "build-mcpb",
+      "to": "src-claude-plugins-official",
+      "type": "copied-from"
+    },
+    {
+      "from": "build-mcpb",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "build-mcp-server",
+      "to": "build-mcp-app",
+      "type": "use-with",
+      "note": "build-mcp-server settles the deployment model, then hands off for UI widgets"
+    },
+    {
+      "from": "build-mcp-server",
+      "to": "build-mcpb",
+      "type": "use-with",
+      "note": "build-mcp-server hands off when the server must run locally and be packaged"
+    },
+    {
+      "from": "skill-scanner",
+      "to": "src-getsentry-skills",
+      "type": "copied-from"
+    },
+    {
+      "from": "skill-scanner",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "gha-security-review",
+      "to": "src-getsentry-skills",
+      "type": "copied-from"
+    },
+    {
+      "from": "gha-security-review",
+      "to": "amanuel",
+      "type": "reviewed-by"
     }
   ]
 }

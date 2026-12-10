@@ -495,6 +495,71 @@
       "buckets": [
         "hedera"
       ]
+    },
+    {
+      "skill": "build-mcp-server",
+      "source_repo": "https://github.com/anthropics/claude-plugins-official",
+      "source_path": "plugins/mcp-server-dev/skills/build-mcp-server",
+      "pinned_commit": "4e594c24ccc40b701c7e2966896132f353cb8503",
+      "reviewed_by": "Amanuel (assisted by Claude full read)",
+      "review_date": "2026-12-09",
+      "license": "Apache-2.0",
+      "risk_notes": "Provenance verified 2026-12-09: repo owned by the GitHub-verified `anthropics` organization (anthropic.com); plugin.json author is Anthropic; files match the copy installed from Anthropic's marketplace except YAML quoting of the version field. Markdown only, no scripts; all files read in full. Apache-2.0 LICENSE copied from the plugin root into the skill folder. Sibling skills are referenced by relative path, so the three must stay in the same bucket. Tells the agent to fetch https://claude.com/docs/llms-full.txt before answering. Example commands install npm/PyPI packages, pull a Cloudflare template (npm create cloudflare) and deploy with wrangler: deploying publishes a live URL, so confirm before running.",
+      "buckets": [
+        "agent-infrastructure"
+      ]
+    },
+    {
+      "skill": "build-mcp-app",
+      "source_repo": "https://github.com/anthropics/claude-plugins-official",
+      "source_path": "plugins/mcp-server-dev/skills/build-mcp-app",
+      "pinned_commit": "4e594c24ccc40b701c7e2966896132f353cb8503",
+      "reviewed_by": "Amanuel (assisted by Claude full read)",
+      "review_date": "2026-12-09",
+      "license": "Apache-2.0",
+      "risk_notes": "Provenance verified 2026-12-09: repo owned by the GitHub-verified `anthropics` organization (anthropic.com); plugin.json author is Anthropic; files match the copy installed from Anthropic's marketplace except YAML quoting of the version field. Markdown only, no scripts; all files read in full. Apache-2.0 LICENSE copied from the plugin root into the skill folder. Sibling skills are referenced by relative path, so the three must stay in the same bucket. Example commands install npm packages and run npx mcp-remote for local testing; sample server code fetches remote images server-side. Widget samples set innerHTML from tool data: escape untrusted fields in real builds.",
+      "buckets": [
+        "agent-infrastructure"
+      ]
+    },
+    {
+      "skill": "build-mcpb",
+      "source_repo": "https://github.com/anthropics/claude-plugins-official",
+      "source_path": "plugins/mcp-server-dev/skills/build-mcpb",
+      "pinned_commit": "4e594c24ccc40b701c7e2966896132f353cb8503",
+      "reviewed_by": "Amanuel (assisted by Claude full read)",
+      "review_date": "2026-12-09",
+      "license": "Apache-2.0",
+      "risk_notes": "Provenance verified 2026-12-09: repo owned by the GitHub-verified `anthropics` organization (anthropic.com); plugin.json author is Anthropic; files match the copy installed from Anthropic's marketplace except YAML quoting of the version field. Markdown only, no scripts; all files read in full. Apache-2.0 LICENSE copied from the plugin root into the skill folder. Sibling skills are referenced by relative path, so the three must stay in the same bucket. Example commands run npx @anthropic-ai/mcpb (init, validate, pack, sign) and npm/pip installs. The skill itself stresses that MCPB bundles run unsandboxed with full user privileges.",
+      "buckets": [
+        "agent-infrastructure"
+      ]
+    },
+    {
+      "skill": "skill-scanner",
+      "source_path": "skills/skill-scanner",
+      "source_repo": "https://github.com/getsentry/skills",
+      "pinned_commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "reviewed_by": "Amanuel (assisted by Claude full read; script read line by line)",
+      "review_date": "2026-12-10",
+      "license": "Apache-2.0",
+      "buckets": [
+        "agent-infrastructure"
+      ],
+      "risk_notes": "LOCALLY MODIFIED: scripts/scan_skill.py and the run commands in SKILL.md differ from the pin; all other files are identical. Changes, each marked LOCAL CHANGE in the script: (1) PyYAML removed, frontmatter read by a stdlib parser (checked against PyYAML on 100+ skill files); (2) scans every text file in the skill folder, where upstream scanned only SKILL.md, references/*.md and top-level scripts/; (3) no crash on unquoted frontmatter dates; (4) --fail-on LEVEL gives exit 3 as a gate. Drift updates to this skill are manual merges, not copies. Script behavior: reads files inside the target folder only (does not read through symlinks that leave it), no network, no subprocess, no writes; prints JSON, including the full line of any secret it matches. Reference files quote injection strings and one real zero-width character as documentation, so the scanner flags itself. Advisory only: the full read in docs/INTAKE.md still applies. Apache-2.0 LICENSE copied from the repo root into the skill folder."
+    },
+    {
+      "skill": "gha-security-review",
+      "source_path": "skills/gha-security-review",
+      "source_repo": "https://github.com/getsentry/skills",
+      "pinned_commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "reviewed_by": "Amanuel (assisted by Claude full read; script read line by line)",
+      "review_date": "2026-12-10",
+      "license": "Apache-2.0",
+      "buckets": [
+        "agent-infrastructure"
+      ],
+      "risk_notes": "Markdown only, identical to the pin. Declares Bash and Task; the only commands shown are read-only grep/ls/loops over .github/workflows. Reference files reproduce real attack payloads (curl-pipe-bash strings and the attacker domain from the 2025 HackerBot Claw campaign) as documentation: never run or fetch them. Apache-2.0 LICENSE copied from the repo root into the skill folder."
     }
   ],
   "rejected": [
