@@ -84,7 +84,7 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [`launchagent-scheduling`](skills/launchagent-scheduling/SKILL.md) | LaunchAgents vs cron vs session-scoped scheduling, with manifest conventions |
 | [`effective-agent-skills`](skills/effective-agent-skills/SKILL.md) | How to author effective agent skills, with a security checklist |
 | [`skill-distiller`](skills/skill-distiller/SKILL.md) | Guardrails-first meta-skill: distill operational lessons into governed, falsifiable skills — evidence gate, boundary card, staleness falsifiers |
-| [`model-delegation`](skills/model-delegation/SKILL.md) | Two-dial task triage (model tier x effort): orchestrator assesses, delegates to cheapest capable tier, gates output via risk-tiered verify loop |
+| [`model-delegation`](skills/model-delegation/SKILL.md) | Subscription-aware triage on every task (band, volume, risk, checkable): parent-aware model x effort routing, minimum-size handoffs, domain verification, per-task execution signature |
 | [`session-gate`](skills/session-gate/SKILL.md) | Enforcement layer: PreToolUse gate blocks edits until Phase-0 triage recorded; manifest injection, self-silencing nudge, audited log with non-compliance tracking — ⚠ see manifest |
 | [`begin-task`](skills/begin-task/SKILL.md) | Human-invoked Phase-0 ritual: dispatcher route, model-delegation triage, covenant check, gate record — the front door session-gate verifies |
 | [`build-mcp-server`](skills/build-mcp-server/SKILL.md) | Entry point for building an MCP server: deployment model, tool design, auth, scaffold (Anthropic) — ⚠ see manifest |

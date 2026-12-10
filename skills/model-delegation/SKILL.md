@@ -1,204 +1,249 @@
 ---
 name: model-delegation
-description: Task-model congruity routing — get expensive-model oversight without expensive-model execution. Use at the start of any multi-step or multi-file task, when the user says "triage this", "delegate this", "use a cheaper model", "have haiku/sonnet do it", "parallelize this", "this is burning tokens", or asks which model should handle something. Differentiator - routes work across model tiers within a session; agent-self-scheduling schedules unattended runs (never this skill's job); concise-planning plans steps, this skill decides who executes them.
+description: Subscription-aware task-model routing — one-line triage on every substantive task, expensive-model judgment without expensive-model execution, and a per-task execution signature. Use before any substantive work (files, analysis, research deliverables, multi-tool execution), when the user says "triage this", "delegate this", "use a cheaper model", "have haiku/sonnet do it", "parallelize this", "this is burning tokens", or asks which model or effort should handle something. Differentiator - routes work across model tiers within a session based on which model is running the conversation; agent-self-scheduling schedules unattended runs (never this skill's job); concise-planning plans steps, this skill decides who executes them.
 ---
 
 # Model Delegation
 
-Orchestrator tokens are the most expensive in the stack. The point of this skill:
-spend them on judgment (assessment, review), not execution.
+Spend the expensive model on judgment (assessment, brief, review), not execution.
+Triage is always run; delegation is conditional.
 
 ## Phase 0 — State check (once per session)
 
-1. **Determine your own tier.** The ladder and the savings math assume the
-   orchestrator is the top tier. If you are not (e.g. a Sonnet session), the ratios
-   shrink, same-tier delegation saves nothing, and the escalation ladder's top rung
-   is a `fable` subagent — not you.
+1. **Identify the parent** — the model running this conversation, and its effort
+   if visible. Routing depends on it (Phase 1 table).
 2. **Confirm the spawn mechanism**: subagent with a `model` parameter (or an agent
-   definition with pinned `model:` frontmatter). If neither exists on this surface,
-   stop — this skill does not apply.
-3. Current relative pricing (verify against the platform docs' models overview if
-   precision matters; see the falsifiers section if these look stale):
-   Haiku 1× · Sonnet 2× · Opus 5× · Fable 10×, input and output alike.
+   definition with pinned `model:` frontmatter). If neither exists, triage and the
+   signature still apply; delegation does not.
+3. **Identify billing**: API/usage-billed or subscription seat (Pro/Max/Team).
+   It picks the cost table.
 
-## Skip-floor — check FIRST, before any assessment
+**Cost, relative to Opus = 1.**
 
-Execute directly in-session (no triage) when ANY of:
+| Model | API list price¹ | Subscription allowance² |
+|---|---|---|
+| Haiku 5.5 | 0.025 (input 5× above 100,000-token prompts) | unknown |
+| Sonnet 5.5 | 0.5 | ~0.7 |
+| Opus 5.5 | 1 | 1 |
+| Fable 5.2 | 2 | ~3.6–5 |
 
-- Under ~3 steps or ~50 lines of expected output
-- Conversational or informational
-- **The spec would be longer than the diff.** Writing a fully-self-contained spec is
-  orchestrator *output* — the expensive half. If specifying the task costs more than
-  the change itself, do it yourself.
-- HIGH-risk (defined below) AND expected diff over ~200 lines — mandatory full-diff
-  review would approach the cost of doing the work, making delegation strictly worse
-- The user assigned the work to you by name
+¹ Anthropic pricing page, as of 2026-12-10. Applies to API-billed and usage-billed plans.
+² Anthropic publishes NO subscription multipliers. These are UNOFFICIAL, PROVISIONAL
+figures from user measurements. On Max-type plans Fable is capped at half the weekly
+limit and also counts against the overall limit.
 
-Note the deliberate asymmetry: very large tasks are NOT kept in-session by size —
-break them into delegable units instead. Only spec-heavier-than-diff and
-oversized-HIGH-risk work stays home.
+Consequence on a subscription: the big saving is moving execution off Fable. Opus →
+Sonnet saves only ~30%, which rarely covers a handoff. Effort level may matter as
+much as the model.
+
+**Fixed handoff cost.** Every handoff pays a start-up cost independent of the task
+(~97,000 tokens per handoff measured in the Claude app, 2026-12-10; caching discount
+unknown). **Minimum-size rule (provisional, calibrate):** hand off only work expected
+to need more than ~10 tool calls or to produce a long or multi-file deliverable.
+
+## Triage — always run
+
+Every substantive task gets a one-line triage, even when the work then stays
+in-session. Skipping delegation and skipping triage are separate decisions. Only
+plain conversational exchanges needing neither real reasoning nor real execution
+bypass triage. No task is exempt merely because the answer is short or has few steps.
 
 ## Phase 1 — Assessment (structurally bounded)
 
-Answer exactly three one-line questions — if you are writing paragraphs, you have
-left the assessment phase:
+One word or one line each — if you are writing paragraphs, you have left assessment:
 
-1. **Band?** TRIVIAL / ROUTINE / STANDARD / COMPLEX / FRONTIER
-2. **Risk?** HIGH if it touches security, auth, payments/money movement,
+1. **Difficulty band** (reasoning needed, not size): TRIVIAL / ROUTINE / STANDARD / COMPLEX / FRONTIER
+2. **Volume** (files, rows, pages, tool calls): SMALL / LARGE
+3. **Risk**: HIGH if it touches security, auth, payments/money movement,
    client/matter/personal data, architecture, or irreversible operations. Else LOW.
-3. **Self-contained spec possible?** If genuinely no — the task is inseparable from
-   this conversation — keep it. Do not use this as a reflex; most tasks spec out.
+4. **Checkable**: YES if correctness can be established by running something,
+   recomputing, or comparing to source text; NO if it rests on judgment where a
+   wrong answer looks plausible.
+5. **Self-contained**: can a brief be written without this conversation's context?
+   If genuinely no, keep it. Not a reflex; most tasks brief out.
 
-| Band | Typical work | Delegate | Effort |
-|---|---|---|---|
-| TRIVIAL | rename, format, one-file edit | (skip-floor — just do it) | — |
-| ROUTINE | boilerplate, CRUD, tests for existing code, docstrings, data reshaping | haiku | default |
-| STANDARD | multi-file feature, contained refactor, standard integration, drafts | sonnet | default |
-| COMPLEX | cross-cutting refactor, unknown-cause debugging, perf work | opus | low→med |
-| FRONTIER | architecture, novel algorithms, long-horizon agentic chains | orchestrator (or `fable` subagent if orchestrator is a lower tier) | — |
+Example: extracting 100 contract clauses is ROUTINE but LARGE (good handoff);
+deciding whether one clause is materially ambiguous is COMPLEX but SMALL (may
+warrant the top model for three sentences).
+
+**Routing by parent** (only work above the minimum size is handed off):
+
+| Parent | Keep | Hand off |
+|---|---|---|
+| Fable | judgment, the brief, review | execution → Opus at low/medium effort by default; Sonnet for LARGE + Checkable ROUTINE. Delegation pays most here. |
+| Opus | in-session by default | DOWN only if LARGE + Self-contained + Checkable → Sonnet (Haiku only for mechanical, machine-checkable work). UP to Fable only for FRONTIER, or final review of HIGH-risk output that is not Checkable. |
+| Sonnet / Haiku | TRIVIAL–STANDARD | COMPLEX and FRONTIER → up |
+
+- Haiku follows a brief less tightly (one stray out-of-brief tool call observed in
+  testing); brief it fully explicitly.
+- Send a short brief, never the conversation.
+- Do not climb the ladder mechanically; if a task clearly needs the top model, start there.
+- **Wrong parent:** if the parent model or effort is plainly wrong for the task (a
+  FRONTIER, context-bound task in an Opus chat; routine work in a long Fable chat),
+  say so in one line BEFORE starting and recommend a fresh, task-scoped chat on the
+  right model. This skill cannot change the conversation's model or effort; only the
+  user can. Switching a long conversation upward makes the stronger model re-read the
+  whole history — prefer a handoff or a fresh chat.
+- **Max effort is evidence-triggered only** (the app labels it 3.5× or more usage):
+  use it after a lower setting demonstrably failed, never as a default.
+- **Long threads** re-read their history every turn; when a thread is long and the
+  next task is unrelated, recommend a fresh chat.
 
 **Two-dial rule** for borderline bands: prefer the stronger model at lower effort
-over the weaker model at maximum effort (per Anthropic's own guidance that effort is
-often a better lever than switching models).
+over the weaker model at maximum effort.
 
 **KEEP list — never delegate the task itself:** security-sensitive logic, credential
 handling, client/matter data processing, architecture decisions, work the user
 assigned to you personally.
 
-**Stated explicitly, because the asymmetry is load-bearing:** HIGH-risk is *wider*
-than KEEP. Auth flows, payment-adjacent code, and irreversible operations MAY be
-delegated when band-appropriate — HIGH risk changes the *review* (Phase 3), not the
-router. If that posture is ever wrong for a domain, add it to KEEP.
+HIGH-risk is *wider* than KEEP. Auth flows, payment-adjacent code, and irreversible
+operations MAY be delegated when band-appropriate — HIGH risk changes the *review*
+(Phase 3), not the router. If that posture is ever wrong for a domain, add it to KEEP.
 
-**Confidentiality gate on the spec itself:** the spec you write travels into the
-delegate's transcript. Scrub client names, matter identifiers, secrets, and `.env`
-values before spawning — delegating a clean task with a dirty spec is a KEEP-list
-violation by the back door. This gate becomes an egress question if non-Claude
-delegates are ever wired in.
+**Confidentiality gate on the brief:** the brief travels into the delegate's
+transcript. Scrub client names, matter identifiers, secrets, and `.env` values
+before spawning — a clean task with a dirty brief is a KEEP violation by the back
+door. This becomes an egress question if non-Claude delegates are wired in.
+
+**Standing authorization:** where the user's standing instructions (global
+instructions, CLAUDE.md, or this skill installed as policy) call for triage and
+delegation, a "delegate" result IS the user's request to hand off — do not wait to be
+asked again. The KEEP list, the confidentiality gate, and all tool-permission and
+action-approval rules still apply.
 
 ## Delegate registry
 
-| Delegate | Status | Invocation | Band ceiling | Notes |
-|---|---|---|---|---|
-| haiku | registered | subagent `model: haiku` | ROUTINE | weakest tier — specs fully explicit; it will not infer |
-| sonnet | registered | subagent `model: sonnet` | STANDARD | default workhorse |
-| opus | registered | subagent `model: opus` | COMPLEX | low→med effort first |
-| fable | registered | subagent `model: fable` | FRONTIER | use when orchestrator is a lower tier; else redundant |
-| hermes / gpt via openclaw | declared | MCP-wrapped — not wired | TBD | deferred: RAM + wiring; tracked in the library's deferred-work register |
-| local (ollama) | declared | MCP-wrapped — not wired | TBD | deferred: RAM-gated; same register |
+| Delegate | Status | Invocation | Notes |
+|---|---|---|---|
+| haiku | registered | subagent `model: haiku` | mechanical, machine-checkable only; briefs fully explicit |
+| sonnet | registered | subagent `model: sonnet` | LARGE + Checkable execution |
+| opus | registered | subagent `model: opus` | default executor under a Fable parent; low→med effort |
+| fable | registered | subagent `model: fable` | FRONTIER, or non-Checkable HIGH-risk review, under a lower parent |
+| hermes / gpt via openclaw | declared | MCP-wrapped — not wired | deferred; tracked in the deferred-work register |
+| local (ollama) | declared | MCP-wrapped — not wired | deferred: RAM-gated; same register |
 
-Registering a delegate = one row (capability ceiling + invocation) + a data-egress
-note if it leaves the machine. The rubric never changes.
+Registering a delegate = one row + a data-egress note if it leaves the machine.
 
 ## Phase 2 — Delegation
 
-Preferred: spawn the pinned agent definitions in `references/agents/` (copy them
-to `~/.claude/agents/` once — model pinning and protocol then live in config, not
-memory). Fallback on surfaces without custom agents: read
-`references/delegate-prompts.md` and use its templates. Either way every spawn
-carries three mandatory blocks: self-contained spec, escalation clause,
-self-report format. Additionally:
+Preferred: spawn the pinned agent definitions in `references/agents/` (copy to
+`~/.claude/agents/` once). Fallback: `references/delegate-prompts.md` templates.
+Every spawn carries: self-contained brief, escalation clause, self-report format.
 
 - **Recursion guard:** delegates execute; they never re-triage or sub-spawn. The
-  templates state this; do not remove it. The standing policy (if installed) binds
-  the top-level session only.
-- **Batch the ROUTINE band.** Five docstring fixes are ONE haiku spawn with a
-  five-item checklist, not five spawns — every spawn re-pays the context tax.
-- **Parallel spawns:** independent scopes only, cap ~3 concurrent, and remember
-  "independent" means *touched* files, not spec'd files — lockfiles, barrel files,
-  generated types, and snapshots are shared even when specs are disjoint. Use
-  worktree isolation where the surface offers it. After ANY parallel batch, run the
-  integration verification below — N green self-reports say nothing about the
-  merged tree.
-- **Surface note (Cowork):** file tools and the shell may see different roots.
-  Templates must state absolute paths and require the delegate to confirm its
-  verification commands ran against the tree it actually edited.
+  standing policy (if installed) binds the top-level session only.
+- **Batch small items.** Five docstring fixes are ONE spawn with a five-item
+  checklist — every spawn re-pays the fixed handoff cost.
+- **Parallel spawns:** independent scopes only, cap ~3 concurrent; "independent"
+  means *touched* files — lockfiles, barrel files, generated types, snapshots are
+  shared. Use worktree isolation where offered. After ANY parallel batch, run the
+  integration check below.
+- **Surface note (Cowork):** file tools and shell may see different roots. State
+  absolute paths; the delegate confirms checks ran against the tree it edited.
 
 ## Phase 3 — Evaluation (verify → fix → re-verify, tiered by risk)
 
-**Deterministic gate — run yourself on EVERY delegated output, both risk tiers
-(~50 tokens, non-negotiable):**
+**Deterministic gate for code — run yourself on EVERY delegated code output, both
+risk tiers (~50 tokens, non-negotiable):**
 
 ```bash
 git status --porcelain            # falsifies SCOPE: "clean"
 git diff -- <spec'd paths> | grep -nE '@ts-ignore|eslint-disable|\.skip\(|it\.only|xit\(|# type: ignore'
 ```
 
-Then check the self-report: MODEL field matches the tier you requested — treat it
-as weak evidence (models are unreliable narrators of their own tier; the pinned
-agent defs make it redundant, and in the template-fallback path it is the least
-trustworthy signal available — a mismatch is a red flag, a match proves little);
-CHECKS contains verbatim command output tails and exit codes, not summaries. A
-well-formatted report is not evidence — the raw output tail is.
+Then the self-report: MODEL field is weak evidence (a mismatch is a red flag, a
+match proves little); CHECKS holds verbatim output tails and exit codes, not
+summaries. A well-formatted report is not evidence.
 
-**LOW risk:** deterministic gate + self-report scan. Accept on pass.
+**Verification by domain:**
 
-**HIGH risk:** deterministic gate + orchestrator reads the full diff itself. Never
-delegated — that would put the 1× model in judgment over the work that justified
-10× oversight.
+| Domain | Check |
+|---|---|
+| Software | tests, type checks, diffs, integration checks |
+| Legal research | authority verified, jurisdiction, contrary authority, citation accuracy |
+| Contract analysis | source-text comparison, provision coverage, cross-references |
+| Financial analysis | independent recalculation, assumptions and source validation |
+| Market research | source quality, recency, contradicting evidence |
+| Documents | completeness, factual fidelity, formatting |
+| Agent infrastructure | permissions, isolation, rollback, behavior test |
 
-**Post-parallel integration check:** after merging any parallel batch, re-run the
-project's own verification (tests/typecheck) on the combined tree before accepting
-any member of the batch.
+Checkable output is checked by running the check. Top-model review is spent on
+HIGH-risk output that is not Checkable.
+
+**LOW risk:** gate + self-report scan. Accept on pass.
+**HIGH risk:** gate + the parent reads the full diff/output itself (or a Fable
+reviewer, if not Checkable under a lower parent). Never delegated downward.
+
+**Post-parallel integration check:** re-run the project's verification on the
+combined tree before accepting any member of the batch.
 
 **Fix loop:** return to the SAME delegate with enumerated fixes — max 2 rounds. If
-the surface can't resume a delegate with context intact, the re-spawn must carry the
-original spec + the prior self-report + the fix list. Then:
+it can't be resumed with context, the re-spawn carries original brief + prior
+self-report + fix list. Then:
 
-- **Escalate to the band the evidence now implies** — not mechanically one rung. Two
-  haiku failures on "ROUTINE" work usually means the band was wrong, not the model.
-- **Re-examine the spec before re-spawning.** Repeated failure across tiers is
-  better evidence of an underspecified spec than a weak model.
-- **Global abort:** cumulative rounds ≥ 4 across all tiers → stop delegating, do it
-  in-session, and log the misclassification.
+- **Escalate to the band the evidence now implies** — not mechanically one rung.
+- **Re-examine the brief before re-spawning.** Failure across tiers is better
+  evidence of an underspecified brief than a weak model.
+- **Global abort:** cumulative rounds ≥ 4 → stop delegating, do it in-session, log
+  the misclassification.
 
-**Never accept, regardless of tier** (the deterministic gate enforces this):
-deleted/skipped tests, suppressed checks or lint rules, out-of-scope edits.
+**Never accept:** deleted/skipped tests, suppressed checks or lint rules,
+out-of-scope edits.
 
-## Audit line
+## Execution signature — every triaged task
 
-Close every delegated task with observables only — no estimated percentages:
+Close EVERY triaged task, kept or delegated, with one line of observables only:
 
 ```
-delegation: STANDARD/LOW → sonnet(default) | rounds: 1 | gate: clean | escalations: 0
+triage: <BAND> / <RISK> · ran on: <model> · effort: <requested level | not visible> · delegated: <no | model/effort> · review: <what was checked> · usage: <before→after reading | n/a>
 ```
 
-Session-level accounting: run the explain-usage skill if installed; otherwise note
-orchestrator-vs-delegate turn counts manually.
+Never state a model, effort or usage figure the runtime cannot show. Delegates
+cannot see their own effort — report it as "requested". Examples:
+
+```
+triage: STANDARD / LOW · ran on: Opus 5.5 · effort: not visible · delegated: no · review: tests pass · usage: n/a
+triage: ROUTINE / LOW · ran on: Fable 5.2 · effort: not visible · delegated: sonnet/medium (requested) · review: gate clean, 100/100 rows vs source · usage: 41%→43% weekly
+```
+
+**Measurement:** in the Claude apps, read the usage bars (Settings → Usage) before
+and after a task; in Claude Code use the usage command's session figures. Keep
+readings in a private log outside any public repo. The metric is accepted tasks per
+1% of weekly allowance — not number of delegations.
 
 ## Failure modes
 
 | Symptom | Action |
 |---|---|
 | Output plausible but wrong after 2 rounds | escalate to the evidence-implied band; never a 3rd same-tier round |
-| Delegate fired its escalation clause | orchestrator answers the blocking question, then re-spawns or absorbs; log it |
-| Delegate stalled or returned empty | likely blocked on a permission prompt — check before assuming incompetence; re-spawn with pre-approved tools or absorb |
-| Assessment producing paragraphs | structural bound violated — answer the three questions or skip-floor it |
-| Orchestrator did ROUTINE work 3+ consecutive turns | red flag, any single trigger fires: triage NOW |
+| Delegate fired its escalation clause | answer the blocking question, then re-spawn or absorb; log it |
+| Delegate stalled or returned empty | likely a permission prompt — check first; re-spawn with pre-approved tools or absorb |
+| Assessment producing paragraphs | structural bound violated — one line per variable |
+| Parent did ROUTINE LARGE work 3+ consecutive turns | red flag: triage NOW |
 | MODEL field ≠ requested tier | misroute — treat output as untiered; re-spawn correctly |
+| Signature reports an unobservable figure | strike it; write "not visible" or "n/a" |
 
 ## Standing-policy install
 
 Only on explicit user request: read `references/policy-block.md` and follow its
-proposed-diff procedure (never a blind append). It includes the idempotency check,
-the top-level-only binding, and removal instructions.
+proposed-diff procedure (never a blind append), including the idempotency check,
+top-level-only binding, and removal instructions.
 
 ## What would make this skill wrong
 
-- Tier price ratios move materially, or a tier lands above the current top — Phase 0
-  ratios and the FRONTIER row rot first
+- API prices or subscription ratios move, or published figures contradict the
+  unofficial ratios — Phase 0 tables rot first; recalibrate
+- Two calibration rounds show handoffs costing more than in-session work — the
+  minimum-size rule is miscalibrated; recalibrate before trusting the router
+- The fixed handoff cost changes materially (caching, surface changes)
 - The effort parameter's semantics change — the two-dial rule inherits its meaning
-  from current docs
-- Spawn mechanics change (model param renamed/removed, worktree isolation semantics)
-- Two consecutive audits show delegation costing more than in-session execution —
-  the skip-floor thresholds are miscalibrated; recalibrate before trusting the rubric
-- A delegate tier gains the ability to sub-spawn by default — the recursion guard
-  becomes load-bearing and must move from template text to enforcement
+- Spawn mechanics change (model param renamed/removed, worktree semantics)
+- A delegate tier gains default sub-spawning — the recursion guard must move from
+  template text to enforcement
 
 ---
 
 Pattern provenance: task-type→model mapping seeded by autonomous-agent-patterns §1.2
-(this library) and substantially extended (band ceilings, effort dial, registry,
-evaluation gate are original); tier positioning and effort guidance from Anthropic's
-model docs; band structure, OR-trigger discipline, and checklist shape adapted
-(rewritten, not copied) from reviewed community rubrics.
+(this library) and substantially extended; tier positioning and effort guidance from
+Anthropic's model docs; band structure and checklist shape adapted (rewritten, not
+copied) from reviewed community rubrics.

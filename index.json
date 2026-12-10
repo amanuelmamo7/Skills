@@ -1221,7 +1221,7 @@
       "buckets": [
         "agent-infrastructure"
       ],
-      "description": "Two-dial task triage (model tier x effort): orchestrator assesses, delegates to cheapest capable tier, gates output via risk-tiered verify loop",
+      "description": "Subscription-aware triage on every task (band, volume, risk, checkable): parent-aware model x effort routing, minimum-size handoffs, domain verification, per-task execution signature",
       "review_date": "2026-08-11",
       "risk": "first-party ⚠ — writes user-global CLAUDE.md (explicit request + proposed-diff gate only); accepts delegated file edits via deterministic gate (git status + suppression grep) with risk-tiered review"
     },

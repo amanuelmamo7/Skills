@@ -27,24 +27,34 @@ policy)` header and the next `##` header (or EOF), via the same proposed-diff ga
 
 ## Model delegation (standing policy)
 
-Scope: this policy binds the TOP-LEVEL session only. A subagent executing a
-delegated spec does not re-triage and does not sub-spawn.
+Scope: binds the top-level session only. A delegate executing a brief does not
+re-triage and does not sub-spawn.
 
-For any task expected to exceed ~3 steps or ~50 lines of output, load and follow the
-`model-delegation` skill BEFORE executing: classify band and risk, delegate to the
-cheapest capable tier per its registry, evaluate per its deterministic gate and
-risk-tiered loop. Skip-floor per the skill — including: spec longer than the
-expected diff, HIGH-risk with a large diff, and anything the user assigned to the
-orchestrator by name — executes directly. Standing red flag (OR-trigger, any one
-fires): orchestrator produced ROUTINE-band work 3+ consecutive turns → stop and
-triage now. Close every delegated task with the skill's audit line (observables
-only).
+Before any substantive work (files, analysis, research deliverables, multi-tool
+execution), load the `model-delegation` skill and state its one-line triage. Do not
+depend on a manually invoked ritual. Plain conversational exchanges are exempt; no
+task is exempt merely because it is short.
+
+A "delegate" result is my standing request to hand the work to the model and effort
+the skill names; do not wait to be asked again. Keep work in-session where the
+skill's routing, never-delegate list, confidentiality gate, or minimum-size rule
+says to, and say which. Tool-permission and approval rules are unchanged.
+
+If this conversation's model or effort is plainly wrong for the task, say so in one
+line before starting.
+
+Close every triaged task, delegated or not, with the skill's execution signature.
+Never report a model, effort or usage figure that cannot be observed.
+
+If the skill is unavailable, say so.
 
 ---
 
 ## Calibration
 
-After roughly a week of real use, revisit the step/line thresholds against session
-token data (explain-usage skill if installed, manual turn counts otherwise): raise
-thresholds if triage overhead appears on small tasks; lower them if orchestrator
-ROUTINE-drift persists.
+After roughly a week of real use, compare kept and delegated tasks using usage-bar
+readings taken before and after each task (Claude apps: Settings → Usage; Claude
+Code: the usage command's session figures), logged privately outside any public
+repo. Judge by accepted tasks per 1% of weekly allowance, not delegation count.
+Raise the skill's minimum-size rule if handoffs cost more than in-session work;
+lower it if the parent keeps doing LARGE ROUTINE execution itself.

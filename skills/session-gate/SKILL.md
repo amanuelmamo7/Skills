@@ -74,7 +74,7 @@ python3 "$HOME/.claude/gate/gate.py" --report --days 7
 ```
 
 Reports volume, category/band/risk mix, skills-consulted frequency, and quality
-flags: skip-rate >50% (miscalibrated skip-floor or dodging), repeated identical
+flags: skip-rate >50% (triage being bypassed too freely, or dodging), repeated identical
 skip reasons, identical skills-lists ≥5× (copy-paste triage). Flags are Goodhart
 tripwires — investigate them as compliance-theater evidence, not noise. Also scan
 the log for client/matter names before any sync of `~/.claude/gate/` — the log is
@@ -104,7 +104,7 @@ entries, scripts, state, and log. No other residue exists.
 - Cowork gains project-hook parity — the coverage asymmetry note becomes stale
   and the gate should extend there
 - Anthropic ships native protocol-enforcement or memory that supersedes injection
-- Skip rate stays >50% for two consecutive audits — the skip-floor is wrong or
+- Skip rate stays >50% for two consecutive audits — triage is being bypassed or
   the gate is friction-theater; recalibrate or remove rather than let it rot
 - The session_id field disappears from hook stdin — state keying breaks
 
