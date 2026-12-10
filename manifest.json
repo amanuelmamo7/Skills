@@ -185,19 +185,6 @@
       ]
     },
     {
-      "skill": "gemini-deep-research",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills",
-      "source_path": "skills/gemini-deep-research",
-      "pinned_commit": "5e31f236726a988e833b39215d140b2173bf05c0",
-      "reviewed_by": "Amanuel (assisted by Claude line-by-line review incl. research.py)",
-      "review_date": "2026-07-15",
-      "license": "MIT",
-      "risk_notes": "Cleanest artifact of its batch. One script, one endpoint (generativelanguage.googleapis.com), GEMINI_API_KEY from env sent only as auth header, explicit approval gate and cost warning. Local plaintext query cache in ~/.cache/deep-research. Drift 2026-11-19: upstream changed; update DEFERRED (see DEFERRED.md), local copy remains at the pinned commit.",
-      "buckets": [
-        "general"
-      ]
-    },
-    {
       "skill": "bulletmind",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills",
       "source_path": "skills/bulletmind",
@@ -234,19 +221,6 @@
       "risk_notes": "Markdown only, advisory; both referenced mode files ship. No commands or network. Update 2026-10-05: frontmatter moved under metadata.aas-* / risk tag only; body unchanged. Update 2026-11-19: Upstream catalog review pass (v20.0.0): caveats, factual corrections and frontmatter moved to top-level risk/source/date_added; no new files, commands or network destinations.",
       "buckets": [
         "general"
-      ]
-    },
-    {
-      "skill": "audio-transcriber",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills",
-      "source_path": "skills/audio-transcriber",
-      "pinned_commit": "bdacd76ed9e388733b5f91a5c75a4e8183a7c0b5",
-      "reviewed_by": "Amanuel (assisted by Claude diff-review vs prior pin)",
-      "review_date": "2026-10-05",
-      "license": "MIT",
-      "risk_notes": "RUNS SCRIPTS. Transcription itself is fully local (Whisper). Caveats: transcribe.py silently pip-installs rich/tqdm on ImportError; can pipe full transcripts to Claude/Copilot CLIs (meeting content leaves machine — disable unless wanted); recommends unofficial 'pip install claude-cli' (DO NOT — supply-chain risk); install script modifies system (pip/brew). Doc half-Portuguese, self-contradicts on external APIs. Update 2026-10-05: Upstream 2026-09-05 restructure: body moved to references/detailed-guide.md; scripts byte-identical to prior review. Caveats unchanged. Drift 2026-11-19: upstream changed; update DEFERRED (see DEFERRED.md), local copy remains at the pinned commit.",
-      "buckets": [
-        "personal-assistant"
       ]
     },
     {
@@ -429,19 +403,6 @@
       "risk_notes": "RUNS SCRIPTS (clean): stdlib-only RICE prioritizer + interview analyzer, cwd-confined, no network. 'NLP-based' claim overstates keyword matching. Update 2026-10-05: frontmatter moved under metadata.aas-* / risk tag only; body unchanged. Update 2026-11-19: Both scripts changed: input validation, 5 MiB transcript cap, CSV-injection guard on export, refuse-overwrite on sample creation. Still stdlib-only, no network. Source path moved upstream from a bundle folder to the canonical skills/ path.",
       "buckets": [
         "general"
-      ]
-    },
-    {
-      "skill": "mcp-builder",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills",
-      "source_path": "plugins/agentic-bundle-automation-builder/skills/mcp-builder",
-      "pinned_commit": "ee66a9bf254b698c37ccb1a6c77b0733eecee65d",
-      "reviewed_by": "Amanuel (assisted by Claude line-by-line review of both scripts)",
-      "review_date": "2026-07-15",
-      "license": "MIT (upstream: Anthropic)",
-      "risk_notes": "RUNS SCRIPTS (clean): MCP build + eval harness. Egress only api.anthropic.com (ANTHROPIC_API_KEY from env) and the user-specified MCP server under test. Drift 2026-11-19: upstream changed; update DEFERRED (see DEFERRED.md), local copy remains at the pinned commit.",
-      "buckets": [
-        "agent-infrastructure"
       ]
     },
     {
@@ -691,6 +652,38 @@
       "usage": "Concept labels and IRIs referenced as classification tags on attorney-workflow skills (index.json `lmss` fields). The standard itself is neither redistributed nor modified: tools/lmss_align.py resolves tags against the canonical LMSS.owl downloaded at run time to a gitignored local cache. No extract of the ontology is committed to this repository.",
       "reviewed": "2026-07-26",
       "publisher_confirmation": "SALI (Jim) confirmed by email, 2026-07: use permitted with credit, provided the data is not used as the basis for a new taxonomy/code set. Both conditions are met by design: attribution in README + this ledger; tags reference LMSS concepts to classify this repo's own skills and no subset, extract, or derived code set of LMSS is published here."
+    }
+  ],
+  "retired": [
+    {
+      "skill": "gemini-deep-research",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills",
+      "source_path": "skills/gemini-deep-research",
+      "last_pinned_commit": "5e31f236726a988e833b39215d140b2173bf05c0",
+      "license": "MIT",
+      "decision_date": "2026-12-09",
+      "reason": "Rarely use Gemini; upstream rewrote the script for a preview model with no live API test. Built-in deep research covers the job.",
+      "restore": "Last present in this repo at commit bccfd45: git checkout bccfd45 -- skills/gemini-deep-research, then restore its index.json node/edges and manifest entry from the same commit and rebuild."
+    },
+    {
+      "skill": "audio-transcriber",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills",
+      "source_path": "skills/audio-transcriber",
+      "last_pinned_commit": "bdacd76ed9e388733b5f91a5c75a4e8183a7c0b5",
+      "license": "MIT",
+      "decision_date": "2026-12-09",
+      "reason": "Not used; upstream now states no license file or verifiable source repo is bundled.",
+      "restore": "Last present in this repo at commit bccfd45: git checkout bccfd45 -- skills/audio-transcriber, then restore its index.json node/edges and manifest entry from the same commit and rebuild."
+    },
+    {
+      "skill": "mcp-builder",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills",
+      "source_path": "plugins/agentic-bundle-automation-builder/skills/mcp-builder",
+      "last_pinned_commit": "ee66a9bf254b698c37ccb1a6c77b0733eecee65d",
+      "license": "MIT (upstream: Anthropic)",
+      "decision_date": "2026-12-09",
+      "reason": "Superseded by Anthropic's first-party MCP server development plugin.",
+      "restore": "Last present in this repo at commit bccfd45: git checkout bccfd45 -- skills/mcp-builder, then restore its index.json node/edges and manifest entry from the same commit and rebuild."
     }
   ]
 }

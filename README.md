@@ -59,12 +59,12 @@ Buckets are metadata, not folders — a skill can live in more than one.
 
 | Bucket | Skills | Status |
 |---|---:|---|
-| personal-assistant | 15 | active |
-| agent-infrastructure | 15 | active |
+| personal-assistant | 14 | active |
+| agent-infrastructure | 14 | active |
 | attorney-workflow | 13 | active |
 | dev-operations | 12 | active |
 | market-analysis | 11 | active |
-| general | 11 | active |
+| general | 10 | active |
 | web-application | 9 | active |
 | software-architecture | 8 | active |
 | hedera | 5 | active |
@@ -82,7 +82,6 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [`morning-music-alarm`](skills/morning-music-alarm/SKILL.md) | Sonos wake-up music via curl-only SOAP |
 | [`daily-brief-export`](skills/daily-brief-export/SKILL.md) | Token-protected JSON endpoint exporting calendar/email/tasks |
 | [`internal-comms`](skills/internal-comms/SKILL.md) | Status reports, leadership updates, and newsletters in repeatable formats (Anthropic) |
-| [`audio-transcriber`](skills/audio-transcriber/SKILL.md) | Local Whisper transcription of meetings/audio to structured markdown — ⚠ see manifest |
 | [`time-ledger`](skills/time-ledger/SKILL.md) | Natural-language time tracking into user's own Notion DB |
 | [`privacy-mask`](skills/privacy-mask/SKILL.md) | PII/secret redaction in screenshots via OCR — ⚠ see manifest |
 | [`proactive-announce-policy`](skills/proactive-announce-policy/SKILL.md) | Deterministic voice/chat/silence announce routing with state-file dedup |
@@ -102,7 +101,6 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [`agent-resume-protocol`](skills/agent-resume-protocol/SKILL.md) | Detect interruptions, log intent breadcrumbs, reconstruct state, resume one step |
 | [`verify-before-trusting-memory`](skills/verify-before-trusting-memory/SKILL.md) | Live-test remembered facts before acting; date every fact update |
 | [`launchagent-scheduling`](skills/launchagent-scheduling/SKILL.md) | LaunchAgents vs cron vs session-scoped scheduling, with manifest conventions |
-| [`mcp-builder`](skills/mcp-builder/SKILL.md) | Build and evaluate MCP servers (Anthropic) — ⚠ see manifest |
 | [`effective-agent-skills`](skills/effective-agent-skills/SKILL.md) | How to author effective agent skills, with a security checklist |
 | [`skill-distiller`](skills/skill-distiller/SKILL.md) | Guardrails-first meta-skill: distill operational lessons into governed, falsifiable skills — evidence gate, boundary card, staleness falsifiers |
 | [`model-delegation`](skills/model-delegation/SKILL.md) | Two-dial task triage (model tier x effort): orchestrator assesses, delegates to cheapest capable tier, gates output via risk-tiered verify loop |
@@ -164,7 +162,6 @@ Buckets are metadata, not folders — a skill can live in more than one.
 
 | Skill | Use it for |
 |---|---|
-| [`gemini-deep-research`](skills/gemini-deep-research/SKILL.md) | Autonomous multi-step research with cited reports via Gemini API |
 | [`bulletmind`](skills/bulletmind/SKILL.md) | Any input into clean hierarchical bullet notes |
 | [`professional-proofreader`](skills/professional-proofreader/SKILL.md) | Proofread and correct documents while preserving voice |
 | [`research-prompt`](skills/research-prompt/SKILL.md) | Turns vague asks into one precise deep-research prompt |
@@ -229,7 +226,7 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills) @ `5e31f23` | 23 skills: 9 web-application, 5 agent-infrastructure, 5 general, 4 personal-assistant (intake 2026-07-15; 11 rejected — see manifest.json) |
 | [hedera-skills](https://github.com/hedera-dev/hedera-skills) @ `8b1fccd` | 5 hedera skills: agent-kit-plugin, agent-kit-hook, agent-kit-policy, hedera-consensus-service, hedera-token-service (intake 2026-11-07, Apache-2.0; other 20 skills not taken) |
 
-**Last upstream sync: 2026-11-19.** 31 Agentic Awesome Skills entries were diff-reviewed and re-pinned to `444f05e`; four (`gemini-deep-research`, `audio-transcriber`, `mcp-builder`, `react-best-practices`) are held at their earlier pins, with reasons and triggers in [DEFERRED.md](DEFERRED.md). The commits in the table above are the original intake commits; the current pin for every third-party skill is in [manifest.json](manifest.json). One adopted update changed a skill's character rather than its details: upstream rewrote `frontend-design`, dropping its opinionated anti-template stance. It is adopted on trial, and the revert steps and trigger are in [DEFERRED.md](DEFERRED.md).
+**Last upstream sync: 2026-11-19.** 31 Agentic Awesome Skills entries were diff-reviewed and re-pinned to `444f05e`; one (`react-best-practices`) is held at its earlier pin, with the reason and trigger in [DEFERRED.md](DEFERRED.md). Three others held at that sync (`gemini-deep-research`, `audio-transcriber`, `mcp-builder`) were retired on 2026-12-09; reasons and restore steps are under `retired` in [manifest.json](manifest.json). The commits in the table above are the original intake commits; the current pin for every third-party skill is in [manifest.json](manifest.json). One adopted update changed a skill's character rather than its details: upstream rewrote `frontend-design`, dropping its opinionated anti-template stance. It is adopted on trial, and the revert steps and trigger are in [DEFERRED.md](DEFERRED.md).
 
 Originals were copied, never moved. Scripts keep machine-specific paths as working references.
 

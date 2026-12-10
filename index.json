@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-19",
+  "updated": "2026-12-09",
   "description": "Source of truth for this repo. Nodes are skills, sources, and humans. Edges are typed relationships. README bucket tables are generated from this file.",
   "buckets": [
     "general",
@@ -489,16 +489,6 @@
       "risk": "third-party, DELEGATED TRUST: external server unvetted — see manifest"
     },
     {
-      "id": "gemini-deep-research",
-      "type": "skill",
-      "buckets": [
-        "general"
-      ],
-      "description": "Autonomous multi-step research with cited reports via Gemini API",
-      "review_date": "2026-07-15",
-      "risk": "third-party, one clean script; needs GEMINI_API_KEY"
-    },
-    {
       "id": "bulletmind",
       "type": "skill",
       "buckets": [
@@ -527,16 +517,6 @@
       "description": "Proofread and correct documents while preserving voice",
       "review_date": "2026-11-19",
       "risk": "third-party, markdown-only advisory"
-    },
-    {
-      "id": "audio-transcriber",
-      "type": "skill",
-      "buckets": [
-        "personal-assistant"
-      ],
-      "description": "Local Whisper transcription of meetings/audio to structured markdown",
-      "review_date": "2026-07-15",
-      "risk": "third-party, RUNS SCRIPTS: local processing, but see manifest caveats (pip installs, CLI piping)"
     },
     {
       "id": "time-ledger",
@@ -907,16 +887,6 @@
       "description": "PM toolkit: RICE prioritization and customer-interview analysis scripts",
       "review_date": "2026-11-19",
       "risk": "third-party, RUNS SCRIPTS (clean, stdlib-only, no network)"
-    },
-    {
-      "id": "mcp-builder",
-      "type": "skill",
-      "buckets": [
-        "agent-infrastructure"
-      ],
-      "description": "Build and evaluate MCP servers (Anthropic)",
-      "review_date": "2026-07-15",
-      "risk": "third-party, RUNS SCRIPTS (clean); egress only Anthropic API + server under test"
     },
     {
       "id": "effective-agent-skills",
@@ -1386,11 +1356,6 @@
       "type": "copied-from"
     },
     {
-      "from": "mcp-builder",
-      "to": "src-aas-2",
-      "type": "copied-from"
-    },
-    {
       "from": "effective-agent-skills",
       "to": "src-aas-2",
       "type": "copied-from"
@@ -1447,11 +1412,6 @@
     },
     {
       "from": "product-manager-toolkit",
-      "to": "amanuel",
-      "type": "reviewed-by"
-    },
-    {
-      "from": "mcp-builder",
       "to": "amanuel",
       "type": "reviewed-by"
     },
@@ -1807,11 +1767,6 @@
       "type": "reviewed-by"
     },
     {
-      "from": "gemini-deep-research",
-      "to": "src-aas",
-      "type": "copied-from"
-    },
-    {
       "from": "bulletmind",
       "to": "src-aas",
       "type": "copied-from"
@@ -1823,11 +1778,6 @@
     },
     {
       "from": "professional-proofreader",
-      "to": "src-aas",
-      "type": "copied-from"
-    },
-    {
-      "from": "audio-transcriber",
       "to": "src-aas",
       "type": "copied-from"
     },
@@ -1852,11 +1802,6 @@
       "type": "copied-from"
     },
     {
-      "from": "gemini-deep-research",
-      "to": "amanuel",
-      "type": "reviewed-by"
-    },
-    {
       "from": "bulletmind",
       "to": "amanuel",
       "type": "reviewed-by"
@@ -1868,11 +1813,6 @@
     },
     {
       "from": "professional-proofreader",
-      "to": "amanuel",
-      "type": "reviewed-by"
-    },
-    {
-      "from": "audio-transcriber",
       "to": "amanuel",
       "type": "reviewed-by"
     },
@@ -1895,18 +1835,6 @@
       "from": "privacy-mask",
       "to": "amanuel",
       "type": "reviewed-by"
-    },
-    {
-      "from": "research-prompt",
-      "to": "gemini-deep-research",
-      "type": "use-with",
-      "note": "research-prompt crafts the brief; gemini-deep-research executes it"
-    },
-    {
-      "from": "audio-transcriber",
-      "to": "internal-comms",
-      "type": "use-with",
-      "note": "transcripts feed status updates and meeting summaries"
     },
     {
       "from": "ai-agents-architect",

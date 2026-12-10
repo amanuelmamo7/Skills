@@ -12,12 +12,12 @@
     {
       "name": "skills-library",
       "source": "./",
-      "description": "The full curated library (98 skills across 9 buckets)."
+      "description": "The full curated library (95 skills across 9 buckets)."
     },
     {
       "name": "general",
       "source": "./plugins/general",
-      "description": "Research, writing, and thinking utilities: deep research, research briefs, note synthesis, proofreading. (11 skills)"
+      "description": "Research, writing, and thinking utilities: deep research, research briefs, note synthesis, proofreading. (10 skills)"
     },
     {
       "name": "web-application",
@@ -37,12 +37,12 @@
     {
       "name": "personal-assistant",
       "source": "./plugins/personal-assistant",
-      "description": "Executive-assistant capabilities: briefs, comms, transcription, time tracking, redaction, reminders. (15 skills)"
+      "description": "Executive-assistant capabilities: briefs, comms, transcription, time tracking, redaction, reminders. (14 skills)"
     },
     {
       "name": "agent-infrastructure",
       "source": "./plugins/agent-infrastructure",
-      "description": "Building and running agents: design patterns, orchestration, scheduling, memory. (15 skills)"
+      "description": "Building and running agents: design patterns, orchestration, scheduling, memory. (14 skills)"
     },
     {
       "name": "dev-operations",

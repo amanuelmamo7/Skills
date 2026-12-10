@@ -5,7 +5,7 @@ description: Routing map of Amanuel's entire skill library. Consult FIRST when d
 
 # Skills Dispatcher
 
-Generated from index.json (97 skills). Do not edit by hand — run `python3 tools/build.py`.
+Generated from index.json (94 skills). Do not edit by hand — run `python3 tools/build.py`.
 
 How to use: find the bucket matching the task domain, pick the skill whose
 one-liner fits, then CHECK the routing rules and caveats below before invoking.
@@ -24,7 +24,6 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `morning-music-alarm` — Sonos wake-up music via curl-only SOAP
 - `daily-brief-export` — Token-protected JSON endpoint exporting calendar/email/tasks
 - `internal-comms` — Status reports, leadership updates, and newsletters in repeatable formats (Anthropic)
-- `audio-transcriber` ⚠ — Local Whisper transcription of meetings/audio to structured markdown
 - `time-ledger` — Natural-language time tracking into user's own Notion DB
 - `privacy-mask` ⚠ — PII/secret redaction in screenshots via OCR
 - `proactive-announce-policy` — Deterministic voice/chat/silence announce routing with state-file dedup
@@ -41,7 +40,6 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `agent-resume-protocol` — Detect interruptions, log intent breadcrumbs, reconstruct state, resume one step
 - `verify-before-trusting-memory` — Live-test remembered facts before acting; date every fact update
 - `launchagent-scheduling` — LaunchAgents vs cron vs session-scoped scheduling, with manifest conventions
-- `mcp-builder` ⚠ — Build and evaluate MCP servers (Anthropic)
 - `effective-agent-skills` — How to author effective agent skills, with a security checklist
 - `skill-distiller` — Guardrails-first meta-skill: distill operational lessons into governed, falsifiable skills — evidence gate, boundary card, staleness falsifiers
 - `model-delegation` — Two-dial task triage (model tier x effort): orchestrator assesses, delegates to cheapest capable tier, gates output via risk-tiered verify loop
@@ -90,18 +88,6 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `investor-profile-template` — Financial-profile template: horizon, risk, liquidity, watchlist, delivery preferences
 - `analyst-house-style` ✓ — Eight non-negotiable analysis rules as a pre-ship rigor checklist
 
-### general
-- `gemini-deep-research` — Autonomous multi-step research with cited reports via Gemini API
-- `bulletmind` — Any input into clean hierarchical bullet notes
-- `professional-proofreader` — Proofread and correct documents while preserving voice
-- `research-prompt` — Turns vague asks into one precise deep-research prompt
-- `efficient-web-research` — Token-efficient web research protocol
-- `decision-log-keeping` — Append-only decision log with LOCKED/PROPOSED/OPEN statuses and supersede rules
-- `deferred-work-register` — What / why-not-now / trigger register for consciously postponed work
-- `concise-planning` — Plan work concisely before executing multi-step tasks
-- `product-manager-toolkit` ⚠ — PM toolkit: RICE prioritization and customer-interview analysis scripts
-- `begin-task` — Human-invoked Phase-0 ritual: dispatcher route, model-delegation triage, covenant check, gate record — the front door session-gate verifies
-
 ### web-application
 - `form-cro` — Form conversion-rate optimization methodology
 - `frontend-design` — Design direction and visual quality guidance for web UI
@@ -112,6 +98,17 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `seo-audit` — Diagnostic-only SEO audit framework
 - `shadcn` ⚠ — shadcn/ui component workflows via the official CLI
 - `tailwind-patterns` — Tailwind CSS v4 patterns and reference
+
+### general
+- `bulletmind` — Any input into clean hierarchical bullet notes
+- `professional-proofreader` — Proofread and correct documents while preserving voice
+- `research-prompt` — Turns vague asks into one precise deep-research prompt
+- `efficient-web-research` — Token-efficient web research protocol
+- `decision-log-keeping` — Append-only decision log with LOCKED/PROPOSED/OPEN statuses and supersede rules
+- `deferred-work-register` — What / why-not-now / trigger register for consciously postponed work
+- `concise-planning` — Plan work concisely before executing multi-step tasks
+- `product-manager-toolkit` ⚠ — PM toolkit: RICE prioritization and customer-interview analysis scripts
+- `begin-task` — Human-invoked Phase-0 ritual: dispatcher route, model-delegation triage, covenant check, gate record — the front door session-gate verifies
 
 ### software-architecture
 - `cqrs-implementation` — CQRS command/query separation with read-model synchronization
@@ -146,8 +143,6 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `security-audit-vibe-coded-app` → `effective-agent-skills` — effective-agent-skills ships a third-party-skill security checklist that mirrors this repo's intake
 - `pre-deploy-gate` → `ai-build-house-rules` — the gate enforces the house rules in CI
 - `secret-rotation-drill` → `incident-runbook` — rotation drill is the practiced form of the secret-compromise scenario
-- `research-prompt` → `gemini-deep-research` — research-prompt crafts the brief; gemini-deep-research executes it
-- `audio-transcriber` → `internal-comms` — transcripts feed status updates and meeting summaries
 - `skill-distiller` → `effective-agent-skills`
 - `commercial-contract-review` → `litigation-hold-and-triage`
 - `regulatory-change-analysis` → `commercial-contract-review`
@@ -181,10 +176,8 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `shadcn` — third-party, RUNS COMMANDS: instructs npx shadcn CLI use on demand (auto-run at load removed upstream 2026-11-19); npm supply-chain exposure — see manifest.json
 - `agent-self-scheduling` — third-party, HIGH CONSEQUENCE: unattended execution — explicit user request only, see manifest
 - `agent-memory-mcp` — third-party, DELEGATED TRUST: external server unvetted — see manifest
-- `audio-transcriber` — third-party, RUNS SCRIPTS: local processing, but see manifest caveats (pip installs, CLI piping)
 - `privacy-mask` — third-party, DELEGATED TRUST: external pip package unvetted — see manifest
 - `product-manager-toolkit` — third-party, RUNS SCRIPTS (clean, stdlib-only, no network)
-- `mcp-builder` — third-party, RUNS SCRIPTS (clean); egress only Anthropic API + server under test
 - `session-gate` — first-party ⚠ — RUNS SCRIPTS + WRITES GLOBAL CONFIG: installer merges hooks into ~/.claude/settings.json (explicit user request + proposed-diff gate + backup only); hook scripts execute on every session start, prompt, and edit; kill switch SESSION_GATE_DISABLE=1 at claude launch; fail-open
 
 ## Standing rules
