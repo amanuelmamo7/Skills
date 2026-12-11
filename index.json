@@ -664,7 +664,7 @@
       "buckets": [
         "general"
       ],
-      "description": "Append-only decision log with LOCKED/PROPOSED/OPEN statuses and supersede rules",
+      "description": "Append-only decision log with an index, five statuses, a significance threshold and supersede rules",
       "review_date": "2026-07-15",
       "risk": "first-party (distilled)"
     },
@@ -674,7 +674,7 @@
       "buckets": [
         "general"
       ],
-      "description": "What / why-not-now / trigger register for consciously postponed work",
+      "description": "What / why-not-now / trigger register for consciously postponed work, with a periodic sweep",
       "review_date": "2026-07-15",
       "risk": "first-party (distilled)"
     },
