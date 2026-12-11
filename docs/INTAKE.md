@@ -4,12 +4,20 @@ Run this before any skill from another repo enters this library. No exceptions, 
 
 ## Checklist
 
+0. **Scan it first.** Put the candidate in a scratch folder outside `skills/` and run
+   `python3 skills/skill-scanner/scripts/scan_skill.py <candidate-folder>`. Attach the
+   finding counts to the review. The scanner is a pattern matcher: it gives you leads
+   (hidden characters, injection phrases, risky script calls, symlinks, hooks), and it
+   lists every file it read or skipped. A clean scan is **not** a pass, and security-themed
+   skills will flag for quoting attacks. Steps 1–5 still apply in full.
 1. **Read the entire SKILL.md.** Do the instructions only do what the description claims?
 2. **Commands and network.** Does it tell the agent to run shell commands, fetch URLs, or send data anywhere? Each one must be justified and visible. Hidden or obfuscated instructions = reject.
 3. **Scripts.** Any `scripts/` files get line-by-line review — highest risk tier. Markdown-only skills are lower risk (but prompt injection is still possible).
 4. **Data sensitivity.** Does it handle credentials, personal data, or client data? For attorney-workflow skills, treat this as a confidentiality question.
 5. **License.** MIT / Apache-2.0 / BSD = fine. No license = don't vendor it; link to it instead.
-6. **Record it.** Copy the skill in (never link or submodule), then add a manifest.json entry:
+6. **Record it.** Copy the skill in (never link or submodule), add a manifest.json entry
+   (below), then run `python3 tools/scan_third_party.py` and give every new baseline
+   entry a note:
 
 ```json
 {
@@ -38,4 +46,15 @@ See [EVALS.md](EVALS.md). Fictional fixtures only; never real client or personal
 1. Read the diff between `pinned_commit` and upstream HEAD.
 2. Re-run the checklist on the changed parts only.
 3. Copy the new version in, update `pinned_commit` and `review_date`.
-4. Commit with a note describing what changed upstream.
+4. Run `python3 tools/scan_third_party.py`. It reports only findings that are not in
+   `docs/scan-baseline.json`. Review each new one; when it is acceptable, run
+   `--update` and replace its `UNREVIEWED` note with the reason.
+5. Commit with a note describing what changed upstream.
+
+## Scanner baseline
+
+`docs/scan-baseline.json` lists scanner findings on third-party skills that were reviewed
+and accepted, each with a note saying why. `tools/scan_third_party.py` fails on any new
+finding rated high or critical and on any entry still marked `UNREVIEWED`. It runs in
+`/pre-publish-check`. `skill-scanner` itself is a locally modified copy (see its
+manifest.json entry), so upstream changes to it are merged by hand.

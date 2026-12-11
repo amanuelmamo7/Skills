@@ -109,8 +109,8 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `professional-proofreader` — Proofread and correct documents while preserving voice
 - `research-prompt` — Turns vague asks into one precise deep-research prompt
 - `efficient-web-research` — Token-efficient web research protocol
-- `decision-log-keeping` — Append-only decision log with LOCKED/PROPOSED/OPEN statuses and supersede rules
-- `deferred-work-register` — What / why-not-now / trigger register for consciously postponed work
+- `decision-log-keeping` — Append-only decision log with an index, five statuses, a significance threshold and supersede rules
+- `deferred-work-register` — What / why-not-now / trigger register for consciously postponed work, with a periodic sweep
 - `concise-planning` — Plan work concisely before executing multi-step tasks
 - `product-manager-toolkit` ⚠ — PM toolkit: RICE prioritization and customer-interview analysis scripts
 - `begin-task` — Human-invoked Phase-0 ritual: dispatcher route, model-delegation triage, covenant check, gate record — the front door session-gate verifies

@@ -11,8 +11,8 @@ Raw daily logs are append-only and noisy; long-term memory should be small and d
 
 1. Read the past week's raw daily logs and the current long-term memory file (`MEMORY.md` and `USER.md` in the original layout).
 2. Extract only what's *durable*: stated preferences, decisions and their reasons, recurring people/projects and how they connect, corrections the user made, workflow changes that stuck. Skip anything that only mattered that day.
-3. Merge into the long-term file — update or replace stale entries rather than appending duplicates. The file should stay readable end-to-end; if it's growing without bound, the curation is failing.
-4. Note in the daily log that maintenance ran, so the next session can see it happened.
+3. Update the long-term file one item at a time. Keep each durable fact as its own dated line. Add new lines, correct a stale line by editing that line only, and delete a line only when it is no longer true. Never regenerate or re-summarize the whole file: a full rewrite by a model drops detail that cannot be recovered. If the file needs restructuring, propose the new layout to the user instead of doing it in the pass. The file should stay readable end-to-end; if it's growing without bound, the curation is failing.
+4. Note in the daily log that maintenance ran, with a count of lines added, edited and removed, so the next session can see what changed.
 
 The discipline that makes this work: **distill, don't accumulate.** A memory file that doubles every month is a log, not a memory.
 

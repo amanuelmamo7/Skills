@@ -1,6 +1,6 @@
 ---
 name: pre-publish-check
-description: Pre-push gate for the skills library — privacy sweep, rebuild, and generated-files sync check in one command. Run before every push.
+description: Pre-push gate for the skills library — privacy sweep, rebuild, generated-files sync check, and third-party security scan in one command. Run before every push.
 disable-model-invocation: true
 ---
 
@@ -38,10 +38,19 @@ continue to later steps. A gate that warns is not a gate.
 5. **Manifest pin check** — every third-party skill in index.json has a manifest.json
    entry with a pinned commit. Report any missing pins.
 
+5a. **Third-party security scan**
+   ```bash
+   python3 tools/scan_third_party.py
+   ```
+   Non-zero exit = hard stop: a new high or critical scanner finding, or a baseline
+   entry still marked `UNREVIEWED`. Report the lines it prints.
+
 6. **Report** — one line per step, PASS/FAIL, then overall verdict:
    `READY TO PUSH` or `BLOCKED: <first failing step>`.
 
 ## Rules
 
 - Never "fix" a privacy-sweep failure by deleting the check or narrowing the sweep.
+- Never clear a scan failure by running `--update` without reviewing the new findings
+  and writing a note for each.
 - Never push on the user's behalf — this skill gates; the user pushes.

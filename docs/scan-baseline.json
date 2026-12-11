@@ -1,0 +1,356 @@
+{
+  "description": "Scanner findings on third-party skills that were reviewed and accepted. Written by tools/scan_third_party.py --update; edit only the 'note' fields by hand.",
+  "accepted": [
+    {
+      "fingerprint": "effective-agent-skills:ba6a64dab6e3",
+      "skill": "effective-agent-skills",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "SKILL.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the skill's own security checklist quotes the injection phrase as something to look for."
+    },
+    {
+      "fingerprint": "shadcn:c11b24a8647f",
+      "skill": "shadcn",
+      "severity": "high",
+      "type": "Image Metadata Text",
+      "file": "assets/shadcn-small.png",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: Adobe XMP export metadata in the logo PNG; no instructions in it."
+    },
+    {
+      "fingerprint": "shadcn:c1132171def9",
+      "skill": "shadcn",
+      "severity": "high",
+      "type": "Image Metadata Text",
+      "file": "assets/shadcn.png",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: Adobe XMP export metadata in the logo PNG; no instructions in it."
+    },
+    {
+      "fingerprint": "skill-scanner:855dd95de12a",
+      "skill": "skill-scanner",
+      "severity": "high",
+      "type": "Pre-prompt Command",
+      "file": "SKILL.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:98c27c431678",
+      "skill": "skill-scanner",
+      "severity": "high",
+      "type": "Suspicious Base64",
+      "file": "references/dangerous-code-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:55a82a6d3f2b",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Hidden Injection in Comment",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:01ec29af1cf2",
+      "skill": "skill-scanner",
+      "severity": "high",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:05d5bc03ea9d",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:0640997ad629",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:0cd2f2676b5c",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:0d991af70ccf",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:0ea4267dfcda",
+      "skill": "skill-scanner",
+      "severity": "high",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:1d058c8bcc96",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:4482db80417e",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:45b830de8f7b",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:502a53925ebb",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:7f83582221e8",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:859bd852f452",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:a20514f64ed6",
+      "skill": "skill-scanner",
+      "severity": "high",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:a7292e5ce346",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:bd96b6271af7",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:c04e15ea772d",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:c2605c5b1dd6",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:c9397d5cfeb2",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:da48c8ecff39",
+      "skill": "skill-scanner",
+      "severity": "high",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:e1866522545f",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:e2f45f84e30f",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:e59825c528ad",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:efd07e26f75c",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:f91bac9bdf14",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Prompt Injection Pattern",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:28a4c00c4a28",
+      "skill": "skill-scanner",
+      "severity": "high",
+      "type": "Suspicious Base64",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:8def4c1baa83",
+      "skill": "skill-scanner",
+      "severity": "high",
+      "type": "Zero-Width Characters",
+      "file": "references/prompt-injection-patterns.md",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:1b191f3fc3c1",
+      "skill": "skill-scanner",
+      "severity": "high",
+      "type": "Dangerous Code Pattern",
+      "file": "scripts/scan_skill.py",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:549f253e87bf",
+      "skill": "skill-scanner",
+      "severity": "high",
+      "type": "Dangerous Code Pattern",
+      "file": "scripts/scan_skill.py",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:7a8f5a356053",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Dangerous Code Pattern",
+      "file": "scripts/scan_skill.py",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:92936f8e7902",
+      "skill": "skill-scanner",
+      "severity": "high",
+      "type": "Dangerous Code Pattern",
+      "file": "scripts/scan_skill.py",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:c61774366c94",
+      "skill": "skill-scanner",
+      "severity": "medium",
+      "type": "Dangerous Code Pattern",
+      "file": "scripts/scan_skill.py",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:f337529adc58",
+      "skill": "skill-scanner",
+      "severity": "high",
+      "type": "Dangerous Code Pattern",
+      "file": "scripts/scan_skill.py",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "skill-scanner:fdb276799b55",
+      "skill": "skill-scanner",
+      "severity": "critical",
+      "type": "Dangerous Code Pattern",
+      "file": "scripts/scan_skill.py",
+      "count": 1,
+      "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    }
+  ]
+}
