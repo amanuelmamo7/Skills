@@ -55,10 +55,10 @@
       "pin_note": "intake commit; current per-skill pins live in manifest.json (last sync 2026-11-19)"
     },
     {
-      "id": "src-streamez",
+      "id": "src-streamsmart",
       "type": "source",
-      "name": "StreamEZ project docs",
-      "location": "~/dev/StreamEZ"
+      "name": "StreamSmart project docs",
+      "location": "private repository (live app: https://streamsmart-web.vercel.app)"
     },
     {
       "id": "daily-brief-app",
@@ -91,10 +91,10 @@
       "role": "schedules recurring agent jobs (survives sleep/reboot)"
     },
     {
-      "id": "streamez-app",
+      "id": "streamsmart-app",
       "type": "system",
-      "name": "StreamEZ app",
-      "role": "production web product (Next.js)"
+      "name": "StreamSmart app",
+      "role": "production web product (Next.js) — https://streamsmart-web.vercel.app"
     },
     {
       "id": "vercel",
@@ -1575,106 +1575,106 @@
     },
     {
       "from": "decision-log-keeping",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
       "from": "deferred-work-register",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
       "from": "ai-build-house-rules",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
       "from": "security-audit-vibe-coded-app",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
       "from": "adversarial-fresh-context-audit",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
       "from": "incident-runbook",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
       "from": "secret-rotation-drill",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
       "from": "solo-founder-oncall-policy",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
       "from": "postgres-migration-rollback-policy",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
       "from": "cloud-cost-guardrails",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
       "from": "pre-deploy-gate",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
       "from": "cloud-account-hardening",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
       "from": "solo-founder-build-plan",
-      "to": "src-streamez",
+      "to": "src-streamsmart",
       "type": "distilled-from"
     },
     {
-      "from": "streamez-app",
+      "from": "streamsmart-app",
       "to": "vercel",
       "type": "depends-on"
     },
     {
-      "from": "streamez-app",
+      "from": "streamsmart-app",
       "to": "neon-postgres",
       "type": "depends-on"
     },
     {
-      "from": "streamez-app",
+      "from": "streamsmart-app",
       "to": "clerk-auth",
       "type": "depends-on"
     },
     {
-      "from": "streamez-app",
+      "from": "streamsmart-app",
       "to": "inngest",
       "type": "depends-on"
     },
     {
-      "from": "streamez-app",
+      "from": "streamsmart-app",
       "to": "upstash-redis",
       "type": "depends-on"
     },
     {
-      "from": "streamez-app",
+      "from": "streamsmart-app",
       "to": "cloudflare",
       "type": "depends-on"
     },
     {
-      "from": "streamez-app",
+      "from": "streamsmart-app",
       "to": "sentry",
       "type": "depends-on"
     },
     {
-      "from": "streamez-app",
+      "from": "streamsmart-app",
       "to": "tmdb-api",
       "type": "depends-on"
     },
