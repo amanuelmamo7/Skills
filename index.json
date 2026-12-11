@@ -58,7 +58,7 @@
       "id": "src-streamsmart",
       "type": "source",
       "name": "StreamSmart project docs",
-      "location": "private repository (live app: https://streamsmart-web.vercel.app)"
+      "location": "private repository (live app: https://streamsmart.app)"
     },
     {
       "id": "daily-brief-app",
@@ -94,7 +94,7 @@
       "id": "streamsmart-app",
       "type": "system",
       "name": "StreamSmart app",
-      "role": "production web product (Next.js) — https://streamsmart-web.vercel.app"
+      "role": "production web product (Next.js) — https://streamsmart.app"
     },
     {
       "id": "vercel",

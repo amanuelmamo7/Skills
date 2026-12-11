@@ -130,7 +130,7 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [`mediation-prep`](skills/mediation-prep/SKILL.md) | Party-side mediation preparation: mediation statement, interest map, settlement ranges, caucus strategy, process readiness · SALI: Mediation Practice; Alternative Dispute Resolution Practice |
 | [`tax-analysis`](skills/tax-analysis/SKILL.md) | Federal income tax four-stage framework (income, deductions, timing, attribution) + SALT constitutional overlay + Subchapter K entity overlay (partnerships/LLCs: formation, allocations, distributions, sales of interests, S corp contrast) — reads the actual IRC at runtime via a 1,896-section page index · SALI: Tax Law |
 
-### dev-operations (distilled from [StreamSmart](https://streamsmart-web.vercel.app) project practice)
+### dev-operations (distilled from [StreamSmart](https://streamsmart.app) project practice)
 
 | Skill | Use it for |
 |---|---|

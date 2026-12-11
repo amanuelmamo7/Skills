@@ -23,7 +23,7 @@ BUCKET_NOTES = {
     "general": " (third-party AAS + distilled first-party)",
     "attorney-workflow": "",
     "projects": "",
-    "dev-operations": " (distilled from [StreamSmart](https://streamsmart-web.vercel.app) project practice)",
+    "dev-operations": " (distilled from [StreamSmart](https://streamsmart.app) project practice)",
     "software-architecture": " (third-party, from Agentic Awesome Skills — per-skill pins in manifest.json)",
     "job-search": " (third-party, from Proficiently — pinned `9bc1f6f` — plus first-party crawl)",
 }
