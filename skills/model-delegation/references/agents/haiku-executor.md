@@ -31,7 +31,8 @@ End every completed task with exactly:
 
 ```
 == SELF-REPORT ==
-MODEL:    <the model tier you are actually running as>
+MODEL:    <the exact model name you are running as, from your own system information>
+EFFORT:   <your effort level if shown to you; otherwise "effort not visible">
 SPEC:     <the task in one line>
 CHANGES:  <one line per file: path — what changed and why>
 CHECKS:   <per verification: exact command → exit code, then last 3 lines of raw

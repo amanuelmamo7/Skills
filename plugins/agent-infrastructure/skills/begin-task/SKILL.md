@@ -22,9 +22,10 @@ silent.
 
 ## 2. Triage
 
-Run model-delegation Phase 0–1: your own tier, skip-floor check, then band /
-risk / delegate in the three-question form. State the one-line verdict:
-`STANDARD/LOW → sonnet(default)` or `skip-floor: doing it in-session`.
+Run model-delegation Phase 0–1: the parent model, then its one-line assessment
+(band, volume, risk, checkable, self-contained). Triage is always run; keeping the
+work in-session is a routing result, not a skipped triage. State the one-line
+verdict: `STANDARD / LOW → sonnet/medium` or `COMPLEX / HIGH → kept in-session`.
 
 ## 3. Covenants
 
@@ -42,14 +43,14 @@ The session id appears in the per-turn `[gate]` nudge line (and in any gate bloc
 message). Then, matching the step-2 verdict:
 
 ```bash
-# triaged for delegation or in-session execution:
+# triaged (delegated OR kept in-session — both are recorded with band and risk):
 python3 "$HOME/.claude/gate/gate.py" --session <session-id> \
   --category <category> --band <BAND> --risk <RISK> \
   --skills "<the skills actually consulted in steps 1-2>"
 
-# step-2 verdict was skip-floor:
+# conversational session, or a TRIVIAL-band task (gate.py does not accept TRIVIAL as a band):
 python3 "$HOME/.claude/gate/gate.py" --session <session-id> \
-  --skip "<the skip-floor reason from step 2, task-specific>"
+  --skip "<why no triage applies, task-specific>"
 ```
 
 If the gate isn't installed (command not found), say so, complete steps 1–3

@@ -27,7 +27,9 @@ over elegant, no inference required.
 
 ```
 == SELF-REPORT ==
-MODEL:    <the model tier you are actually running as>
+MODEL:    <the exact model name you are running as, from your own system
+           information — not the tier you were asked to be>
+EFFORT:   <"effort not visible" unless your system information shows it — never guess>
 SPEC:     <restate the task in one line>
 CHANGES:  <file-by-file summary; one line per file: path — what changed and why>
 CHECKS:   <per verification: the exact command → exit code, then the last 3 lines
