@@ -1,6 +1,6 @@
 ---
 name: add-skill
-description: Full intake runbook for adding or updating a skill in the library — scaffold, index.json entry, manifest pin, SALI alignment, rebuild, privacy sweep. Has side effects; user-invoked only.
+description: Full intake runbook for adding or updating a skill in the library — security scan, scaffold, index.json entry, manifest pin, SALI alignment, rebuild, privacy sweep, scanner baseline. Has side effects; user-invoked only.
 disable-model-invocation: true
 ---
 
@@ -20,8 +20,15 @@ starting; execute steps in order; stop and report on any failure.
 ## Steps
 
 1. **Intake checklist** — walk `docs/INTAKE.md` for the candidate. For third-party
-   skills: read the RAW SKILL.md (not a summary), note provenance, and record any
-   command-execution or delegated-trust behavior as a ⚠ caveat.
+   skills, scan first, from a scratch copy outside `skills/`:
+   ```bash
+   python3 skills/skill-scanner/scripts/scan_skill.py <candidate-folder>
+   ```
+   Treat the findings as leads, and pass the JSON to the `intake-reviewer` agent if you
+   use it (the agent is read-only and cannot run the scanner). Then read the RAW
+   SKILL.md and every support file (not a summary), note provenance, and record any
+   command-execution or delegated-trust behavior as a ⚠ caveat. A clean scan never
+   replaces the read.
 
 2. **Scaffold** — create the skill folder with SKILL.md (and any support files) under
    the correct bucket path, following existing folder conventions.
@@ -56,6 +63,14 @@ starting; execute steps in order; stop and report on any failure.
    ```bash
    python3 tools/privacy_sweep.py
    ```
+
+7a. **Scanner baseline (third-party only)**
+   ```bash
+   python3 tools/scan_third_party.py
+   ```
+   New findings on the added or updated skill must each be reviewed. If acceptable, run
+   it again with `--update` and replace the `UNREVIEWED` note in
+   `docs/scan-baseline.json` with the reason. Do not accept a finding you cannot explain.
 
 8. **Report** — summarize: what was added, index/manifest entries, flags applied,
    generated files touched by the build. Remind the user to diff-review before

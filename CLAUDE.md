@@ -29,9 +29,14 @@ Curated Claude Code skills library. Content + build pipeline, not an app.
    not either. High-stakes skills get `evals/spec.json`; fixtures are fictional only (this
    repo is public). Private skills keep their evals outside the repo. Rerun a skill's evals
    only after changing it, batched, `--baseline` only on first run or prompt changes.
+8. Third-party skills are scanned at intake and on every update with the vendored
+   `skill-scanner`, and `python3 tools/scan_third_party.py` must pass before any push.
+   Accepted findings live in `docs/scan-baseline.json`, each with a note; never run
+   `--update` to clear a failure without reviewing what is new. The scan is a second
+   check, not a substitute for the full read in `docs/INTAKE.md`.
 
 ## Workflow shortcuts
 
-- `/add-skill` — full intake runbook (scaffold → index → pin → align → build → sweep)
-- `/pre-publish-check` — pre-push gate (sweep + build + generated-files sync check)
+- `/add-skill` — full intake runbook (scan → scaffold → index → pin → align → build → sweep → scan baseline)
+- `/pre-publish-check` — pre-push gate (sweep + build + generated-files sync check + third-party scan)
 - `intake-reviewer` agent — reviews a candidate SKILL.md against the intake checklist
