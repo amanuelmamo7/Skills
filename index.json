@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "description": "Source of truth for this repo. Nodes are skills, sources, and humans. Edges are typed relationships. README bucket tables are generated from this file.",
   "buckets": [
     "general",
@@ -677,6 +677,16 @@
       "description": "What / why-not-now / trigger register for consciously postponed work, with a periodic sweep",
       "review_date": "2026-07-15",
       "risk": "first-party (distilled)"
+    },
+    {
+      "id": "ledger-keeping",
+      "type": "skill",
+      "buckets": [
+        "general"
+      ],
+      "description": "Per-project Ledger of state and history files: which record files to keep, the entry-file index, dated handoffs, lessons and changelog rules",
+      "review_date": "2026-12-11",
+      "risk": "first-party"
     },
     {
       "id": "ai-build-house-rules",
@@ -2391,6 +2401,41 @@
       "from": "gha-security-review",
       "to": "amanuel",
       "type": "reviewed-by"
+    },
+    {
+      "from": "ledger-keeping",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "ledger-keeping",
+      "to": "decision-log-keeping",
+      "type": "use-with",
+      "note": "ledger-keeping decides which files a project keeps; this skill is the format for DECISIONS.md"
+    },
+    {
+      "from": "ledger-keeping",
+      "to": "deferred-work-register",
+      "type": "use-with",
+      "note": "this skill is the format for DEFERRED.md"
+    },
+    {
+      "from": "ledger-keeping",
+      "to": "verify-before-trusting-memory",
+      "type": "use-with",
+      "note": "check a handoff or source note against disk before relying on it"
+    },
+    {
+      "from": "ledger-keeping",
+      "to": "agent-resume-protocol",
+      "type": "overlaps-with",
+      "note": "ledger handoff = planned transition between sessions; resume protocol = recovery after a scheduled agent dies mid-task"
+    },
+    {
+      "from": "solo-founder-build-plan",
+      "to": "ledger-keeping",
+      "type": "use-with",
+      "note": "the contract files are a Ledger; ledger-keeping covers setup, handoffs and upkeep"
     }
   ]
 }

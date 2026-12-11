@@ -64,7 +64,7 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | attorney-workflow | 13 | active |
 | dev-operations | 12 | active |
 | market-analysis | 11 | active |
-| general | 10 | active |
+| general | 11 | active |
 | web-application | 9 | active |
 | software-architecture | 8 | active |
 | hedera | 5 | active |
@@ -173,6 +173,7 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [`efficient-web-research`](skills/efficient-web-research/SKILL.md) | Token-efficient web research protocol |
 | [`decision-log-keeping`](skills/decision-log-keeping/SKILL.md) | Append-only decision log with an index, five statuses, a significance threshold and supersede rules |
 | [`deferred-work-register`](skills/deferred-work-register/SKILL.md) | What / why-not-now / trigger register for consciously postponed work, with a periodic sweep |
+| [`ledger-keeping`](skills/ledger-keeping/SKILL.md) | Per-project Ledger of state and history files: which record files to keep, the entry-file index, dated handoffs, lessons and changelog rules |
 | [`concise-planning`](skills/concise-planning/SKILL.md) | Plan work concisely before executing multi-step tasks |
 | [`product-manager-toolkit`](skills/product-manager-toolkit/SKILL.md) | PM toolkit: RICE prioritization and customer-interview analysis scripts — ⚠ see manifest |
 | [`skills-dispatcher`](skills/skills-dispatcher/SKILL.md) | Routing map of the whole library: buckets, preferences, pipelines, caveats (generated) |

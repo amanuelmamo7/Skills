@@ -17,6 +17,8 @@ A small set of repo-root files is the single source of truth. The reviewer you e
 4. **FEEDBACK.md** — qualitative input from informal testing, captured continuously.
 5. **CHANGELOG.md** — what shipped when, including an "Incidents" section once production exists.
 
+These files are the project's Ledger; the `ledger-keeping` skill covers setting them up, session handoffs and keeping them small.
+
 Plus a clean, message-clear git log — the reviewer reads it to understand evolution. These survive because they answer the reviewer's real questions: *what did you decide, what did you skip on purpose, what happened*. Code answers none of those.
 
 ## Phase 0 — before any code

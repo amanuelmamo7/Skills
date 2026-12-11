@@ -5,7 +5,7 @@ description: Routing map of Amanuel's entire skill library. Consult FIRST when d
 
 # Skills Dispatcher
 
-Generated from index.json (99 skills). Do not edit by hand — run `python3 tools/build.py`.
+Generated from index.json (100 skills). Do not edit by hand — run `python3 tools/build.py`.
 
 How to use: find the bucket matching the task domain, pick the skill whose
 one-liner fits, then CHECK the routing rules and caveats below before invoking.
@@ -93,6 +93,18 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `investor-profile-template` — Financial-profile template: horizon, risk, liquidity, watchlist, delivery preferences
 - `analyst-house-style` ✓ — Eight non-negotiable analysis rules as a pre-ship rigor checklist
 
+### general
+- `bulletmind` — Any input into clean hierarchical bullet notes
+- `professional-proofreader` — Proofread and correct documents while preserving voice
+- `research-prompt` — Turns vague asks into one precise deep-research prompt
+- `efficient-web-research` — Token-efficient web research protocol
+- `decision-log-keeping` — Append-only decision log with an index, five statuses, a significance threshold and supersede rules
+- `deferred-work-register` — What / why-not-now / trigger register for consciously postponed work, with a periodic sweep
+- `ledger-keeping` — Per-project Ledger of state and history files: which record files to keep, the entry-file index, dated handoffs, lessons and changelog rules
+- `concise-planning` — Plan work concisely before executing multi-step tasks
+- `product-manager-toolkit` ⚠ — PM toolkit: RICE prioritization and customer-interview analysis scripts
+- `begin-task` — Human-invoked Phase-0 ritual: dispatcher route, model-delegation triage, covenant check, gate record — the front door session-gate verifies
+
 ### web-application
 - `form-cro` — Form conversion-rate optimization methodology
 - `frontend-design` — Design direction and visual quality guidance for web UI
@@ -103,17 +115,6 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `seo-audit` — Diagnostic-only SEO audit framework
 - `shadcn` ⚠ — shadcn/ui component workflows via the official CLI
 - `tailwind-patterns` — Tailwind CSS v4 patterns and reference
-
-### general
-- `bulletmind` — Any input into clean hierarchical bullet notes
-- `professional-proofreader` — Proofread and correct documents while preserving voice
-- `research-prompt` — Turns vague asks into one precise deep-research prompt
-- `efficient-web-research` — Token-efficient web research protocol
-- `decision-log-keeping` — Append-only decision log with an index, five statuses, a significance threshold and supersede rules
-- `deferred-work-register` — What / why-not-now / trigger register for consciously postponed work, with a periodic sweep
-- `concise-planning` — Plan work concisely before executing multi-step tasks
-- `product-manager-toolkit` ⚠ — PM toolkit: RICE prioritization and customer-interview analysis scripts
-- `begin-task` — Human-invoked Phase-0 ritual: dispatcher route, model-delegation triage, covenant check, gate record — the front door session-gate verifies
 
 ### software-architecture
 - `cqrs-implementation` — CQRS command/query separation with read-model synchronization
@@ -139,6 +140,7 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `contract-dispute-analysis` and `commercial-contract-review` overlap
 - `model-delegation` and `concise-planning` overlap
 - `agent-kit-hook` and `agent-kit-policy` overlap — hook observes and never blocks; policy blocks by throwing — pick by whether the call must stop
+- `ledger-keeping` and `agent-resume-protocol` overlap — ledger handoff = planned transition between sessions; resume protocol = recovery after a scheduled agent dies mid-task
 
 ## Pipelines (skills that compose)
 
@@ -166,6 +168,10 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `hedera-consensus-service` → `agent-kit-hook` — HCS topics are the natural sink for an agent audit-trail hook
 - `build-mcp-server` → `build-mcp-app` — build-mcp-server settles the deployment model, then hands off for UI widgets
 - `build-mcp-server` → `build-mcpb` — build-mcp-server hands off when the server must run locally and be packaged
+- `ledger-keeping` → `decision-log-keeping` — ledger-keeping decides which files a project keeps; this skill is the format for DECISIONS.md
+- `ledger-keeping` → `deferred-work-register` — this skill is the format for DEFERRED.md
+- `ledger-keeping` → `verify-before-trusting-memory` — check a handoff or source note against disk before relying on it
+- `solo-founder-build-plan` → `ledger-keeping` — the contract files are a Ledger; ledger-keeping covers setup, handoffs and upkeep
 
 ## Dependencies (what a skill needs before it works)
 
