@@ -1,7 +1,6 @@
 ---
 name: gha-security-review
 description: 'GitHub Actions security review for workflow exploitation vulnerabilities. Use when asked to "review GitHub Actions", "audit workflows", "check CI security", "GHA security", "workflow security review", or review .github/workflows/ for pwn requests, expression injection, credential theft, and supply chain attacks. Exploitation-focused with concrete PoC scenarios.'
-allowed-tools: Read Grep Glob Bash Task
 ---
 
 <!--
@@ -190,3 +189,9 @@ If any link is broken, mark MEDIUM (needs verification) or drop the finding.
 ````
 
 If no findings: "No exploitable vulnerabilities identified. All workflows reviewed and cleared."
+
+## Local modifications
+
+This copy differs from getsentry/skills at commit `a582c51`:
+
+- The `allowed-tools` frontmatter line was removed. It pre-approved Bash and subagents while the skill is active; this library does not let a skill grant itself tools.

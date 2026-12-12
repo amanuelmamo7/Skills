@@ -4,7 +4,6 @@ description: Scan agent skills for security issues. Use when asked to "scan a sk
   "audit a skill", "review skill security", "check skill for injection", "validate SKILL.md",
   or assess whether an agent skill is safe to install. Checks for prompt injection,
   malicious scripts, excessive permissions, secret exposure, and supply chain risks.
-allowed-tools: Read Grep Glob Bash
 ---
 
 # Skill Security Scanner
@@ -210,9 +209,10 @@ Example assessments:
 
 ## Local modifications
 
-This copy differs from getsentry/skills at commit `a582c51`. Only `scripts/scan_skill.py` and the run commands in this file were changed; each edit in the script is marked `LOCAL CHANGE`.
+This copy differs from getsentry/skills at commit `a582c51`. Only `scripts/scan_skill.py`, the run commands in this file and its frontmatter were changed; each edit in the script is marked `LOCAL CHANGE`.
 
 1. **No PyYAML.** Frontmatter is read by a small standard-library parser, so the script runs with plain `python3` and downloads nothing.
 2. **Whole-folder scan.** Every text file in the skill folder is scanned. Upstream scanned only `SKILL.md`, `references/*.md` and top-level `scripts/`. The JSON lists `files_scanned` and `files_skipped`.
 3. **No crash on unquoted dates** in frontmatter.
 4. **`--fail-on never|medium|high|critical`** (default `never`). With a level set, the script exits 3 when a finding at or above that level exists. Exit 0 still means "ran", not "clean": read the findings.
+5. **No tool pre-approval.** The `allowed-tools` frontmatter line was removed; this library does not let a skill grant itself tools.

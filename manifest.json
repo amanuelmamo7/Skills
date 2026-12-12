@@ -546,7 +546,7 @@
       "buckets": [
         "agent-infrastructure"
       ],
-      "risk_notes": "LOCALLY MODIFIED: scripts/scan_skill.py and the run commands in SKILL.md differ from the pin; all other files are identical. Changes, each marked LOCAL CHANGE in the script: (1) PyYAML removed, frontmatter read by a stdlib parser (checked against PyYAML on 100+ skill files); (2) scans every text file in the skill folder, where upstream scanned only SKILL.md, references/*.md and top-level scripts/; (3) no crash on unquoted frontmatter dates; (4) --fail-on LEVEL gives exit 3 as a gate. Drift updates to this skill are manual merges, not copies. Script behavior: reads files inside the target folder only (does not read through symlinks that leave it), no network, no subprocess, no writes; prints JSON, including the full line of any secret it matches. Reference files quote injection strings and one real zero-width character as documentation, so the scanner flags itself. Advisory only: the full read in docs/INTAKE.md still applies. Apache-2.0 LICENSE copied from the repo root into the skill folder."
+      "risk_notes": "LOCALLY MODIFIED: scripts/scan_skill.py and the run commands in SKILL.md differ from the pin; all other files are identical. Changes, each marked LOCAL CHANGE in the script: (1) PyYAML removed, frontmatter read by a stdlib parser (checked against PyYAML on 100+ skill files); (2) scans every text file in the skill folder, where upstream scanned only SKILL.md, references/*.md and top-level scripts/; (3) no crash on unquoted frontmatter dates; (4) --fail-on LEVEL gives exit 3 as a gate; (5) 2026-12-12: the `allowed-tools` frontmatter line (Read Grep Glob Bash) was removed so the skill cannot pre-approve its own tools. Drift updates to this skill are manual merges, not copies. Script behavior: reads files inside the target folder only (does not read through symlinks that leave it), no network, no subprocess, no writes; prints JSON, including the full line of any secret it matches. Reference files quote injection strings and one real zero-width character as documentation, so the scanner flags itself. Advisory only: the full read in docs/INTAKE.md still applies. Apache-2.0 LICENSE copied from the repo root into the skill folder."
     },
     {
       "skill": "gha-security-review",
@@ -559,7 +559,85 @@
       "buckets": [
         "agent-infrastructure"
       ],
-      "risk_notes": "Markdown only, identical to the pin. Declares Bash and Task; the only commands shown are read-only grep/ls/loops over .github/workflows. Reference files reproduce real attack payloads (curl-pipe-bash strings and the attacker domain from the 2025 HackerBot Claw campaign) as documentation: never run or fetch them. Apache-2.0 LICENSE copied from the repo root into the skill folder."
+      "risk_notes": "LOCALLY MODIFIED 2026-12-12: the `allowed-tools` frontmatter line (Read Grep Glob Bash Task) was removed so the skill cannot pre-approve its own tools, and a Local modifications section was added; all other files identical to the pin. Markdown only. The only commands shown are read-only grep/ls/loops over .github/workflows. Reference files reproduce real attack payloads (curl-pipe-bash strings and the attacker domain from the 2025 HackerBot Claw campaign) as documentation: never run or fetch them. Apache-2.0 LICENSE copied from the repo root into the skill folder."
+    },
+    {
+      "skill": "verification-before-completion",
+      "source_repo": "https://github.com/obra/superpowers",
+      "source_path": "skills/verification-before-completion",
+      "pinned_commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "reviewed_by": "Amanuel (assisted by Claude scan + full read)",
+      "review_date": "2026-12-12",
+      "license": "MIT",
+      "risk_notes": "One markdown file, identical to the pin. No scripts, URLs or tool grants. Scanner: no findings. MIT LICENSE copied from the repo root into the skill folder.",
+      "buckets": [
+        "dev-operations"
+      ]
+    },
+    {
+      "skill": "systematic-debugging",
+      "source_repo": "https://github.com/obra/superpowers",
+      "source_path": "skills/systematic-debugging",
+      "pinned_commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "reviewed_by": "Amanuel (assisted by Claude scan + full read)",
+      "review_date": "2026-12-12",
+      "license": "MIT",
+      "risk_notes": "Identical to the pin. Markdown, one example TypeScript file (not executed) and find-polluter.sh, which runs `npm test` once per matching test file and only checks whether a path appears; no network. Example commands include macOS `security` and `codesign` as illustrations. Refers to test-driven-development and verification-before-completion with a `superpowers:` prefix; both are vendored here under the same names. Scanner: no findings. MIT LICENSE copied from the repo root into the skill folder.",
+      "buckets": [
+        "dev-operations"
+      ]
+    },
+    {
+      "skill": "test-driven-development",
+      "source_repo": "https://github.com/obra/superpowers",
+      "source_path": "skills/test-driven-development",
+      "pinned_commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "reviewed_by": "Amanuel (assisted by Claude scan + full read)",
+      "review_date": "2026-12-12",
+      "license": "MIT",
+      "risk_notes": "Two markdown files, identical to the pin. No scripts, URLs or tool grants. Behavior to know: it tells the agent to delete any code written before its test and start over, with exceptions only by the user's permission, and its description triggers on any feature or bugfix. Runs only the project's own test command. Scanner: no findings. MIT LICENSE copied from the repo root into the skill folder.",
+      "buckets": [
+        "dev-operations"
+      ]
+    },
+    {
+      "skill": "writing-skills",
+      "source_repo": "https://github.com/obra/superpowers",
+      "source_path": "skills/writing-skills",
+      "pinned_commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "reviewed_by": "Amanuel (assisted by Claude scan + full read)",
+      "review_date": "2026-12-12",
+      "license": "MIT",
+      "risk_notes": "LOCALLY MODIFIED: (1) references/anthropic-best-practices.md omitted, because it is a copy of Anthropic's documentation page and not covered by the MIT licence; the pointer now links to Anthropic's site; (2) dead link to ../using-superpowers removed; (3) a Local modifications section added to SKILL.md. All other files identical to the pin. render-graphs.js runs Graphviz `dot` via execFileSync (no shell) and writes SVG/DOT files into a diagrams/ folder inside the target skill. The skill's test method uses pressure scenarios that tell a subagent the scenario is real; use it on skills, not on people. Scanner: one false positive (regex.exec read as exec), accepted in docs/scan-baseline.json. Drift updates are manual merges. MIT LICENSE copied from the repo root into the skill folder.",
+      "buckets": [
+        "agent-infrastructure"
+      ]
+    },
+    {
+      "skill": "adversarial-review",
+      "source_repo": "https://github.com/ngmeyer/skills",
+      "source_path": "skills/engineering/adversarial-review",
+      "pinned_commit": "a6a070d35a362d00fbcc62eefeb582dd96d9fb9f",
+      "reviewed_by": "Amanuel (assisted by Claude scan + full read)",
+      "review_date": "2026-12-12",
+      "license": "MIT",
+      "risk_notes": "LOCALLY MODIFIED: the `allowed-tools` frontmatter line (Read, Write, Edit, Bash, Glob, Grep, Agent) was removed so the skill cannot pre-approve its own tools; a Local modifications section was added. All other files identical to the pin. Runs `gh pr view` and `gh pr diff`, so pull-request text (untrusted) enters the agent's context; offers to write a report file. It suggests running itself on PRs in GitHub Actions: do not wire that up without a gha-security-review pass. tests/eval.sh only greps SKILL.md. Scanner: no findings. Drift updates are manual merges. MIT LICENSE copied from the repo root into the skill folder.",
+      "buckets": [
+        "general"
+      ]
+    },
+    {
+      "skill": "council-review",
+      "source_repo": "https://github.com/ngmeyer/skills",
+      "source_path": "skills/productivity/council-review",
+      "pinned_commit": "a6a070d35a362d00fbcc62eefeb582dd96d9fb9f",
+      "reviewed_by": "Amanuel (assisted by Claude scan + full read)",
+      "review_date": "2026-12-12",
+      "license": "MIT",
+      "risk_notes": "Identical to the pin. Markdown plus tests/eval.sh, which only greps SKILL.md. Runs `gh pr view` and `git log`, reads README/CLAUDE.md for context, and spawns 5 (quick) to 12 subagents per run, up to 27 in adaptive mode: mind the cost. Research figures and citations in the skill are the author's and were not verified at intake. Scanner: no findings. MIT LICENSE copied from the repo root into the skill folder.",
+      "buckets": [
+        "general"
+      ]
     }
   ],
   "rejected": [
@@ -706,6 +784,14 @@
       "reviewed_at_commit": "ee66a9bf254b698c37ccb1a6c77b0733eecee65d",
       "decision_date": "2026-07-15",
       "reason": "Policy: educational and egress-free, but ~100 lines coach bot-detection evasion (fingerprint hiding, proxy rotation, human-like delays) — ToS-circumvention territory rejected for consistency with the linkedin-cli precedent."
+    },
+    {
+      "skill": "skillforge",
+      "source_repo": "https://github.com/ngmeyer/skills",
+      "source_path": "skills/productivity/skillforge",
+      "reviewed_at_commit": "a6a070d35a362d00fbcc62eefeb582dd96d9fb9f",
+      "decision_date": "2026-12-12",
+      "reason": "Fit, not security: its forge mode repeats skill-creator and effective-agent-skills; its optimize mode (tune against a held-out set) is covered by docs/EVALS.md baseline comparison. Conflicts with house rules: allows 1,536-char descriptions, recommends allowed-tools pre-approval to remove prompts, and teaches the load-time command syntax the scanner flags. Revisit if a held-out optimize loop is wanted."
     }
   ],
   "referenced_standards": [

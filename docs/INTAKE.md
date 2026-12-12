@@ -12,6 +12,10 @@ Run this before any skill from another repo enters this library. No exceptions, 
    skills will flag for quoting attacks. Steps 1–5 still apply in full.
 1. **Read the entire SKILL.md.** Do the instructions only do what the description claims?
 2. **Commands and network.** Does it tell the agent to run shell commands, fetch URLs, or send data anywhere? Each one must be justified and visible. Hidden or obfuscated instructions = reject.
+2a. **Tool pre-approval.** If the frontmatter has an `allowed-tools` line, remove it before
+   the skill goes in. That line pre-approves tools while the skill is active, which is a
+   permission grant the skill gives itself. Record the removal as a local change in the
+   manifest entry and in a "Local modifications" section at the end of the SKILL.md.
 3. **Scripts.** Any `scripts/` files get line-by-line review — highest risk tier. Markdown-only skills are lower risk (but prompt injection is still possible).
 4. **Data sensitivity.** Does it handle credentials, personal data, or client data? For attorney-workflow skills, treat this as a confidentiality question.
 5. **License.** MIT / Apache-2.0 / BSD = fine. No license = don't vendor it; link to it instead.

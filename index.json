@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "description": "Source of truth for this repo. Nodes are skills, sources, and humans. Edges are typed relationships. README bucket tables are generated from this file.",
   "buckets": [
     "general",
@@ -1376,6 +1376,80 @@
       "description": "Review GitHub Actions workflows for attacks an outsider could run, with traced exploit paths (Sentry)",
       "review_date": "2026-12-10",
       "risk": "third-party (Sentry), markdown only; RUNS COMMANDS: read-only grep/ls over workflow files; declares Bash and Task"
+    },
+    {
+      "id": "src-obra-superpowers",
+      "type": "source",
+      "name": "obra/superpowers (Jesse Vincent)",
+      "location": "https://github.com/obra/superpowers",
+      "pinned_commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+    },
+    {
+      "id": "src-ngmeyer-skills",
+      "type": "source",
+      "name": "ngmeyer/skills (Neal Meyer)",
+      "location": "https://github.com/ngmeyer/skills",
+      "pinned_commit": "a6a070d35a362d00fbcc62eefeb582dd96d9fb9f"
+    },
+    {
+      "id": "verification-before-completion",
+      "type": "skill",
+      "buckets": [
+        "dev-operations"
+      ],
+      "description": "No claim that work is done, fixed or passing without running the check first and reading its output",
+      "review_date": "2026-12-12",
+      "risk": "third-party, markdown-only discipline rule"
+    },
+    {
+      "id": "systematic-debugging",
+      "type": "skill",
+      "buckets": [
+        "dev-operations"
+      ],
+      "description": "Find the root cause before proposing any fix; question the design after three failed fixes",
+      "review_date": "2026-12-12",
+      "risk": "third-party, RUNS SCRIPTS: bundles find-polluter.sh, which runs npm test once per test file"
+    },
+    {
+      "id": "test-driven-development",
+      "type": "skill",
+      "buckets": [
+        "dev-operations"
+      ],
+      "description": "Write a failing test first, watch it fail, then write the minimum code to pass",
+      "review_date": "2026-12-12",
+      "risk": "third-party, markdown only; tells the agent to delete code written before its test"
+    },
+    {
+      "id": "writing-skills",
+      "type": "skill",
+      "buckets": [
+        "agent-infrastructure"
+      ],
+      "description": "Test a skill before writing it: watch an agent fail without it, then match the guidance to the failure (locally modified)",
+      "review_date": "2026-12-12",
+      "risk": "third-party, RUNS SCRIPTS: bundles render-graphs.js, which runs Graphviz dot and writes SVG files; locally modified"
+    },
+    {
+      "id": "adversarial-review",
+      "type": "skill",
+      "buckets": [
+        "general"
+      ],
+      "description": "Single-critic stress test of a finished artifact; every critical finding needs a reproduction (locally modified)",
+      "review_date": "2026-12-12",
+      "risk": "third-party, RUNS COMMANDS: gh pr view/diff pulls pull-request text into the agent; locally modified"
+    },
+    {
+      "id": "council-review",
+      "type": "skill",
+      "buckets": [
+        "general"
+      ],
+      "description": "Five advisors with different reasoning methods, anonymous peer review, a devil's advocate, then a chairman's verdict",
+      "review_date": "2026-12-12",
+      "risk": "third-party, RUNS COMMANDS: gh pr view and git log; spawns 5 to 12 subagents per run"
     }
   ],
   "edges": [
@@ -2436,6 +2510,102 @@
       "to": "ledger-keeping",
       "type": "use-with",
       "note": "the contract files are a Ledger; ledger-keeping covers setup, handoffs and upkeep"
+    },
+    {
+      "from": "verification-before-completion",
+      "to": "src-obra-superpowers",
+      "type": "copied-from"
+    },
+    {
+      "from": "verification-before-completion",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "systematic-debugging",
+      "to": "src-obra-superpowers",
+      "type": "copied-from"
+    },
+    {
+      "from": "systematic-debugging",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "test-driven-development",
+      "to": "src-obra-superpowers",
+      "type": "copied-from"
+    },
+    {
+      "from": "test-driven-development",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "writing-skills",
+      "to": "src-obra-superpowers",
+      "type": "copied-from"
+    },
+    {
+      "from": "writing-skills",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "adversarial-review",
+      "to": "src-ngmeyer-skills",
+      "type": "copied-from"
+    },
+    {
+      "from": "adversarial-review",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "council-review",
+      "to": "src-ngmeyer-skills",
+      "type": "copied-from"
+    },
+    {
+      "from": "council-review",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "writing-skills",
+      "to": "test-driven-development",
+      "type": "use-with",
+      "note": "writing-skills applies the test-first cycle to skills and requires it as background"
+    },
+    {
+      "from": "systematic-debugging",
+      "to": "test-driven-development",
+      "type": "use-with",
+      "note": "write the failing test that reproduces the bug before fixing it"
+    },
+    {
+      "from": "systematic-debugging",
+      "to": "verification-before-completion",
+      "type": "use-with",
+      "note": "verify the fix before claiming the bug is resolved"
+    },
+    {
+      "from": "adversarial-review",
+      "to": "council-review",
+      "type": "overlaps-with",
+      "note": "adversarial-review attacks a finished artifact; council-review deliberates an open decision"
+    },
+    {
+      "from": "adversarial-review",
+      "to": "adversarial-fresh-context-audit",
+      "type": "overlaps-with",
+      "note": "adversarial-review is one critic on one artifact, on demand; the audit is the monthly multi-agent check of code against house rules"
+    },
+    {
+      "from": "writing-skills",
+      "to": "effective-agent-skills",
+      "type": "overlaps-with",
+      "note": "writing-skills is the test-first method for behavior-shaping skills; effective-agent-skills is the authoring and security checklist"
     }
   ]
 }

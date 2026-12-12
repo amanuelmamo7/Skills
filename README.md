@@ -59,12 +59,12 @@ Buckets are metadata, not folders — a skill can live in more than one.
 
 | Bucket | Skills | Status |
 |---|---:|---|
-| agent-infrastructure | 19 | active |
+| agent-infrastructure | 20 | active |
+| dev-operations | 15 | active |
 | personal-assistant | 14 | active |
 | attorney-workflow | 13 | active |
-| dev-operations | 12 | active |
+| general | 13 | active |
 | market-analysis | 11 | active |
-| general | 11 | active |
 | web-application | 9 | active |
 | software-architecture | 8 | active |
 | hedera | 5 | active |
@@ -92,6 +92,27 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [`build-mcpb`](skills/build-mcpb/SKILL.md) | Package a local MCP server with its runtime as an installable .mcpb bundle (Anthropic) — ⚠ see manifest |
 | [`skill-scanner`](skills/skill-scanner/SKILL.md) | Scan a skill for prompt injection, risky scripts, secrets and excess permissions before intake (Sentry; locally modified) — ⚠ see manifest |
 | [`gha-security-review`](skills/gha-security-review/SKILL.md) | Review GitHub Actions workflows for attacks an outsider could run, with traced exploit paths (Sentry) — ⚠ see manifest |
+| [`writing-skills`](skills/writing-skills/SKILL.md) | Test a skill before writing it: watch an agent fail without it, then match the guidance to the failure (locally modified) — ⚠ see manifest |
+
+### dev-operations (distilled from [StreamSmart](https://streamsmart.app) project practice)
+
+| Skill | Use it for |
+|---|---|
+| [`ai-build-house-rules`](skills/ai-build-house-rules/SKILL.md) | 26-rule structural contract for building safely with AI assistance |
+| [`security-audit-vibe-coded-app`](skills/security-audit-vibe-coded-app/SKILL.md) | Repeatable security-audit methodology for AI-built apps, confidence-scored findings |
+| [`adversarial-fresh-context-audit`](skills/adversarial-fresh-context-audit/SKILL.md) | Monthly fresh-context multi-agent audit; P0/P1/P2 findings gate the close |
+| [`incident-runbook`](skills/incident-runbook/SKILL.md) | Incident runbook format: symptoms, diagnosis, mitigation, recovery, post-incident |
+| [`secret-rotation-drill`](skills/secret-rotation-drill/SKILL.md) | Blast-radius-ordered secret rotation with quarterly drills and emergency mode |
+| [`solo-founder-oncall-policy`](skills/solo-founder-oncall-policy/SKILL.md) | One-person on-call policy: SLOs, routing, severity taxonomy, honest gaps |
+| [`postgres-migration-rollback-policy`](skills/postgres-migration-rollback-policy/SKILL.md) | Forward-fix-first migrations, down-files as documentation, PITR recovery |
+| [`cloud-cost-guardrails`](skills/cloud-cost-guardrails/SKILL.md) | Hard-cap vs alert-only cost enforcement, worst-case burn math, upgrade triggers |
+| [`pre-deploy-gate`](skills/pre-deploy-gate/SKILL.md) | Encode house rules as CI gates: custom checks, ephemeral-DB migration verification |
+| [`cloud-account-hardening`](skills/cloud-account-hardening/SKILL.md) | Account bootstrap with root-of-trust ordering and hardware-key 2FA |
+| [`solo-founder-build-plan`](skills/solo-founder-build-plan/SKILL.md) | Contract-files discipline, build vs review phases, when to buy expert review |
+| [`workflow-automation`](skills/workflow-automation/SKILL.md) | Workflow-engine patterns: n8n, Temporal, Inngest |
+| [`verification-before-completion`](skills/verification-before-completion/SKILL.md) | No claim that work is done, fixed or passing without running the check first and reading its output |
+| [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | Find the root cause before proposing any fix; question the design after three failed fixes — ⚠ see manifest |
+| [`test-driven-development`](skills/test-driven-development/SKILL.md) | Write a failing test first, watch it fail, then write the minimum code to pass |
 
 ### personal-assistant (from Bari + Cowork, plus reviewed third-party)
 
@@ -130,22 +151,23 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [`mediation-prep`](skills/mediation-prep/SKILL.md) | Party-side mediation preparation: mediation statement, interest map, settlement ranges, caucus strategy, process readiness · SALI: Mediation Practice; Alternative Dispute Resolution Practice |
 | [`tax-analysis`](skills/tax-analysis/SKILL.md) | Federal income tax four-stage framework (income, deductions, timing, attribution) + SALT constitutional overlay + Subchapter K entity overlay (partnerships/LLCs: formation, allocations, distributions, sales of interests, S corp contrast) — reads the actual IRC at runtime via a 1,896-section page index · SALI: Tax Law |
 
-### dev-operations (distilled from [StreamSmart](https://streamsmart.app) project practice)
+### general (third-party AAS + distilled first-party)
 
 | Skill | Use it for |
 |---|---|
-| [`ai-build-house-rules`](skills/ai-build-house-rules/SKILL.md) | 26-rule structural contract for building safely with AI assistance |
-| [`security-audit-vibe-coded-app`](skills/security-audit-vibe-coded-app/SKILL.md) | Repeatable security-audit methodology for AI-built apps, confidence-scored findings |
-| [`adversarial-fresh-context-audit`](skills/adversarial-fresh-context-audit/SKILL.md) | Monthly fresh-context multi-agent audit; P0/P1/P2 findings gate the close |
-| [`incident-runbook`](skills/incident-runbook/SKILL.md) | Incident runbook format: symptoms, diagnosis, mitigation, recovery, post-incident |
-| [`secret-rotation-drill`](skills/secret-rotation-drill/SKILL.md) | Blast-radius-ordered secret rotation with quarterly drills and emergency mode |
-| [`solo-founder-oncall-policy`](skills/solo-founder-oncall-policy/SKILL.md) | One-person on-call policy: SLOs, routing, severity taxonomy, honest gaps |
-| [`postgres-migration-rollback-policy`](skills/postgres-migration-rollback-policy/SKILL.md) | Forward-fix-first migrations, down-files as documentation, PITR recovery |
-| [`cloud-cost-guardrails`](skills/cloud-cost-guardrails/SKILL.md) | Hard-cap vs alert-only cost enforcement, worst-case burn math, upgrade triggers |
-| [`pre-deploy-gate`](skills/pre-deploy-gate/SKILL.md) | Encode house rules as CI gates: custom checks, ephemeral-DB migration verification |
-| [`cloud-account-hardening`](skills/cloud-account-hardening/SKILL.md) | Account bootstrap with root-of-trust ordering and hardware-key 2FA |
-| [`solo-founder-build-plan`](skills/solo-founder-build-plan/SKILL.md) | Contract-files discipline, build vs review phases, when to buy expert review |
-| [`workflow-automation`](skills/workflow-automation/SKILL.md) | Workflow-engine patterns: n8n, Temporal, Inngest |
+| [`bulletmind`](skills/bulletmind/SKILL.md) | Any input into clean hierarchical bullet notes |
+| [`professional-proofreader`](skills/professional-proofreader/SKILL.md) | Proofread and correct documents while preserving voice |
+| [`research-prompt`](skills/research-prompt/SKILL.md) | Turns vague asks into one precise deep-research prompt |
+| [`efficient-web-research`](skills/efficient-web-research/SKILL.md) | Token-efficient web research protocol |
+| [`decision-log-keeping`](skills/decision-log-keeping/SKILL.md) | Append-only decision log with an index, five statuses, a significance threshold and supersede rules |
+| [`deferred-work-register`](skills/deferred-work-register/SKILL.md) | What / why-not-now / trigger register for consciously postponed work, with a periodic sweep |
+| [`ledger-keeping`](skills/ledger-keeping/SKILL.md) | Per-project Ledger of state and history files: which record files to keep, the entry-file index, dated handoffs, lessons and changelog rules |
+| [`concise-planning`](skills/concise-planning/SKILL.md) | Plan work concisely before executing multi-step tasks |
+| [`product-manager-toolkit`](skills/product-manager-toolkit/SKILL.md) | PM toolkit: RICE prioritization and customer-interview analysis scripts — ⚠ see manifest |
+| [`skills-dispatcher`](skills/skills-dispatcher/SKILL.md) | Routing map of the whole library: buckets, preferences, pipelines, caveats (generated) |
+| [`begin-task`](skills/begin-task/SKILL.md) | Human-invoked Phase-0 ritual: dispatcher route, model-delegation triage, covenant check, gate record — the front door session-gate verifies |
+| [`adversarial-review`](skills/adversarial-review/SKILL.md) | Single-critic stress test of a finished artifact; every critical finding needs a reproduction (locally modified) — ⚠ see manifest |
+| [`council-review`](skills/council-review/SKILL.md) | Five advisors with different reasoning methods, anonymous peer review, a devil's advocate, then a chairman's verdict — ⚠ see manifest |
 
 ### market-analysis (from Sefer)
 
@@ -162,22 +184,6 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [`gainers-tracking`](skills/gainers-tracking/SKILL.md) | Daily-to-quarterly gainers tracking schema with catalyst-pattern library |
 | [`investor-profile-template`](skills/investor-profile-template/SKILL.md) | Financial-profile template: horizon, risk, liquidity, watchlist, delivery preferences |
 | [`analyst-house-style`](skills/analyst-house-style/SKILL.md) | Eight non-negotiable analysis rules as a pre-ship rigor checklist |
-
-### general (third-party AAS + distilled first-party)
-
-| Skill | Use it for |
-|---|---|
-| [`bulletmind`](skills/bulletmind/SKILL.md) | Any input into clean hierarchical bullet notes |
-| [`professional-proofreader`](skills/professional-proofreader/SKILL.md) | Proofread and correct documents while preserving voice |
-| [`research-prompt`](skills/research-prompt/SKILL.md) | Turns vague asks into one precise deep-research prompt |
-| [`efficient-web-research`](skills/efficient-web-research/SKILL.md) | Token-efficient web research protocol |
-| [`decision-log-keeping`](skills/decision-log-keeping/SKILL.md) | Append-only decision log with an index, five statuses, a significance threshold and supersede rules |
-| [`deferred-work-register`](skills/deferred-work-register/SKILL.md) | What / why-not-now / trigger register for consciously postponed work, with a periodic sweep |
-| [`ledger-keeping`](skills/ledger-keeping/SKILL.md) | Per-project Ledger of state and history files: which record files to keep, the entry-file index, dated handoffs, lessons and changelog rules |
-| [`concise-planning`](skills/concise-planning/SKILL.md) | Plan work concisely before executing multi-step tasks |
-| [`product-manager-toolkit`](skills/product-manager-toolkit/SKILL.md) | PM toolkit: RICE prioritization and customer-interview analysis scripts — ⚠ see manifest |
-| [`skills-dispatcher`](skills/skills-dispatcher/SKILL.md) | Routing map of the whole library: buckets, preferences, pipelines, caveats (generated) |
-| [`begin-task`](skills/begin-task/SKILL.md) | Human-invoked Phase-0 ritual: dispatcher route, model-delegation triage, covenant check, gate record — the front door session-gate verifies |
 
 ### web-application (third-party, from Agentic Awesome Skills — per-skill pins in manifest.json)
 
@@ -233,6 +239,8 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [hedera-skills](https://github.com/hedera-dev/hedera-skills) @ `8b1fccd` | 5 hedera skills: agent-kit-plugin, agent-kit-hook, agent-kit-policy, hedera-consensus-service, hedera-token-service (intake 2026-11-07, Apache-2.0; other 20 skills not taken) |
 | [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) @ `4e594c2` | 3 agent-infrastructure skills from Anthropic's `mcp-server-dev` plugin: build-mcp-server, build-mcp-app, build-mcpb (intake 2026-12-09, Apache-2.0; replaces the retired `mcp-builder`) |
 | [getsentry/skills](https://github.com/getsentry/skills) @ `a582c51` | 2 agent-infrastructure skills: skill-scanner (locally modified, see manifest.json), gha-security-review (intake 2026-12-10, Apache-2.0) |
+| [obra/superpowers](https://github.com/obra/superpowers) @ `522986d` | 4 skills: verification-before-completion, systematic-debugging, test-driven-development (dev-operations), writing-skills (agent-infrastructure, locally modified) (intake 2026-12-12, MIT) |
+| [ngmeyer/skills](https://github.com/ngmeyer/skills) @ `a6a070d` | 2 general skills: adversarial-review (locally modified), council-review (intake 2026-12-12, MIT; skillforge rejected, see manifest.json) |
 
 **Last upstream sync: 2026-11-19.** 31 Agentic Awesome Skills entries were diff-reviewed and re-pinned to `444f05e`; one (`react-best-practices`) is held at its earlier pin, with the reason and trigger in [DEFERRED.md](DEFERRED.md). Three others held at that sync (`gemini-deep-research`, `audio-transcriber`, `mcp-builder`) were retired on 2026-12-09; reasons and restore steps are under `retired` in [manifest.json](manifest.json). The commits in the table above are the original intake commits; the current pin for every third-party skill is in [manifest.json](manifest.json). One adopted update changed a skill's character rather than its details: upstream rewrote `frontend-design`, dropping its opinionated anti-template stance. It is adopted on trial, and the revert steps and trigger are in [DEFERRED.md](DEFERRED.md).
 
