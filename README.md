@@ -13,7 +13,7 @@ Agent skills are reusable instruction sets that tell an AI model how to do a spe
 | If you want to see | Look at |
 |---|---|
 | Legal work product | The [attorney-workflow](#attorney-workflow) skills: [contract review against a playbook](skills/commercial-contract-review/SKILL.md), [research memos with mandatory contrary authority](skills/legal-research-memo/SKILL.md), [client advice letters](skills/client-advice-letter/SKILL.md), and ten more, each tagged to the SALI legal taxonomy |
-| How AI tooling is governed | The [intake checklist](docs/INTAKE.md) every skill passes, the [provenance ledger](manifest.json) of pinned commits and risk notes, and the [weekly drift audit](.github/workflows/drift-audit.yml) that flags upstream changes |
+| How AI tooling is governed | The [intake checklist](docs/INTAKE.md) every third-party skill passes, the [provenance record](manifest.json) of pinned commits and risk notes, and the [weekly drift audit](.github/workflows/drift-audit.yml) that flags upstream changes |
 | Proof that it works | [Behavioral evals](docs/EVALS.md): each tested skill is run with and without the skill loaded, on fictional fixtures, to measure the difference. Latest run: contract review passed 88.9% of checks with the skill against 38.9% without; research memos 94.4% against 61.1% |
 | How an agent picks a skill | The generated [skills dispatcher](skills/skills-dispatcher/SKILL.md): one routing map with overlaps, pipelines, and risk caveats |
 | A finished artifact | The [contract anatomy explorer](https://amanuelmamo7.github.io/Skills/docs/contract-game.html): 19 contract types and 297 headings drawn from public SEC exhibits, with a quiz mode |
@@ -26,7 +26,7 @@ Skills I write myself sit alongside skills pulled from other repos that have pas
 
 - Every skill is a folder in [`skills/`](skills/) with a `SKILL.md` (plus optional `assets/`, `references/`, `scripts/`).
 - [`index.json`](index.json) is the source of truth: every skill, its buckets, provenance, review status, and the relationships between skills. The tables below are generated from it.
-- [`manifest.json`](manifest.json) is the provenance ledger for third-party skills — each pinned to the exact commit reviewed. Updates are diff-reviews, never blind re-pulls.
+- [`manifest.json`](manifest.json) is the provenance record for third-party skills — each pinned to the exact commit reviewed. Updates are diff-reviews, never blind re-pulls.
 - [`.claude-plugin/`](.claude-plugin/) makes this repo installable in Claude Code: `/plugin marketplace add amanuelmamo7/Skills`
 - Nothing here updates automatically. A skill enters or changes only after human review.
 - A [weekly drift audit](.github/workflows/drift-audit.yml) compares every pinned commit against upstream and opens an issue when a vendored skill changed — run it manually anytime with `python3 tools/drift_audit.py`.

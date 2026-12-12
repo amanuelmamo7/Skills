@@ -39,7 +39,7 @@ Optionally add **What lands at trigger** - the artifacts to build when it fires 
 **Trigger:** ...
 ```
 
-Put a `Last swept: YYYY-MM-DD` line under the title in either format.
+Put a `Last swept: YYYY-MM-DD` line under the title in either format (`Last swept: never` until the first sweep).
 
 ## Writing good triggers
 
@@ -100,4 +100,4 @@ Every pickup or drop leaves a dated trace outside this file, because the entry i
 - Removing an entry without a record anywhere.
 - A register nobody sweeps.
 
-The sweep cadence follows the UK Government Digital Service's practice of re-triaging its technical-debt register on a fixed cycle.
+The sweep cadence follows the UK Government Digital Service's practice of re-triaging its technical-debt register on a fixed cycle: https://gds-way.digital.cabinet-office.gov.uk/standards/technical-debt.html

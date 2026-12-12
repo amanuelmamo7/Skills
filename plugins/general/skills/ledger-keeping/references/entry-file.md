@@ -20,6 +20,7 @@ Use for `CLAUDE.md` / `AGENTS.md`, or `CONTEXT.md` in a project where nothing is
 | Decisions | DECISIONS.md | per decision-log-keeping; read the index first |
 | Changelog | not kept | git history covers it |
 | Lessons | not kept | no repeated mistake yet |
+| Session rules file | not kept | rules fit in this file |
 | Runbook | not kept | nothing runs unattended |
 | Feedback | not kept | no testers yet |
 
