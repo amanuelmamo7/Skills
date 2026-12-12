@@ -5,7 +5,7 @@ description: Routing map of Amanuel's entire skill library. Consult FIRST when d
 
 # Skills Dispatcher
 
-Generated from index.json (100 skills). Do not edit by hand — run `python3 tools/build.py`.
+Generated from index.json (106 skills). Do not edit by hand — run `python3 tools/build.py`.
 
 How to use: find the bucket matching the task domain, pick the skill whose
 one-liner fits, then CHECK the routing rules and caveats below before invoking.
@@ -34,6 +34,24 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `build-mcpb` ⚠ — Package a local MCP server with its runtime as an installable .mcpb bundle (Anthropic)
 - `skill-scanner` ⚠ — Scan a skill for prompt injection, risky scripts, secrets and excess permissions before intake (Sentry; locally modified)
 - `gha-security-review` ⚠ — Review GitHub Actions workflows for attacks an outsider could run, with traced exploit paths (Sentry)
+- `writing-skills` ⚠ — Test a skill before writing it: watch an agent fail without it, then match the guidance to the failure (locally modified)
+
+### dev-operations
+- `ai-build-house-rules` — 26-rule structural contract for building safely with AI assistance
+- `security-audit-vibe-coded-app` — Repeatable security-audit methodology for AI-built apps, confidence-scored findings
+- `adversarial-fresh-context-audit` — Monthly fresh-context multi-agent audit; P0/P1/P2 findings gate the close
+- `incident-runbook` — Incident runbook format: symptoms, diagnosis, mitigation, recovery, post-incident
+- `secret-rotation-drill` — Blast-radius-ordered secret rotation with quarterly drills and emergency mode
+- `solo-founder-oncall-policy` — One-person on-call policy: SLOs, routing, severity taxonomy, honest gaps
+- `postgres-migration-rollback-policy` — Forward-fix-first migrations, down-files as documentation, PITR recovery
+- `cloud-cost-guardrails` — Hard-cap vs alert-only cost enforcement, worst-case burn math, upgrade triggers
+- `pre-deploy-gate` — Encode house rules as CI gates: custom checks, ephemeral-DB migration verification
+- `cloud-account-hardening` — Account bootstrap with root-of-trust ordering and hardware-key 2FA
+- `solo-founder-build-plan` — Contract-files discipline, build vs review phases, when to buy expert review
+- `workflow-automation` — Workflow-engine patterns: n8n, Temporal, Inngest
+- `verification-before-completion` — No claim that work is done, fixed or passing without running the check first and reading its output
+- `systematic-debugging` ⚠ — Find the root cause before proposing any fix; question the design after three failed fixes
+- `test-driven-development` — Write a failing test first, watch it fail, then write the minimum code to pass
 
 ### personal-assistant
 - `morning-brief` — Daily start-of-day brief: calendar, filtered email signal, tasks
@@ -66,19 +84,19 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `mediation-prep` — Party-side mediation preparation: mediation statement, interest map, settlement ranges, caucus strategy, process readiness [SALI: Mediation Practice; Alternative Dispute Resolution Practice]
 - `tax-analysis` — Federal income tax four-stage framework (income, deductions, timing, attribution) + SALT constitutional overlay + Subchapter K entity overlay (partnerships/LLCs: formation, allocations, distributions, sales of interests, S corp contrast) — reads the actual IRC at runtime via a 1,896-section page index [SALI: Tax Law]
 
-### dev-operations
-- `ai-build-house-rules` — 26-rule structural contract for building safely with AI assistance
-- `security-audit-vibe-coded-app` — Repeatable security-audit methodology for AI-built apps, confidence-scored findings
-- `adversarial-fresh-context-audit` — Monthly fresh-context multi-agent audit; P0/P1/P2 findings gate the close
-- `incident-runbook` — Incident runbook format: symptoms, diagnosis, mitigation, recovery, post-incident
-- `secret-rotation-drill` — Blast-radius-ordered secret rotation with quarterly drills and emergency mode
-- `solo-founder-oncall-policy` — One-person on-call policy: SLOs, routing, severity taxonomy, honest gaps
-- `postgres-migration-rollback-policy` — Forward-fix-first migrations, down-files as documentation, PITR recovery
-- `cloud-cost-guardrails` — Hard-cap vs alert-only cost enforcement, worst-case burn math, upgrade triggers
-- `pre-deploy-gate` — Encode house rules as CI gates: custom checks, ephemeral-DB migration verification
-- `cloud-account-hardening` — Account bootstrap with root-of-trust ordering and hardware-key 2FA
-- `solo-founder-build-plan` — Contract-files discipline, build vs review phases, when to buy expert review
-- `workflow-automation` — Workflow-engine patterns: n8n, Temporal, Inngest
+### general
+- `bulletmind` — Any input into clean hierarchical bullet notes
+- `professional-proofreader` — Proofread and correct documents while preserving voice
+- `research-prompt` — Turns vague asks into one precise deep-research prompt
+- `efficient-web-research` — Token-efficient web research protocol
+- `decision-log-keeping` — Append-only decision log with an index, five statuses, a significance threshold and supersede rules
+- `deferred-work-register` — What / why-not-now / trigger register for consciously postponed work, with a periodic sweep
+- `ledger-keeping` — Per-project Ledger of state and history files: which record files to keep, the entry-file index, dated handoffs, lessons and changelog rules
+- `concise-planning` — Plan work concisely before executing multi-step tasks
+- `product-manager-toolkit` ⚠ — PM toolkit: RICE prioritization and customer-interview analysis scripts
+- `begin-task` — Human-invoked Phase-0 ritual: dispatcher route, model-delegation triage, covenant check, gate record — the front door session-gate verifies
+- `adversarial-review` ⚠ — Single-critic stress test of a finished artifact; every critical finding needs a reproduction (locally modified)
+- `council-review` ⚠ — Five advisors with different reasoning methods, anonymous peer review, a devil's advocate, then a chairman's verdict
 
 ### market-analysis
 - `pre-market-brief` — Morning market rundown: overnight tape, catalysts, earnings docket
@@ -92,18 +110,6 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `gainers-tracking` — Daily-to-quarterly gainers tracking schema with catalyst-pattern library
 - `investor-profile-template` — Financial-profile template: horizon, risk, liquidity, watchlist, delivery preferences
 - `analyst-house-style` ✓ — Eight non-negotiable analysis rules as a pre-ship rigor checklist
-
-### general
-- `bulletmind` — Any input into clean hierarchical bullet notes
-- `professional-proofreader` — Proofread and correct documents while preserving voice
-- `research-prompt` — Turns vague asks into one precise deep-research prompt
-- `efficient-web-research` — Token-efficient web research protocol
-- `decision-log-keeping` — Append-only decision log with an index, five statuses, a significance threshold and supersede rules
-- `deferred-work-register` — What / why-not-now / trigger register for consciously postponed work, with a periodic sweep
-- `ledger-keeping` — Per-project Ledger of state and history files: which record files to keep, the entry-file index, dated handoffs, lessons and changelog rules
-- `concise-planning` — Plan work concisely before executing multi-step tasks
-- `product-manager-toolkit` ⚠ — PM toolkit: RICE prioritization and customer-interview analysis scripts
-- `begin-task` — Human-invoked Phase-0 ritual: dispatcher route, model-delegation triage, covenant check, gate record — the front door session-gate verifies
 
 ### web-application
 - `form-cro` — Form conversion-rate optimization methodology
@@ -141,6 +147,9 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `model-delegation` and `concise-planning` overlap
 - `agent-kit-hook` and `agent-kit-policy` overlap — hook observes and never blocks; policy blocks by throwing — pick by whether the call must stop
 - `ledger-keeping` and `agent-resume-protocol` overlap — ledger handoff = planned transition between sessions; resume protocol = recovery after a scheduled agent dies mid-task
+- `adversarial-review` and `council-review` overlap — adversarial-review attacks a finished artifact; council-review deliberates an open decision
+- `adversarial-review` and `adversarial-fresh-context-audit` overlap — adversarial-review is one critic on one artifact, on demand; the audit is the monthly multi-agent check of code against house rules
+- `writing-skills` and `effective-agent-skills` overlap — writing-skills is the test-first method for behavior-shaping skills; effective-agent-skills is the authoring and security checklist
 
 ## Pipelines (skills that compose)
 
@@ -172,6 +181,9 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `ledger-keeping` → `deferred-work-register` — this skill is the format for DEFERRED.md
 - `ledger-keeping` → `verify-before-trusting-memory` — check a handoff or source note against disk before relying on it
 - `solo-founder-build-plan` → `ledger-keeping` — the contract files are a Ledger; ledger-keeping covers setup, handoffs and upkeep
+- `writing-skills` → `test-driven-development` — writing-skills applies the test-first cycle to skills and requires it as background
+- `systematic-debugging` → `test-driven-development` — write the failing test that reproduces the bug before fixing it
+- `systematic-debugging` → `verification-before-completion` — verify the fix before claiming the bug is resolved
 
 ## Dependencies (what a skill needs before it works)
 
@@ -197,6 +209,10 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `build-mcpb` — third-party (Anthropic, official), markdown only; RUNS COMMANDS: guides npm/pip installs and npx @anthropic-ai/mcpb pack/sign
 - `skill-scanner` — third-party (Sentry), RUNS SCRIPTS: bundled Python scanner, locally modified to be stdlib-only, read-only, no network
 - `gha-security-review` — third-party (Sentry), markdown only; RUNS COMMANDS: read-only grep/ls over workflow files; declares Bash and Task
+- `systematic-debugging` — third-party, RUNS SCRIPTS: bundles find-polluter.sh, which runs npm test once per test file
+- `writing-skills` — third-party, RUNS SCRIPTS: bundles render-graphs.js, which runs Graphviz dot and writes SVG files; locally modified
+- `adversarial-review` — third-party, RUNS COMMANDS: gh pr view/diff pulls pull-request text into the agent; locally modified
+- `council-review` — third-party, RUNS COMMANDS: gh pr view and git log; spawns 5 to 12 subagents per run
 
 ## Standing rules
 

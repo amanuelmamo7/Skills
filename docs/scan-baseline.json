@@ -351,6 +351,15 @@
       "file": "scripts/scan_skill.py",
       "count": 1,
       "note": "Reviewed 2026-12-10: the scanner's own documentation and pattern list; attack strings are examples to detect, not instructions."
+    },
+    {
+      "fingerprint": "writing-skills:ea7eeea818da",
+      "skill": "writing-skills",
+      "severity": "high",
+      "type": "Dangerous Code Pattern",
+      "file": "render-graphs.js",
+      "count": 1,
+      "note": "Reviewed 2026-12-12: `regex.exec(markdown)` is a JavaScript regular-expression match, not code execution. The script's only process call is execFileSync('dot', ...) with fixed arguments."
     }
   ]
 }
