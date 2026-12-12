@@ -41,10 +41,18 @@ much as the model.
 unknown). **Minimum-size rule (provisional, calibrate):** hand off only work expected
 to need more than ~10 tool calls or to produce a long or multi-file deliverable.
 
+**In-session ceiling (provisional).** The size rule cuts both ways. On a Fable
+parent, in-session execution is capped at ~10 tool calls per task; image and
+screenshot reads count double. State the budget in the triage line. At the cap,
+STOP: hand the remainder off, or get the user's explicit go-ahead to continue. Being
+part-way through is not a reason to continue.
+
 ## Triage — always run
 
 Every substantive task gets a one-line triage, even when the work then stays
-in-session. Skipping delegation and skipping triage are separate decisions. Only
+in-session. **Re-triage** whenever the plan changes: a new method, a wider scope, or
+the in-session ceiling reached. Scope beyond what the user approved is also a
+stop-and-ask, whatever the triage says. Skipping delegation and skipping triage are separate decisions. Only
 plain conversational exchanges needing neither real reasoning nor real execution
 bypass triage. No task is exempt merely because the answer is short or has few steps.
 
@@ -60,7 +68,8 @@ One word or one line each — if you are writing paragraphs, you have left asses
    recomputing, or comparing to source text; NO if it rests on judgment where a
    wrong answer looks plausible.
 5. **Self-contained**: can a brief be written without this conversation's context?
-   If genuinely no, keep it. Not a reflex; most tasks brief out.
+   File paths, screenshots and earlier findings all fit in a brief. NO requires
+   naming the specific context that cannot be briefed; otherwise it is YES.
 
 Example: extracting 100 contract clauses is ROUTINE but LARGE (good handoff);
 deciding whether one clause is materially ambiguous is COMPLEX but SMALL (may
@@ -132,6 +141,11 @@ Every spawn carries: self-contained brief, escalation clause, self-report format
 
 - **Recursion guard:** delegates execute; they never re-triage or sub-spawn. The
   standing policy (if installed) binds the top-level session only.
+- **Handoffs must survive.** Run a handoff in the foreground. If it launches in the
+  background, say so at once and check it at the next message; never end the turn
+  assuming it will finish. Size each handoff to finish within one turn and split
+  longer work. Have the delegate write progress and its report to a file as it goes,
+  so a cut-off loses minutes, not the result.
 - **Batch small items.** Five docstring fixes are ONE spawn with a five-item
   checklist — every spawn re-pays the fixed handoff cost.
 - **Parallel spawns:** independent scopes only, cap ~3 concurrent; "independent"
@@ -195,15 +209,15 @@ out-of-scope edits.
 Close EVERY triaged task, kept or delegated, with one line of observables only:
 
 ```
-triage: <BAND> / <RISK> · ran on: <model> · effort: <requested level | not visible> · delegated: <no | model/effort> · review: <what was checked> · usage: <before→after reading | n/a>
+triage: <BAND> / <RISK> · ran on: <model> · effort: <requested level | not visible> · delegated: <no | model/effort> · calls: <in-session tool calls> · review: <what was checked> · usage: <before→after reading | n/a>
 ```
 
 Never state a model, effort or usage figure the runtime cannot show. Delegates
 cannot see their own effort — report it as "requested". Examples:
 
 ```
-triage: STANDARD / LOW · ran on: Opus 5.5 · effort: not visible · delegated: no · review: tests pass · usage: n/a
-triage: ROUTINE / LOW · ran on: Fable 5.2 · effort: not visible · delegated: sonnet/medium (requested) · review: gate clean, 100/100 rows vs source · usage: 41%→43% weekly
+triage: STANDARD / LOW · ran on: Opus 5.5 · effort: not visible · delegated: no · calls: 6 · review: tests pass · usage: n/a
+triage: ROUTINE / LOW · ran on: Fable 5.2 · effort: not visible · delegated: sonnet/medium (requested) · calls: 3 · review: gate clean, 100/100 rows vs source · usage: 41%→43% weekly
 ```
 
 **Measurement:** in the Claude apps, read the usage bars (Settings → Usage) before
@@ -216,10 +230,11 @@ readings in a private log outside any public repo. The metric is accepted tasks 
 | Symptom | Action |
 |---|---|
 | Output plausible but wrong after 2 rounds | escalate to the evidence-implied band; never a 3rd same-tier round |
-| Delegate fired its escalation clause | answer the blocking question, then re-spawn or absorb; log it |
-| Delegate stalled or returned empty | likely a permission prompt — check first; re-spawn with pre-approved tools or absorb |
+| Delegate fired its escalation clause | answer the blocking question, then re-spawn; absorb only a remainder under the minimum size; log it |
+| Delegate stalled or returned empty | likely a permission prompt — check first; re-spawn with pre-approved tools; absorb only a remainder under the minimum size |
+| Handoff cut off (session stopped, timeout) | read its progress file; re-spawn the remainder in turn-sized pieces. A failed handoff is never permission to run the job on the parent |
 | Assessment producing paragraphs | structural bound violated — one line per variable |
-| Parent did ROUTINE LARGE work 3+ consecutive turns | red flag: triage NOW |
+| Fable parent past the in-session ceiling, or any parent doing LARGE execution 3+ turns | red flag: stop and re-triage NOW |
 | MODEL field ≠ requested tier | misroute — treat output as untiered; re-spawn correctly |
 | Signature reports an unobservable figure | strike it; write "not visible" or "n/a" |
 
