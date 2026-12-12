@@ -261,7 +261,7 @@
         "personal-assistant"
       ],
       "description": "Weekly distillation of raw logs into durable long-term memory",
-      "review_date": "2026-07-14",
+      "review_date": "2026-12-11",
       "risk": "first-party"
     },
     {
@@ -665,7 +665,7 @@
         "general"
       ],
       "description": "Append-only decision log with an index, five statuses, a significance threshold and supersede rules",
-      "review_date": "2026-07-15",
+      "review_date": "2026-12-11",
       "risk": "first-party (distilled)"
     },
     {
@@ -675,7 +675,7 @@
         "general"
       ],
       "description": "What / why-not-now / trigger register for consciously postponed work, with a periodic sweep",
-      "review_date": "2026-07-15",
+      "review_date": "2026-12-11",
       "risk": "first-party (distilled)"
     },
     {
@@ -795,7 +795,7 @@
         "dev-operations"
       ],
       "description": "Contract-files discipline, build vs review phases, when to buy expert review",
-      "review_date": "2026-07-15",
+      "review_date": "2026-12-11",
       "risk": "first-party (distilled)"
     },
     {

@@ -1,6 +1,6 @@
 # Canon entry formats
 
-All three files are append-only. Add entries; never rewrite earlier ones. Newest first.
+All three files are add-only: put each new entry at the top, and never change the text of an earlier one. The only permitted touches to an existing entry are a dated update line beneath it and moving it unchanged to an archive file.
 
 ## LESSONS.md
 
