@@ -12,12 +12,12 @@ Plan the build as sequential phases with one defining separation: the **build ph
 A small set of repo-root files is the single source of truth. The reviewer you eventually hire reads these first; their existence and quality is the signal you ran a disciplined build:
 
 1. **SESSION_RULES.md** — the numbered structural-rules contract, updated as decisions lock. Have the agent's auto-loaded instruction file (`CLAUDE.md` / `AGENTS.md`) import it or hold the rules directly, so loading never depends on remembering to do it. Include the "do not touch" rules; those are the ones most often lost when a long session is compacted.
-2. **DECISIONS.md** — append-only log of every structural decision with LOCKED/PROPOSED/OPEN statuses and dated sections.
-3. **DEFERRED.md** — everything consciously not done, with what / why-not-now / trigger fields.
+2. **DECISIONS.md** — the decision log, kept per the `decision-log-keeping` skill (numbered entries, index, statuses, supersede rules).
+3. **DEFERRED.md** — everything consciously not done, kept per the `deferred-work-register` skill (what / why-not-now / trigger).
 4. **FEEDBACK.md** — qualitative input from informal testing, captured continuously.
 5. **CHANGELOG.md** — what shipped when, including an "Incidents" section once production exists.
 
-These files are the project's Ledger; the `ledger-keeping` skill covers setting them up, session handoffs and keeping them small.
+These files are the project's Ledger. The `ledger-keeping` skill normally adds each file only when it is first needed; this plan keeps all five from day one, because an outside reviewer will read them. Record that choice in the entry file. `ledger-keeping` also covers session handoffs and keeping the files small.
 
 Plus a clean, message-clear git log — the reviewer reads it to understand evolution. These survive because they answer the reviewer's real questions: *what did you decide, what did you skip on purpose, what happened*. Code answers none of those.
 
@@ -29,7 +29,7 @@ Plus a clean, message-clear git log — the reviewer reads it to understand evol
 
 ## Build phase — founder + AI
 
-- **Session discipline**: confirm the rules file loaded at the start of every session (it should arrive through the instruction file, not by hand); append the structural-decisions summary to DECISIONS.md at the end; resolve any flagged-unapproved decision before the next session.
+- **Session discipline**: confirm the rules file loaded at the start of every session (it should arrive through the instruction file, not by hand); add a DECISIONS.md entry for each structural decision made in the session; resolve any flagged-unapproved decision before the next session.
 - **Model tiering**: default model for building; strongest model for architecture-locking decisions, security reviews, third-attempt debugging, and monthly audits; cheapest model for boilerplate and content.
 - **Build in dependency order** (foundations/auth → data backend → core engine → external API → UI polish), each block ending with a **sniff test** — a concrete, human-observable acceptance check ("a stranger can integrate from the docs without messaging you", "read 5 recommendations aloud — are any embarrassing?").
 - **Monthly fresh-context audit**: hand the repo to an AI session with no prior context and have it audit against the rules and decisions files. Fix or defer-with-trigger every finding.

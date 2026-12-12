@@ -12,7 +12,7 @@ Repo state: <branch and commit, or "no git">
 <one or two lines: what the work is for>
 
 ## Decisions made
-- <decision> (logged at DECISIONS.md §N, or "not yet logged")
+- <decision> (logged at DECISIONS.md §N; write Canon entries before the handoff so this can be filled)
 
 ## Done
 - <completed step> - <path:line or file>

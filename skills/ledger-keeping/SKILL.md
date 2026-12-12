@@ -8,31 +8,35 @@ description: Set up and maintain a project's Ledger - the small set of record fi
 A project's **Ledger** is its current state plus its verifiable history, kept in a few plain files so that any session, model or person can pick the work up cold.
 
 - **State** - what is true now. Edited in place.
-- **Canon** - the history. Append-only; entries are never rewritten.
+- **Canon** - the history. Add-only: entries are added and never rewritten.
 
 ## The items
 
 | File | Side | Holds | A project gets it when |
 |---|---|---|---|
 | Entry file (`CLAUDE.md` or `AGENTS.md`; `CONTEXT.md` where nothing auto-loads) | State | Rules, the Ledger table, sources | Always |
-| `handoffs/` (one dated file each) | State | What the next session needs to continue | Always |
+| `handoffs/` (one dated file each) | State, then history | What the next session needs to continue | Always |
 | `DEFERRED.md` | State | Postponed work with triggers | First postponed item |
 | `DECISIONS.md` | Canon | Decisions with alternatives and reasons | First decision that meets the threshold |
 | `CHANGELOG.md` | Canon | What changed and when | Git or PR history does not already cover it |
 | `LESSONS.md` | Canon | Mistakes and the change each one caused | First repeated mistake |
-| `SESSION-RULES.md` | State | Rules split out of the entry file | Entry file nears 200 lines |
+| `SESSION_RULES.md`, `SOURCES.md` | State | Rules or sources split out of the entry file | Entry file nears 200 lines |
 | `RUNBOOK.md` | State | Steps for recurring or unattended operations | Something runs on a schedule |
 | `FEEDBACK.md` | Canon | Dated input from testers or users | The project has testers or users |
 
 Do not create a file before its trigger. An empty record file is noise the next session has to read.
+
+The newest handoff is State: it says where the work stands. Once a newer one exists it is history, kept unchanged like a Canon entry.
+
+A project may choose to keep every file from day one (a long build that an outside reviewer will read, for example). Record that choice in the entry file's Ledger table.
 
 `DECISIONS.md` follows the `decision-log-keeping` skill and `DEFERRED.md` follows `deferred-work-register`. Load those when editing those files.
 
 ## Five rules
 
 1. **A state change leaves a Canon entry.** When a rule, a deferral or a source changes, the reason goes in the decision log or changelog (or the commit message where the project keeps neither). State must never drift silently.
-2. **Append items; never rewrite files.** Add or edit single dated entries. Never regenerate, re-summarize or "tidy" a whole Ledger file; a full rewrite by a model drops detail that cannot be recovered.
-3. **One home per fact.** Each fact lives in exactly one file. Other files point to it.
+2. **Change one item at a time; never rewrite a file.** In State files, add, edit or remove single entries. In Canon files, add entries only. The text of an existing Canon entry is never changed; the only permitted touches are a status word, a dated amendment or update line beneath it, a pointer to a later entry, and moving it unchanged to an archive file. Never regenerate, re-summarize or "tidy" a whole Ledger file; a full rewrite by a model drops detail that cannot be recovered.
+3. **One home per fact.** Each fact lives in exactly one file. Other files point to it. A handoff is a snapshot, not a home: facts in it are copied to their real file and the handoff is left as written.
 4. **Read the index first.** Load the entry file and the latest handoff. Open other files, and sections within them, only when the task touches them.
 5. **Write it down or lose it.** A rule that exists only in conversation is the first thing lost when a long session is compacted. "Do not touch" rules and process rules go in the entry file the moment they are given.
 
@@ -45,8 +49,9 @@ It holds, in this order:
 1. **Rules** the agent cannot learn from the project itself: exact commands, boundaries (always / ask first / never), "do not touch" rules, anything corrected twice.
 2. **The Ledger table** - one row per item above: where it lives, or "not kept" with a one-line reason.
 3. **Sources** - where the truth lives (repos, paths, accounts, dashboards), each with a last-verified date.
+4. **Assumptions** - dated, one line each, for anything the work depends on that could stop being true.
 
-Leave out project overviews and anything the agent can read from the files. If the file nears the cap, move rules to `SESSION-RULES.md` or sources to `SOURCES.md`, and import or link them from the entry file.
+Leave out project overviews and anything the agent can read from the files. If the file nears the cap, move rules to `SESSION_RULES.md` or sources to `SOURCES.md`, and import or link them from the entry file.
 
 ## Session routine
 
@@ -54,14 +59,14 @@ Leave out project overviews and anything the agent can read from the files. If t
 
 1. Read the entry file.
 2. Read the newest file in `handoffs/`, if any. Treat its claims as a starting point: check file paths and test status against what is on disk before acting on them.
-3. Move anything durable in that handoff to its real home (a decision to the decision log, a postponement to `DEFERRED.md`).
+3. Copy anything durable in that handoff to its real home (a decision to the decision log, a postponement to `DEFERRED.md`). Leave the handoff itself unchanged.
 4. State in one or two lines what you are resuming and from where.
 
 **End, or when context is filling up**
 
-1. Write a handoff (below) if any work is unfinished.
-2. Add Canon entries for what happened: decisions, changes, lessons.
-3. Update State files touched by the work.
+1. Add Canon entries for what happened: decisions, changes, lessons.
+2. Update State files touched by the work.
+3. Write a handoff (below) last, if any work is unfinished, so it can cite the entries just added.
 
 ## Handoffs
 
@@ -84,8 +89,8 @@ Entry formats are in `references/canon-entries.md`. The rules that matter:
 ## Size
 
 - Entry file: about 200 lines.
-- Each Canon file keeps an index or newest-first order so a session reads the top, not the whole file.
-- Past roughly 500 lines, move the oldest entries unchanged to `<NAME>-archive.md` and leave a pointer.
+- Each Canon file is readable from the top: `DECISIONS.md` has an index; lessons, changelog and feedback put new entries first.
+- `DECISIONS.md` is archived by the rule in `decision-log-keeping`. For the other Canon files, past roughly 500 lines, move the oldest entries unchanged to `<NAME>-archive.md` and leave a pointer.
 - Handoffs older than the latest are history. Leave them; they are small and they are the only session record in a folder without git.
 
 ## Projects outside git
@@ -121,4 +126,13 @@ Git gives a repo its verifiable history for free. A plain folder has none, so th
 - The host starts auto-loading files other than the entry file, or changes its size guidance.
 - Hooks become available on every surface in use; loading the latest handoff and writing one before compaction should then move from instruction to hook.
 
-Basis: Anthropic guidance on agent instruction files, context management and long-running agents; ACE (itemized updates over rewrites); a 2026 study of rules lost under compaction; HSC-Bench (structured handoff state); NASA and GAO reviews of lessons-learned systems; Keep a Changelog.
+## Basis
+
+- Agent instruction files, size and loading: https://code.claude.com/docs/en/memory
+- Context management and long-running agents: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents and https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+- Itemized updates over whole-file rewrites (ACE): https://arxiv.org/abs/2510.04618
+- Rules lost under compaction: https://arxiv.org/abs/2610.31778
+- Structured handoff state (HSC-Bench): https://arxiv.org/abs/2610.36523
+- Context files add cost without reliably adding success: https://arxiv.org/abs/2602.11988
+- Lessons-learned systems that go unused: NASA OIG IG-12-012 and GAO-02-195
+- Changelog conventions: https://keepachangelog.com/en/1.1.0/

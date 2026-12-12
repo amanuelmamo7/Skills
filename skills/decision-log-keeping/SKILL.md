@@ -40,12 +40,22 @@ Add the index row in the same edit as the entry. The index is what a session rea
 | Status | Meaning | Standard ADR term |
 |---|---|---|
 | **PROPOSED** | Recommendation awaiting owner approval | proposed |
-| **LOCKED** | Approved; do not change without re-opening | accepted |
+| **LOCKED** | Approved; changed only by re-opening (below) | accepted |
 | **OPEN** | A question not yet answered | (none) |
 | **REJECTED** | Considered and declined; kept so it is not re-debated | rejected |
 | **SUPERSEDED by §N** | Replaced by a later entry | superseded |
 
 A PROPOSED entry becomes LOCKED or REJECTED only with an explicit dated owner note. "Looks reasonable" in a review counts; silence does not.
+
+How an entry moves:
+
+| From | To | How |
+|---|---|---|
+| OPEN | PROPOSED | Fill in Decision, Alternatives and Why under the existing Context |
+| PROPOSED | LOCKED or REJECTED | Dated owner note |
+| LOCKED | SUPERSEDED by §N | Re-open it: add a new PROPOSED entry that says "re-opens §N"; when the owner locks the new entry, the old one is marked superseded |
+
+An OPEN entry holds only Context and the question. Filling in its empty fields later is completing the entry, not rewriting it.
 
 ## Entry structure
 
@@ -68,20 +78,20 @@ Include concrete consequences ("this caps the free tier at X; budget the upgrade
 
 ## Append, don't rewrite
 
-- **Add entries by appending.** Never regenerate, reorder or re-summarize the file. Make targeted edits only: the new section, its index row, a status word, a forward pointer.
+- **Add entries by appending.** Never regenerate, reorder or re-summarize the file. Make targeted edits only: the new section, its index row, a status word, a forward pointer, the empty fields of an OPEN entry, an amendment block, and the archive move below.
 - **Amending**: keep the locked text; add a dated `*Amendment (YYYY-MM-DD):*` block beneath it saying what changed and why.
 - **Superseding**: the old section keeps its number and text and gains a one-line pointer forward; its status becomes `SUPERSEDED by §N`. The new section states "supersedes §N".
 - **Rejecting**: set the status to REJECTED and record the reason in the owner note.
 
 ## Keeping the file readable
 
-- When the file passes roughly 500 lines, move SUPERSEDED and REJECTED sections, verbatim and with their numbers, to `DECISIONS-archive.md`. Their index rows stay and gain "(archive)". Nothing is renumbered.
+- When the file passes roughly 500 lines, move SUPERSEDED and REJECTED sections, verbatim and with their numbers, to `DECISIONS-archive.md`. If it is still over, move the oldest LOCKED sections the same way. Index rows stay and gain "(archive)". Nothing is renumbered.
 - Quarterly, re-read the index for drift against the codebase and the other record files.
 
 ## How decisions get cited
 
 - Code comments and other docs cite `§N` ("per DECISIONS.md §21") so any non-obvious choice traces to its rationale.
-- The deferred-work register names the section that made each deferral.
+- Where the deferred-work register cites sections, each deferral names the section that made the call.
 - A citation to a section that does not exist is an audit finding.
 
 ## Checks before finishing an edit
@@ -101,4 +111,8 @@ Include concrete consequences ("this caps the free tier at X; budget the upgrade
 - Asking a model to "tidy" or "consolidate" the log (whole-file rewrites lose detail).
 - Logging every minor choice (buries the entries that matter).
 
-Sources for the conventions: Nygard's ADR format (context, decision, status, consequences), AWS and Microsoft ADR guidance (immutability, supersede, record rejections, significance threshold).
+## Basis
+
+- ADR format (context, decision, status, consequences): https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions
+- Immutability, supersede, recording rejections: https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html
+- Append-only log and significance threshold: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record
