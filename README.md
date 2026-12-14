@@ -6,7 +6,7 @@ Agent skills are reusable instruction sets that tell an AI model how to do a spe
 
 **[Explore the skills graph](https://amanuelmamo7.github.io/Skills/graph.html)** · **[Try the contract anatomy explorer](https://amanuelmamo7.github.io/Skills/docs/contract-game.html)**
 
-[![Interactive knowledge graph of every skill, its source, and how skills relate](docs/img/graph.png)](https://amanuelmamo7.github.io/Skills/graph.html)
+[![Interactive graph of every skill, its source, and how skills relate](docs/img/graph.png)](https://amanuelmamo7.github.io/Skills/graph.html)
 
 ## Start here
 
@@ -30,7 +30,7 @@ Skills I write myself sit alongside skills pulled from other repos that have pas
 - [`.claude-plugin/`](.claude-plugin/) makes this repo installable in Claude Code: `/plugin marketplace add amanuelmamo7/Skills`
 - Nothing here updates automatically. A skill enters or changes only after human review.
 - A [weekly drift audit](.github/workflows/drift-audit.yml) compares every pinned commit against upstream and opens an issue when a vendored skill changed — run it manually anytime with `python3 tools/drift_audit.py`.
-- [`graph.html`](graph.html) is an interactive view of the knowledge graph — open it in a browser.
+- [`graph.html`](graph.html) is an interactive view of the skills graph — open it in a browser.
 - After ANY change to index.json, run `python3 tools/build.py` to regenerate plugins, README tables, and the graph.
 - High-stakes skills carry **behavioral evals** in `skills/<id>/evals/spec.json` (marked ✓ in the dispatcher). They test whether a skill actually changes agent behavior, not just whether it's safe. See [docs/EVALS.md](docs/EVALS.md).
 
