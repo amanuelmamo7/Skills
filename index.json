@@ -2606,6 +2606,206 @@
       "to": "effective-agent-skills",
       "type": "overlaps-with",
       "note": "writing-skills is the test-first method for behavior-shaping skills; effective-agent-skills is the authoring and security checklist"
+    },
+    {
+      "from": "pre-market-brief",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "post-market-brief",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "macro-readthrough",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "weekly-deep-dive",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "stock-deep-dive",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "company-thesis",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "trend-justification",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "pointed-analysis",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "morning-brief",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "evening-wrap",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "weekly-wrap",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "memory-maintenance",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "assistant-heartbeat",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "meeting-reminder",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "morning-music-alarm",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "daily-brief-export",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "contract-anatomy",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "gainers-tracking",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "investor-profile-template",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "analyst-house-style",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "proactive-announce-policy",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "task-capture",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "vip-list-management",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "agent-install-runbook",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "agent-resume-protocol",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "verify-before-trusting-memory",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "launchagent-scheduling",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "decision-log-keeping",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "deferred-work-register",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "ai-build-house-rules",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "security-audit-vibe-coded-app",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "adversarial-fresh-context-audit",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "incident-runbook",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "secret-rotation-drill",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "solo-founder-oncall-policy",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "postgres-migration-rollback-policy",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "cloud-cost-guardrails",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "pre-deploy-gate",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "cloud-account-hardening",
+      "to": "amanuel",
+      "type": "reviewed-by"
+    },
+    {
+      "from": "solo-founder-build-plan",
+      "to": "amanuel",
+      "type": "reviewed-by"
     }
   ]
 }
