@@ -1,14 +1,28 @@
 ---
 name: skills-dispatcher
-description: Routing map of Amanuel's entire skill library. Consult FIRST when deciding which skill(s) fit a task, which skill supersedes another, which compose into pipelines, and which carry risk caveats requiring care.
+description: Routing map of Amanuel's entire skill library. Consult FIRST when deciding which skill or set of skills fits a task, which to pick between, which to combine, and which carry risk caveats requiring care.
 ---
 
 # Skills Dispatcher
 
 Generated from index.json (106 skills). Do not edit by hand — run `python3 tools/build.py`.
 
-How to use: find the bucket matching the task domain, pick the skill whose
-one-liner fits, then CHECK the routing rules and caveats below before invoking.
+## How to route
+
+The answer is a set of skills, not one winner. Most requests need one to three.
+
+1. SPLIT the request into its pieces: each deliverable, question or stage. A request with one piece stays one piece.
+2. SHORTLIST for each piece: scan every bucket, not only the first that fits, and name up to five candidates.
+3. SELECT one primary skill per piece. Add a supporting skill only when it covers a different piece or supplies a method the primary lacks. More than two supporting skills needs a stated reason.
+4. CHECK the sections below against your selection:
+   - Overlaps: pick one, or use both when the note says they cover different pieces.
+   - Combinations: if you selected a skill listed there and the request reaches its partner's piece, add the partner.
+   - Layer skills: add one whenever the output falls in its scope.
+   - Dependencies and risk caveats.
+5. LOAD the primary now. Load each supporting or layer skill when its piece starts, not all at once.
+6. STATE the route (first standing rule).
+
+One skill is the right answer when the request has one piece and nothing below adds to it. Do not add skills to look thorough.
 
 Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/evals/spec.json).
 
@@ -139,51 +153,59 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - `hedera-consensus-service` ✓ — Hedera Consensus Service (HCS) in JS: topics, messages, subscriptions, audit-trail patterns
 - `hedera-token-service` ✓ — Hedera Token Service (HTS) in JS: create/mint/transfer tokens and NFTs, compliance keys, fees
 
-## Routing rules (prefer / disambiguate)
+## Overlaps (which to pick, and when both apply)
 
 - `ai-agents-architect` and `autonomous-agent-patterns` overlap — architect = design guidance; patterns = concrete loop/permission/sandbox examples
 - `nextjs-app-router-patterns` and `nextjs-best-practices` overlap — same domain; patterns is example-driven, best-practices is principle tables
-- `contract-dispute-analysis` and `commercial-contract-review` overlap
-- `model-delegation` and `concise-planning` overlap
+- `contract-dispute-analysis` and `commercial-contract-review` overlap — review is the first pass on a contract before or during a deal; dispute analysis is for a breach or performance dispute after signing. A dispute may need both: review to chart the terms, dispute analysis for the claims
+- `model-delegation` and `concise-planning` overlap — model-delegation decides who runs the work and at what effort; concise-planning lays out the steps. Both can apply to one task
 - `agent-kit-hook` and `agent-kit-policy` overlap — hook observes and never blocks; policy blocks by throwing — pick by whether the call must stop
 - `ledger-keeping` and `agent-resume-protocol` overlap — ledger handoff = planned transition between sessions; resume protocol = recovery after a scheduled agent dies mid-task
 - `adversarial-review` and `council-review` overlap — adversarial-review attacks a finished artifact; council-review deliberates an open decision
 - `adversarial-review` and `adversarial-fresh-context-audit` overlap — adversarial-review is one critic on one artifact, on demand; the audit is the monthly multi-agent check of code against house rules
 - `writing-skills` and `effective-agent-skills` overlap — writing-skills is the test-first method for behavior-shaping skills; effective-agent-skills is the authoring and security checklist
 
-## Pipelines (skills that compose)
+## Combinations (skills used in one task)
 
-- `cqrs-implementation` → `projection-patterns` — read-model sync patterns are complementary
+### In sequence (first, then next)
+
 - `event-store-design` → `projection-patterns` — projections are built from the event store
-- `effective-agent-skills` → `ai-agents-architect` — authoring guidance pairs with agent design patterns
-- `security-audit-vibe-coded-app` → `effective-agent-skills` — effective-agent-skills ships a third-party-skill security checklist that mirrors this repo's intake
-- `pre-deploy-gate` → `ai-build-house-rules` — the gate enforces the house rules in CI
-- `secret-rotation-drill` → `incident-runbook` — rotation drill is the practiced form of the secret-compromise scenario
-- `skill-distiller` → `effective-agent-skills`
-- `commercial-contract-review` → `litigation-hold-and-triage`
-- `regulatory-change-analysis` → `commercial-contract-review`
-- `contract-dispute-analysis` → `litigation-hold-and-triage`
-- `legal-writing-editor` → `legal-research-memo`
-- `legal-writing-editor` → `client-advice-letter`
-- `legal-writing-editor` → `contract-dispute-analysis`
-- `negotiation-prep` → `mediation-prep`
-- `legal-research-memo` → `tax-analysis`
-- `commercial-contract-review` → `tax-analysis`
-- `negotiation-prep` → `tax-analysis`
-- `model-delegation` → `ai-agents-architect`
-- `session-gate` → `model-delegation`
-- `begin-task` → `session-gate`
-- `agent-kit-plugin` → `agent-kit-policy` — every mutation tool an agent can call should ship with a policy capping what it can do
-- `hedera-consensus-service` → `agent-kit-hook` — HCS topics are the natural sink for an agent audit-trail hook
+- `skill-distiller` → `effective-agent-skills` — distill the lesson into a draft skill, then check the draft against the authoring and security checklist
+- `commercial-contract-review` → `litigation-hold-and-triage` — when the review surfaces a live or threatened dispute, move to intake triage and the hold notice
+- `regulatory-change-analysis` → `commercial-contract-review` — after the obligations table, review the contracts the new rule touches
+- `negotiation-prep` → `mediation-prep` — mediation settlement ranges build on the reservation point, target and BATNA from negotiation-prep
+- `begin-task` → `session-gate` — begin-task records the Phase-0 triage that session-gate then checks
 - `build-mcp-server` → `build-mcp-app` — build-mcp-server settles the deployment model, then hands off for UI widgets
 - `build-mcp-server` → `build-mcpb` — build-mcp-server hands off when the server must run locally and be packaged
 - `ledger-keeping` → `decision-log-keeping` — ledger-keeping decides which files a project keeps; this skill is the format for DECISIONS.md
 - `ledger-keeping` → `deferred-work-register` — this skill is the format for DEFERRED.md
-- `ledger-keeping` → `verify-before-trusting-memory` — check a handoff or source note against disk before relying on it
-- `solo-founder-build-plan` → `ledger-keeping` — the contract files are a Ledger; ledger-keeping covers setup, handoffs and upkeep
-- `writing-skills` → `test-driven-development` — writing-skills applies the test-first cycle to skills and requires it as background
 - `systematic-debugging` → `test-driven-development` — write the failing test that reproduces the bug before fixing it
 - `systematic-debugging` → `verification-before-completion` — verify the fix before claiming the bug is resolved
+
+### Together (each covers a different piece)
+
+- `cqrs-implementation` + `projection-patterns` — read-model sync patterns are complementary
+- `effective-agent-skills` + `ai-agents-architect` — authoring guidance pairs with agent design patterns
+- `security-audit-vibe-coded-app` + `effective-agent-skills` — effective-agent-skills ships a third-party-skill security checklist that mirrors this repo's intake
+- `pre-deploy-gate` + `ai-build-house-rules` — the gate enforces the house rules in CI
+- `secret-rotation-drill` + `incident-runbook` — rotation drill is the practiced form of the secret-compromise scenario
+- `contract-dispute-analysis` + `litigation-hold-and-triage` — a new dispute needs both: triage and the hold for preservation, the stepwise analysis for the merits
+- `legal-research-memo` + `tax-analysis` — a tax question in memo form: tax-analysis supplies the Code-based analysis, legal-research-memo the memo discipline
+- `commercial-contract-review` + `tax-analysis` — when a contract term raises a tax question, tax-analysis handles that piece
+- `negotiation-prep` + `tax-analysis` — when deal or settlement terms carry tax consequences, tax-analysis handles that piece
+- `model-delegation` + `ai-agents-architect` — the architect designs the agent system; model-delegation decides which model runs each part
+- `session-gate` + `model-delegation` — session-gate enforces that the model-delegation triage was recorded before edits
+- `agent-kit-plugin` + `agent-kit-policy` — every mutation tool an agent can call should ship with a policy capping what it can do
+- `hedera-consensus-service` + `agent-kit-hook` — HCS topics are the natural sink for an agent audit-trail hook
+- `ledger-keeping` + `verify-before-trusting-memory` — check a handoff or source note against disk before relying on it
+- `solo-founder-build-plan` + `ledger-keeping` — the contract files are a Ledger; ledger-keeping covers setup, handoffs and upkeep
+- `writing-skills` + `test-driven-development` — writing-skills applies the test-first cycle to skills and requires it as background
+
+### Layer skills (run on top of the primary skill's output)
+
+- `analyst-house-style` — pre-ship rigor checklist on any market-analysis output.
+- `legal-writing-editor` — final pass on any attorney-workflow draft before delivery. Listed pairings: `legal-research-memo`, `client-advice-letter`, `contract-dispute-analysis`.
+- `verification-before-completion` — before any claim that code, a fix or a build is done or passing.
 
 ## Dependencies (what a skill needs before it works)
 
@@ -216,7 +238,7 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 
 ## Standing rules
 
-- MAKE ROUTING VISIBLE: when you select a skill (or decide not to use one), say so in one line — which skill, and why. Silent routing defeats the audit trail this library exists for.
+- MAKE ROUTING VISIBLE: before working, state the route in one line: `primary: <skill> · also: <skill> (for <piece>) · considered, not used: <skill>`. Leave out a part that is empty; if nothing fits, say `no skill applies`. Silent routing defeats the audit trail this library exists for.
 - If a preferred skill is unavailable (missing auth, CLI, or API key), SAY SO and name your fallback rather than silently routing around it.
 - TRIAGE BEFORE SUBSTANTIVE WORK: for any task that produces files, analysis, research deliverables or multi-tool execution, load `model-delegation` after routing and state its one-line triage before executing, then close the task with its execution signature — whether the work is delegated or kept in-session. Do not wait for `begin-task`; that ritual is human-invoked and optional. Plain conversational exchanges are exempt; no task is exempt merely because it is short.
 - SCOPE: this map covers Amanuel's curated library only. The environment may offer other skills (built-in deep-research, vendor plugins like Nimble). Weigh them alongside this map — but this library's skills are the reviewed, trusted set.

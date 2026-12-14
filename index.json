@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "description": "Source of truth for this repo. Nodes are skills, sources, and humans. Edges are typed relationships. README bucket tables are generated from this file.",
   "buckets": [
     "general",
@@ -586,7 +586,8 @@
       ],
       "description": "Eight non-negotiable analysis rules as a pre-ship rigor checklist",
       "review_date": "2026-07-15",
-      "risk": "first-party (distilled)"
+      "risk": "first-party (distilled)",
+      "layer": "pre-ship rigor checklist on any market-analysis output"
     },
     {
       "id": "proactive-announce-policy",
@@ -1125,7 +1126,8 @@
           "iri": "http://lmss.sali.org/RZ82g1rvM9Q67e3BhSirpw",
           "status": "resolved"
         }
-      ]
+      ],
+      "layer": "final pass on any attorney-workflow draft before delivery"
     },
     {
       "id": "client-advice-letter",
@@ -1399,7 +1401,8 @@
       ],
       "description": "No claim that work is done, fixed or passing without running the check first and reading its output",
       "review_date": "2026-12-12",
-      "risk": "third-party, markdown-only discipline rule"
+      "risk": "third-party, markdown-only discipline rule",
+      "layer": "before any claim that code, a fix or a build is done or passing"
     },
     {
       "id": "systematic-debugging",
@@ -1577,25 +1580,29 @@
       "from": "cqrs-implementation",
       "to": "projection-patterns",
       "type": "use-with",
-      "note": "read-model sync patterns are complementary"
+      "note": "read-model sync patterns are complementary",
+      "relation": "together"
     },
     {
       "from": "event-store-design",
       "to": "projection-patterns",
       "type": "use-with",
-      "note": "projections are built from the event store"
+      "note": "projections are built from the event store",
+      "relation": "then"
     },
     {
       "from": "effective-agent-skills",
       "to": "ai-agents-architect",
       "type": "use-with",
-      "note": "authoring guidance pairs with agent design patterns"
+      "note": "authoring guidance pairs with agent design patterns",
+      "relation": "together"
     },
     {
       "from": "security-audit-vibe-coded-app",
       "to": "effective-agent-skills",
       "type": "use-with",
-      "note": "effective-agent-skills ships a third-party-skill security checklist that mirrors this repo's intake"
+      "note": "effective-agent-skills ships a third-party-skill security checklist that mirrors this repo's intake",
+      "relation": "together"
     },
     {
       "from": "gainers-tracking",
@@ -1816,13 +1823,15 @@
       "from": "pre-deploy-gate",
       "to": "ai-build-house-rules",
       "type": "use-with",
-      "note": "the gate enforces the house rules in CI"
+      "note": "the gate enforces the house rules in CI",
+      "relation": "together"
     },
     {
       "from": "secret-rotation-drill",
       "to": "incident-runbook",
       "type": "use-with",
-      "note": "rotation drill is the practiced form of the secret-compromise scenario"
+      "note": "rotation drill is the practiced form of the secret-compromise scenario",
+      "relation": "together"
     },
     {
       "from": "pre-market-brief",
@@ -2144,7 +2153,9 @@
     {
       "from": "skill-distiller",
       "to": "effective-agent-skills",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "distill the lesson into a draft skill, then check the draft against the authoring and security checklist",
+      "relation": "then"
     },
     {
       "from": "commercial-contract-review",
@@ -2179,12 +2190,16 @@
     {
       "from": "commercial-contract-review",
       "to": "litigation-hold-and-triage",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "when the review surfaces a live or threatened dispute, move to intake triage and the hold notice",
+      "relation": "then"
     },
     {
       "from": "regulatory-change-analysis",
       "to": "commercial-contract-review",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "after the obligations table, review the contracts the new rule touches",
+      "relation": "then"
     },
     {
       "from": "contract-dispute-analysis",
@@ -2194,12 +2209,15 @@
     {
       "from": "contract-dispute-analysis",
       "to": "commercial-contract-review",
-      "type": "overlaps-with"
+      "type": "overlaps-with",
+      "note": "review is the first pass on a contract before or during a deal; dispute analysis is for a breach or performance dispute after signing. A dispute may need both: review to chart the terms, dispute analysis for the claims"
     },
     {
       "from": "contract-dispute-analysis",
       "to": "litigation-hold-and-triage",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "a new dispute needs both: triage and the hold for preservation, the stepwise analysis for the merits",
+      "relation": "together"
     },
     {
       "from": "legal-research-memo",
@@ -2234,17 +2252,23 @@
     {
       "from": "legal-writing-editor",
       "to": "legal-research-memo",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "run the editor as the last pass on the memo",
+      "relation": "layer"
     },
     {
       "from": "legal-writing-editor",
       "to": "client-advice-letter",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "run the editor as the last pass on the letter",
+      "relation": "layer"
     },
     {
       "from": "legal-writing-editor",
       "to": "contract-dispute-analysis",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "run the editor as the last pass on the written analysis",
+      "relation": "layer"
     },
     {
       "from": "negotiation-prep",
@@ -2264,7 +2288,9 @@
     {
       "from": "negotiation-prep",
       "to": "mediation-prep",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "mediation settlement ranges build on the reservation point, target and BATNA from negotiation-prep",
+      "relation": "then"
     },
     {
       "from": "contract-dispute-analysis",
@@ -2279,7 +2305,9 @@
     {
       "from": "legal-research-memo",
       "to": "tax-analysis",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "a tax question in memo form: tax-analysis supplies the Code-based analysis, legal-research-memo the memo discipline",
+      "relation": "together"
     },
     {
       "from": "tax-analysis",
@@ -2289,12 +2317,16 @@
     {
       "from": "commercial-contract-review",
       "to": "tax-analysis",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "when a contract term raises a tax question, tax-analysis handles that piece",
+      "relation": "together"
     },
     {
       "from": "negotiation-prep",
       "to": "tax-analysis",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "when deal or settlement terms carry tax consequences, tax-analysis handles that piece",
+      "relation": "together"
     },
     {
       "from": "model-delegation",
@@ -2304,7 +2336,9 @@
     {
       "from": "model-delegation",
       "to": "ai-agents-architect",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "the architect designs the agent system; model-delegation decides which model runs each part",
+      "relation": "together"
     },
     {
       "from": "model-delegation",
@@ -2314,7 +2348,8 @@
     {
       "from": "model-delegation",
       "to": "concise-planning",
-      "type": "overlaps-with"
+      "type": "overlaps-with",
+      "note": "model-delegation decides who runs the work and at what effort; concise-planning lays out the steps. Both can apply to one task"
     },
     {
       "from": "session-gate",
@@ -2324,12 +2359,16 @@
     {
       "from": "session-gate",
       "to": "model-delegation",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "session-gate enforces that the model-delegation triage was recorded before edits",
+      "relation": "together"
     },
     {
       "from": "begin-task",
       "to": "session-gate",
-      "type": "use-with"
+      "type": "use-with",
+      "note": "begin-task records the Phase-0 triage that session-gate then checks",
+      "relation": "then"
     },
     {
       "from": "begin-task",
@@ -2406,13 +2445,15 @@
       "from": "agent-kit-plugin",
       "to": "agent-kit-policy",
       "type": "use-with",
-      "note": "every mutation tool an agent can call should ship with a policy capping what it can do"
+      "note": "every mutation tool an agent can call should ship with a policy capping what it can do",
+      "relation": "together"
     },
     {
       "from": "hedera-consensus-service",
       "to": "agent-kit-hook",
       "type": "use-with",
-      "note": "HCS topics are the natural sink for an agent audit-trail hook"
+      "note": "HCS topics are the natural sink for an agent audit-trail hook",
+      "relation": "together"
     },
     {
       "from": "build-mcp-server",
@@ -2448,13 +2489,15 @@
       "from": "build-mcp-server",
       "to": "build-mcp-app",
       "type": "use-with",
-      "note": "build-mcp-server settles the deployment model, then hands off for UI widgets"
+      "note": "build-mcp-server settles the deployment model, then hands off for UI widgets",
+      "relation": "then"
     },
     {
       "from": "build-mcp-server",
       "to": "build-mcpb",
       "type": "use-with",
-      "note": "build-mcp-server hands off when the server must run locally and be packaged"
+      "note": "build-mcp-server hands off when the server must run locally and be packaged",
+      "relation": "then"
     },
     {
       "from": "skill-scanner",
@@ -2485,19 +2528,22 @@
       "from": "ledger-keeping",
       "to": "decision-log-keeping",
       "type": "use-with",
-      "note": "ledger-keeping decides which files a project keeps; this skill is the format for DECISIONS.md"
+      "note": "ledger-keeping decides which files a project keeps; this skill is the format for DECISIONS.md",
+      "relation": "then"
     },
     {
       "from": "ledger-keeping",
       "to": "deferred-work-register",
       "type": "use-with",
-      "note": "this skill is the format for DEFERRED.md"
+      "note": "this skill is the format for DEFERRED.md",
+      "relation": "then"
     },
     {
       "from": "ledger-keeping",
       "to": "verify-before-trusting-memory",
       "type": "use-with",
-      "note": "check a handoff or source note against disk before relying on it"
+      "note": "check a handoff or source note against disk before relying on it",
+      "relation": "together"
     },
     {
       "from": "ledger-keeping",
@@ -2509,7 +2555,8 @@
       "from": "solo-founder-build-plan",
       "to": "ledger-keeping",
       "type": "use-with",
-      "note": "the contract files are a Ledger; ledger-keeping covers setup, handoffs and upkeep"
+      "note": "the contract files are a Ledger; ledger-keeping covers setup, handoffs and upkeep",
+      "relation": "together"
     },
     {
       "from": "verification-before-completion",
@@ -2575,19 +2622,22 @@
       "from": "writing-skills",
       "to": "test-driven-development",
       "type": "use-with",
-      "note": "writing-skills applies the test-first cycle to skills and requires it as background"
+      "note": "writing-skills applies the test-first cycle to skills and requires it as background",
+      "relation": "together"
     },
     {
       "from": "systematic-debugging",
       "to": "test-driven-development",
       "type": "use-with",
-      "note": "write the failing test that reproduces the bug before fixing it"
+      "note": "write the failing test that reproduces the bug before fixing it",
+      "relation": "then"
     },
     {
       "from": "systematic-debugging",
       "to": "verification-before-completion",
       "type": "use-with",
-      "note": "verify the fix before claiming the bug is resolved"
+      "note": "verify the fix before claiming the bug is resolved",
+      "relation": "then"
     },
     {
       "from": "adversarial-review",
