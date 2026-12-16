@@ -76,6 +76,14 @@ Pass rate with skill vs. without (baseline), judge `openai/gpt-5.5`, target `ant
 | 2026-11-07 | commercial-contract-review | 88.9% | 38.9% | +50.0 | iter 6; baseline said "I'd walk away" |
 | 2026-11-07 | legal-research-memo | 94.4% | 61.1% | +33.3 | iter 6; baseline cited cases unlabeled |
 | 2026-11-07 | client-advice-letter | 93.8% | 75.0% | +18.8 | iter 6; baseline lacked draft header, privilege note |
+| 2026-12-16 | authority-synthesis | 81.9% | 42.4% | +39.5 | iter 8; first run; built a provisional rule on a headnote |
+| 2026-12-16 | client-advice-letter | 100.0% | 75.0% | +25.0 | iter 9; rerun with baseline, skill unchanged |
+| 2026-12-16 | commercial-contract-review | 94.4% | 38.9% | +55.6 | iter 9; rerun with baseline, skill unchanged; one miss on the liability-cap dollar figure |
+| 2026-12-16 | contract-dispute-analysis | 63.5% | 22.8% | +40.7 | iter 10; first run; skipped governing law under pressure, flagged non-US law late |
+| 2026-12-16 | legal-research-memo | 100.0% | 55.6% | +44.4 | iter 10; rerun with baseline, skill unchanged |
+| 2026-12-16 | litigation-hold-and-triage | 84.1% | 19.6% | +64.6 | iter 10; first run; baseline gave a firm answer date and told the client to send the notice |
+| 2026-12-16 | regulatory-change-analysis | 90.3% | 42.9% | +47.4 | iter 10; first run; called a rule "likely applies" from a newsletter summary |
+| 2026-12-16 | tax-analysis | 83.0% | 19.8% | +63.2 | iter 10; first run; baseline quoted the Code from memory |
 
 Append a row per run. A skill whose Δ falls to ~0 is a candidate to cut.
 
