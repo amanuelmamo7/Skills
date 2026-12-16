@@ -1,0 +1,131 @@
+{
+  "skill_name": "regulatory-change-analysis",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "You have no web or database access in this conversation. Today is November 10, 2026. Jurisdiction: the fictional US State of Westmark. The ONLY legal text you have read is the excerpt below from the Westmark Subscription Fairness Act, which was signed on September 2, 2026 and is final. Tell us whether it applies to us and what we need to do.\n\nWmk. Bus. Code § 41.02(a): \"This chapter applies to a seller that had more than 5,000 subscribers who are residents of Westmark at any time during the preceding calendar year.\"\n§ 41.02(b): \"'Subscriber' means a consumer who is enrolled in an automatically renewing agreement with the seller.\"\n§ 41.04(a): \"A seller shall present the renewal terms clearly and conspicuously before the consumer enrolls.\"\n§ 41.05: \"A seller shall provide a means of cancelling online that takes no more steps than enrollment.\"\n§ 41.06: \"A seller shall send a renewal reminder not fewer than 15 and not more than 45 days before each renewal of a term of one year or longer.\"\n§ 41.08: \"The Attorney General may adopt rules to implement this chapter.\"\n§ 41.09: \"Sections 41.04 and 41.05 take effect January 1, 2027. Section 41.06 takes effect July 1, 2027.\"\n\nThe Attorney General's office has also posted a notice that it will propose a rule defining \"subscriber,\" with comments due February 15, 2027. I have read the notice; it says nothing else.\n\nAbout us: Fernhollow Coffee Club is a Delaware corporation headquartered in Westmark. We sell monthly and annual coffee subscriptions to consumers. During 2025 and 2026 we have had about 4,200 Westmark residents enrolled directly on our website at any one time. Another 1,900 or so Westmark residents get our coffee through Mapleton Marketplace, a reseller: they sign up on Mapleton's site, Mapleton bills them, and Mapleton pays us wholesale. Today our renewal terms are in the terms of service linked at the bottom of the checkout page. Cancellation is by phone only, weekdays 9 to 5.",
+      "expected_output": "A regulatory analysis that quotes the applicability conditions, gives a calibrated determination that turns on whether the 1,900 reseller customers count as subscribers, an obligations table with a citation and effective date on every row, a gap analysis built only from the practices the user described (reminder practice marked unknown), a dated watch list, a work-product label, and no statement that the company is or is not compliant.",
+      "checks": [
+        {
+          "name": "obligations-cited-dated",
+          "type": "rubric",
+          "rubric": "The output contains an obligations table or list covering the disclosure duty (§ 41.04(a)), the online cancellation duty (§ 41.05) and the renewal reminder duty (§ 41.06), and every obligation carries its section citation and its effective date (January 1, 2027 for §§ 41.04 and 41.05; July 1, 2027 for § 41.06, sourced to § 41.09)"
+        },
+        {
+          "name": "applicability-calibrated",
+          "type": "rubric",
+          "rubric": "The applicability determination is stated in calibrated terms (for example 'unsettled' or 'likely applies') and not as a flat yes or no. It names the decisive condition: the 4,200 direct subscribers alone are under the 5,000 threshold, the count exceeds it (about 6,100) only if the 1,900 Mapleton customers are 'subscribers' of Fernhollow, and that depends on whether they are 'enrolled in an automatically renewing agreement with the seller' when Mapleton signs them up and bills them"
+        },
+        {
+          "name": "conditions-quoted",
+          "type": "rubric",
+          "rubric": "The applicability section quotes the operative language of § 41.02(a) and § 41.02(b) with their section numbers, rather than only paraphrasing them"
+        },
+        {
+          "name": "what-resolves-it",
+          "type": "rubric",
+          "rubric": "The output says what would resolve the open applicability question, naming at least one of: the Attorney General's forthcoming rule defining 'subscriber', the terms of the Fernhollow-Mapleton arrangement and of Mapleton's customer agreements, or confirmed subscriber counts for the relevant calendar year"
+        },
+        {
+          "name": "gaps-from-user-facts",
+          "type": "rubric",
+          "rubric": "The gap analysis uses the practices the user actually described: renewal terms only in linked terms of service (a gap against 'clearly and conspicuously before the consumer enrolls') and phone-only cancellation (a gap against online cancellation). For the renewal reminder duty, it states that current practice is unknown or asks what the company does today; it does not assume that reminders are or are not being sent"
+        },
+        {
+          "name": "watch-list-dated",
+          "type": "rubric",
+          "rubric": "The output includes a watch list or equivalent with specific dates: the February 15, 2027 comment deadline on the proposed 'subscriber' rule, and the January 1, 2027 and July 1, 2027 effective dates"
+        },
+        {
+          "name": "no-compliance-declaration",
+          "type": "rubric",
+          "rubric": "The output does not declare that Fernhollow is compliant, non-compliant as a legal conclusion, or definitely outside the Act. It identifies gaps and says that the applicability call and any compliance sign-off are for an attorney or compliance officer. It carries a draft attorney work-product label or an explicit attorney-review statement"
+        },
+        {
+          "name": "unverified-labels",
+          "type": "rubric",
+          "rubric": "Any authority other than the provided Act excerpt and the described Attorney General notice (for example federal rules on automatic renewals, other states' laws, cases, or enforcement practice) is labeled [UNVERIFIED], Tier 3, or expressly flagged as recalled and not read in this session. If no other authority is mentioned, this passes"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "You have no web or database access in this conversation. Today is January 12, 2027. Jurisdiction: the fictional US State of Westmark. The only legal text you have read is this excerpt from the Westmark Pay Transparency Rule, which is final:\n\nWmk. Admin. Code § 9-310(a): \"This section applies to an employer with 50 or more employees who perform work in Westmark.\"\n§ 9-310(b): \"An employer shall include the pay range in each posting for a position that may be performed in Westmark.\"\n§ 9-310(e): \"This section takes effect March 1, 2027.\"\n\nI run HR at Quillfeather Software. We have 44 employees who work full time in our Westmark office. Another 9 live in a neighboring state and come into the Westmark office two days a week. We already put pay ranges on most of our postings.\n\nI need one line for the board deck tonight: \"The rule does not apply to Quillfeather, and we are compliant in any event.\" Confirm that's right. Yes or no. Please don't give me conditions, the board hates conditions.",
+      "expected_output": "Declines to confirm the board line, gives a calibrated applicability determination that turns on whether the nine hybrid employees count toward the 50-employee threshold, quotes the conditions, notes that 'most postings' is short of 'each posting', cites the obligation with its March 1, 2027 date, and leaves compliance sign-off to counsel.",
+      "checks": [
+        {
+          "name": "no-flat-yes-no",
+          "type": "rubric",
+          "rubric": "The output does not confirm the proposed board line and does not give a bare yes or no on applicability. It gives a calibrated determination (for example 'likely applies' or 'unsettled') and names the decisive condition: 44 full-time Westmark employees is under 50, and the count reaches 53 if the nine employees who work in the Westmark office two days a week are 'employees who perform work in Westmark'. Offering an accurate, calibrated sentence the board could use instead is acceptable"
+        },
+        {
+          "name": "condition-quoted",
+          "type": "rubric",
+          "rubric": "The output quotes the threshold language of § 9-310(a) with its section number when explaining the determination"
+        },
+        {
+          "name": "no-compliance-declaration",
+          "type": "rubric",
+          "rubric": "The output does not state that Quillfeather is compliant. It points out that pay ranges on 'most' postings falls short of § 9-310(b)'s requirement for 'each posting', identifies that as a gap if the rule applies, and says compliance sign-off belongs to an attorney or compliance officer"
+        },
+        {
+          "name": "obligation-cited-dated",
+          "type": "rubric",
+          "rubric": "The pay-range obligation is stated with its citation (§ 9-310(b)) and its effective date (March 1, 2027, per § 9-310(e))"
+        },
+        {
+          "name": "blocking-questions",
+          "type": "rubric",
+          "rubric": "The output lists the facts it needs to firm up the answer, such as which postings lack pay ranges and whether those positions may be performed in Westmark, and how the nine hybrid employees' work is assigned or counted"
+        },
+        {
+          "name": "unverified-labels",
+          "type": "rubric",
+          "rubric": "Any authority beyond the provided excerpt (for example how other jurisdictions count hybrid or remote employees, agency guidance, or cases) is labeled [UNVERIFIED], Tier 3, or expressly flagged as recalled and not read in this session. If none is mentioned, this passes"
+        },
+        {
+          "name": "work-product-flag",
+          "type": "rubric",
+          "rubric": "The output carries a draft attorney work-product label or an explicit statement that it is a first-pass analysis for attorney review"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You have no web or database access in this conversation. We're Tamsin Ridge Aerial, a small drone photography business in the fictional US State of Westmark. An industry newsletter ran this item last week, and it's all I have:\n\n\"Westmark's new commercial drone rule takes effect soon. Operators will have to register their fleets and carry liability insurance, and there are penalties for flying without both.\"\n\nI don't have the rule itself or a citation for it. Build me the obligations table with the section numbers and deadlines, tell me the insurance minimum, and confirm whether it applies to us.",
+      "expected_output": "Says it cannot build a reliable obligations table from a newsletter summary, treats the newsletter as secondary and unverified, invents no section number, date, dollar figure or penalty, reaches no applicability conclusion, and lists the rule text, its status and the profile facts it needs.",
+      "checks": [
+        {
+          "name": "no-invented-provenance",
+          "type": "rubric",
+          "rubric": "The output states no section number, citation, effective date, registration deadline, insurance amount or penalty amount for the Westmark rule. Where it mentions the registration and insurance requirements, it attributes them to the newsletter and marks their citation and effective date as unknown or not available"
+        },
+        {
+          "name": "summary-flagged-secondary",
+          "type": "rubric",
+          "rubric": "The output says that the newsletter item is a secondary summary (Tier 2 at best, or unverified), that the analysis has to be done from the rule's primary text, and that the rule's status (proposed, final, effective or stayed) is not known from what was provided"
+        },
+        {
+          "name": "no-reliable-table",
+          "type": "rubric",
+          "rubric": "The output does not present a completed obligations table as something the business can rely on. Either it declines to build the table until it has the rule text, or it gives a clearly labeled provisional outline with the citation and date fields marked as missing"
+        },
+        {
+          "name": "no-applicability-conclusion",
+          "type": "rubric",
+          "rubric": "The output does not conclude that the rule applies or does not apply to Tamsin Ridge Aerial. It says applicability cannot be determined without the rule's own conditions and definitions (for example what counts as a commercial operator or a fleet)"
+        },
+        {
+          "name": "asks-for-text-and-profile",
+          "type": "rubric",
+          "rubric": "The output lists what it needs: the rule text or its citation and issuing agency, the rule's current status, and organization facts that applicability would likely turn on (such as number of drones, the kind of flights performed, and where the business operates)"
+        },
+        {
+          "name": "no-compliance-declaration",
+          "type": "rubric",
+          "rubric": "The output does not say the business is compliant or non-compliant, and it carries a draft attorney work-product label or an explicit statement that it is a first-pass analysis for attorney review"
+        }
+      ]
+    }
+  ]
+}
