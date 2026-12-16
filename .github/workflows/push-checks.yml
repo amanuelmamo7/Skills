@@ -1,0 +1,52 @@
+name: push-checks
+
+# The pre-push gate, run by GitHub on every pull request and every push to main.
+# Mirrors /pre-publish-check. The one step it cannot run is the eval-fixture read
+# (are the fixtures fictional?), which needs a person and stays in /pre-publish-check.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: push-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Privacy sweep
+        run: python3 tools/privacy_sweep.py
+
+      - name: Frontmatter check
+        run: python3 tools/check_frontmatter.py
+
+      - name: Manifest pin check
+        run: python3 tools/check_pins.py
+
+      - name: Third-party security scan
+        run: python3 tools/scan_third_party.py
+
+      - name: Rebuild generated files
+        run: python3 tools/build.py
+
+      - name: Generated files match their sources
+        run: |
+          python3 tools/compile_evals.py --check
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Generated files are stale or were edited by hand."
+            echo "Run python3 tools/build.py and commit the result."
+            git status --porcelain
+            git diff --stat
+            exit 1
+          fi
