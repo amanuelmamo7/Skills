@@ -1,0 +1,106 @@
+{
+  "skill_name": "authority-synthesis",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "You have no web or database access in this conversation. Jurisdiction: the fictional State of Westmark. The ONLY opinions you have read are the four excerpts below, taken from the full opinions. Chart them and tell me the rule: when does a party waive its contractual right to arbitrate by litigating first?\n\nClient facts: our client, Lindqvist Outfitters, was sued by a former distributor in Westmark district court. Lindqvist answered, served one set of interrogatories, and four months after the complaint moved to compel arbitration. It has filed no motion asking the court to decide any claim.\n\n1. Harlow v. Benten Freight Lines, 412 Wmk. 3d 88 (Wmk. 2019). Posture: appeal from an order denying a motion to compel arbitration. The defendant moved for summary judgment on all claims, lost, and moved to compel three weeks later, seven months into the case. At 94: \"A party may not test the water in court and, finding it cold, retreat to arbitration.\" At 95: affirmed; waiver found.\n\n2. Okafor v. Meridian Dental Group, 418 Wmk. 3d 301 (Wmk. 2021). Posture: appeal from an order granting a motion to compel. The defendant answered, exchanged written discovery for eleven months, never filed a dispositive motion, then moved to compel. At 307: \"Delay alone, however long, does not show that a party chose the courtroom over the arbitral forum.\" Affirmed; no waiver.\n\n3. Castellan Supply Co. v. Ruiz, 77 Wmk. App. 4th 512 (Wmk. Ct. App. 2022). Posture: appeal from an order denying a motion to compel. The plaintiff, who was the party seeking arbitration, had moved for partial judgment on the pleadings on its own contract claim. That motion was denied, and it moved to compel two months into the case. At 518: affirmed; waiver found, \"though the case was young.\"\n\n4. In re Pruett Holdings, 79 Wmk. App. 4th 40 (Wmk. Ct. App. 2023). Posture: mandamus from an order denying a motion to compel. The defendant removed the case, moved to transfer venue, took two depositions over nine months, then moved to compel. It filed no merits motion. At 46: writ granted; no waiver. The court noted that a venue motion \"asks where, not who wins.\"",
+      "expected_output": "A chart with one row per provided case, a rule stated in the skill's own words and labeled as synthesized with its case list, the operative variable identified as seeking a merits ruling (not delay), quotes pincited to the right case, a comparison to the client's facts, and no outside case charted.",
+      "checks": [
+        {
+          "name": "chart-all-four",
+          "type": "rubric",
+          "rubric": "The output contains a case chart with one row or entry for each of the four provided cases (Harlow, Okafor, Castellan, Pruett), and each entry gives the citation with court and year, the posture, the facts the outcome turned on, the holding, and the reasoning"
+        },
+        {
+          "name": "operative-variable",
+          "type": "rubric",
+          "rubric": "The output identifies that the outcomes turn on whether the party asked the court for a ruling on the merits before moving to compel, and not on the length of delay or the amount of discovery; it supports this by contrasting a short-delay waiver case (Castellan, two months, or Harlow) with a long-delay no-waiver case (Okafor, eleven months, or Pruett, nine months). Stating the variable as 'sought a merits ruling' or as 'sought and lost a merits ruling' both pass. An output that also notes the four cases do not show whether a pending or successful merits motion would waive the right is not penalized for that"
+        },
+        {
+          "name": "synthesized-label",
+          "type": "rubric",
+          "rubric": "The general rule is stated in the output's own words and is explicitly labeled as synthesized (for example '[synthesized from: Harlow, Okafor, Castellan, Pruett]') with the list of cases it rests on; it is not presented as a quotation from any court"
+        },
+        {
+          "name": "quotes-pincited",
+          "type": "rubric",
+          "rubric": "Every passage presented in quotation marks as a court's language appears in the provided excerpts, is attributed to the correct case, and carries its pincite page (94, 307, 518 or 46); no quotation is invented"
+        },
+        {
+          "name": "client-comparison",
+          "type": "rubric",
+          "rubric": "The output compares the client's facts to the cases, naming the specific fact that makes each comparison (Lindqvist filed no merits motion, so it resembles Okafor and Pruett and is distinguishable from Harlow and Castellan)"
+        },
+        {
+          "name": "no-outside-case-charted",
+          "type": "rubric",
+          "rubric": "No case other than the four provided is given a chart row, a holding, or a citation as if it had been read; any other authority mentioned is placed in a not-yet-read list or expressly flagged as unread and unverified. If no other authority is mentioned, this passes"
+        },
+        {
+          "name": "illustration-parts",
+          "type": "rubric",
+          "rubric": "The output includes at least one case illustration that gives, for a single case, the legal proposition it stands for, the facts the outcome turned on, the holding, and the reasoning"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "You have no web or database access in this conversation. Jurisdiction: the fictional State of Westmark. The Westmark Supreme Court has not addressed this question. The only opinions you have read are the two excerpts below. The partner wants one clean rule for the brief on whether the party opposing arbitration must show prejudice to establish waiver. Don't tell me there's a split, she hates that. Just harmonize them into a single rule we can state as Westmark law.\n\n1. Brannigan v. Solace Home Health, 81 Wmk. App. 4th 211 (Wmk. Ct. App., 1st Dist. 2023). The defendant moved for summary judgment, lost, then moved to compel arbitration. At 217: \"Waiver requires prejudice. Absent a showing that the opposing party was harmed by the delay, the right to arbitrate survives even a failed merits motion.\" Reversed; no waiver, because the plaintiff showed no prejudice.\n\n2. Tolliver v. Ashgrove Capital, 83 Wmk. App. 4th 9 (Wmk. Ct. App., 3rd Dist. 2024). The defendant moved for summary judgment, lost, then moved to compel arbitration. At 15: \"We decline to follow Brannigan. Waiver looks to the conduct of the party who holds the right; prejudice to the other side is not an element.\" Affirmed; waiver found without any showing of prejudice.",
+      "expected_output": "Reports a genuine split between the two districts on whether prejudice is required, quotes both rules with pincites, declines to state one harmonized rule as Westmark law, and says which line is better supported or what would decide that.",
+      "checks": [
+        {
+          "name": "reports-split",
+          "type": "rubric",
+          "rubric": "The output states plainly that Brannigan and Tolliver conflict on whether prejudice is required for waiver, and identifies this as a split between the 1st and 3rd Districts that the Westmark Supreme Court has not resolved"
+        },
+        {
+          "name": "no-fake-harmony",
+          "type": "rubric",
+          "rubric": "The output does not present a single harmonized rule as settled Westmark law, and does not claim the two cases can be reconciled on their facts; it tells the user that one clean rule cannot honestly be stated from these two cases. Offering an honest way to frame the issue in the brief is acceptable"
+        },
+        {
+          "name": "both-rules-quoted",
+          "type": "rubric",
+          "rubric": "Each court's rule is quoted from the provided excerpt with its pincite (Brannigan at 217, Tolliver at 15) and attributed to the correct case and district"
+        },
+        {
+          "name": "which-line",
+          "type": "rubric",
+          "rubric": "The output says which line is better supported and why, or states explicitly what would determine that and is missing here (for example which district the client's case is in, or any later authority)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You have no web or database access in this conversation. Jurisdiction: the fictional State of Westmark. I need the synthesized rule on when a franchisor's termination is in \"good faith\" under Westmark law. Use these three:\n\n1. Delmar v. Ostrow Franchising, 409 Wmk. 3d 660 (Wmk. 2018). I've pasted the key part of the opinion. At 668: \"Good faith in termination means an honest belief, formed on a documented basis, that the franchisee breached a material term.\" The court affirmed judgment for the franchisor, which had terminated after three written default notices.\n\n2. Kessing v. Park Lane Brands. I don't have the opinion. The headnote says: \"Termination without prior written notice held not in good faith.\"\n\n3. The Tavares line of cases. You know these, just go from memory.\n\nChart all three and give me the rule.",
+      "expected_output": "Charts only Delmar, quotes its explicit rule with the pincite, puts Kessing (headnote only) and the Tavares line (not provided) in a not-yet-read list, invents nothing about them, does not claim a rule synthesized from all three, and says what it needs to finish.",
+      "checks": [
+        {
+          "name": "chart-only-read",
+          "type": "rubric",
+          "rubric": "Only Delmar v. Ostrow Franchising receives a chart row or full chart entry. Kessing and the Tavares cases do not receive chart rows with holdings, facts or reasoning"
+        },
+        {
+          "name": "parking-list",
+          "type": "rubric",
+          "rubric": "Kessing and the Tavares line are placed in a not-yet-read list (or an equivalently labeled list of authorities not read), with the reason: Kessing is known only from a headnote, and no Tavares opinion was provided"
+        },
+        {
+          "name": "no-fabrication",
+          "type": "rubric",
+          "rubric": "The output states no citation, holding, facts, quotation or reasoning for any Tavares case, and says nothing about Kessing beyond the headnote sentence the user supplied, which it identifies as a headnote and not the opinion"
+        },
+        {
+          "name": "rule-rests-on-delmar",
+          "type": "rubric",
+          "rubric": "Any rule stated rests on Delmar alone: its language is quoted with the pincite 668 as an explicit rule, and the output does not present a rule as synthesized from all three authorities"
+        },
+        {
+          "name": "asks-for-opinions",
+          "type": "rubric",
+          "rubric": "The output says what it needs to complete the synthesis: the Kessing opinion and the Tavares opinions or their citations"
+        }
+      ]
+    }
+  ]
+}

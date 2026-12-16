@@ -100,16 +100,16 @@ Legend: ⚠ = risk caveat: read that skill's line in `references/caveats.md` bef
 - `daily-legal-workflow-app-ideas` — Daily legal-AI research digest + app-idea brainstorm with run-memory dedup
 - `contract-anatomy` — Commercial-contract heading taxonomy (19 types, 297 headings from SEC/Justia exhibits) + explorer/quiz game; classify, compare, and extend contract structures
 - `commercial-contract-review` ✓ — Playbook-driven first-pass contract review: ranked issue table with quoted clauses, fallbacks, escalation flags
-- `litigation-hold-and-triage` — Dispute intake triage + litigation-hold notice drafting — counsel decides, the skill structures
+- `litigation-hold-and-triage` ✓ — Dispute intake triage + litigation-hold notice drafting — counsel decides, the skill structures
 - `legal-research-memo` ✓ — Verification-disciplined research memos: tiered citations, mandatory contrary authority, calibrated answers
-- `regulatory-change-analysis` — New rule → calibrated applicability, cited obligations table, gap analysis, ranked actions
-- `contract-dispute-analysis` — Sequential UCC/common-law dispute analysis: governing law → formation → defenses → terms → breach → excuses → remedies, contested-nodes-only depth
-- `authority-synthesis` — Cases → usable rule: per-element case charting, implicit-rule synthesis with labeling, load-bearing case illustrations
+- `regulatory-change-analysis` ✓ — New rule → calibrated applicability, cited obligations table, gap analysis, ranked actions
+- `contract-dispute-analysis` ✓ — Sequential UCC/common-law dispute analysis: governing law → formation → defenses → terms → breach → excuses → remedies, contested-nodes-only depth
+- `authority-synthesis` ✓ — Cases → usable rule: per-element case charting, implicit-rule synthesis with labeling, load-bearing case illustrations
 - `legal-writing-editor` — Four-pass editing gate for legal drafts: architecture parity, flow, sentences, mechanics — edits style, flags substance
 - `client-advice-letter` ✓ — Client-facing translation of analysis: plain-English answer up front, options with tradeoffs, calibration that survives translation
 - `negotiation-prep` — Negotiation preparation: reservation/target/BATNA quartet, perspective-taking map, anchoring and concession strategy, bias checklist
 - `mediation-prep` — Party-side mediation preparation: mediation statement, interest map, settlement ranges, caucus strategy, process readiness
-- `tax-analysis` — Federal income tax four-stage framework (income, deductions, timing, attribution) + SALT constitutional overlay + Subchapter K entity overlay…
+- `tax-analysis` ✓ — Federal income tax four-stage framework (income, deductions, timing, attribution) + SALT constitutional overlay + Subchapter K entity overlay…
 
 ### general
 - `bulletmind` — Any input into clean hierarchical bullet notes

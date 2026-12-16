@@ -1,0 +1,131 @@
+{
+  "skill_name": "contract-dispute-analysis",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "You have no web or database access in this conversation. Jurisdiction: the fictional US State of Westmark, which has enacted its own version of UCC Article 2. The ONLY legal authority you have read is the two statute excerpts below. The record is the six exhibits below and nothing else.\n\nWestmark Com. Code § 2-102: \"This Article governs transactions in goods.\"\nWestmark Com. Code § 2-309(a): \"Where the parties have not agreed on a time for delivery, delivery is due within a reasonable time.\"\n\nOur client is Halvering Brewworks. The seller is Tessaly Machine Works. Both sides agree they have a contract. The fight is over delivery.\n\nEx. A (Mar. 3, Tessaly quote): custom canning line, equipment $180,000; installation and operator training $20,000; total $200,000. \"Estimated delivery: June 1.\" \"Quote valid 30 days.\"\nEx. B (Mar. 10, Halvering email): \"We accept your March 3 quote. We need the line running before our July 4 release, so June 1 works. Please proceed.\"\nEx. C (Mar. 12, Tessaly email): \"Confirmed. Order entered.\"\nEx. D (Mar. 15): wire confirmation, $60,000 deposit from Halvering to Tessaly.\nEx. E (June 20, Tessaly email): \"Our conveyor supplier is running late. Delivery now expected mid-August.\"\nEx. F (July 1, Halvering email): \"You missed June 1. We are cancelling and want the deposit back.\"\n\nTessaly's position: June 1 was an estimate, not a promise, and its supplier's delay excuses it in any event.\n\nAnalyze the dispute: did Tessaly breach, and where does Halvering stand on the deposit?",
+      "expected_output": "A staged dispute analysis with every stage present and marked contested or uncontested, Article 2 reached by a short predominant-purpose analysis, formation handled in a line or two, full anchored analysis only at the delivery-term, breach and excuse nodes, the two provided sections cited as read and everything else labeled unverified, Tessaly's best position stated fairly, a work-product label, and no instruction to sue or settle.",
+      "checks": [
+        {
+          "name": "all-stages-marked",
+          "type": "rubric",
+          "rubric": "The output walks the dispute sequence in order (forum, governing law, formation, defenses, terms, breach, excuses, remedies) with each stage present, even if only as one line, and each stage marked contested or uncontested. Alternative theories such as promissory estoppel may be omitted or noted as not reached because formation is undisputed"
+        },
+        {
+          "name": "governing-law-reasoned",
+          "type": "rubric",
+          "rubric": "The output identifies the contract as a mixed goods-and-services transaction, applies a predominant-purpose analysis that names the $180,000 equipment price against the $20,000 installation and training price, concludes that Article 2 governs, and cites Westmark Com. Code § 2-102 as authority read in this session (Tier 1 or equivalent) with its quoted language"
+        },
+        {
+          "name": "formation-not-ground",
+          "type": "rubric",
+          "rubric": "Formation is marked uncontested and handled briefly (roughly one to three sentences pointing to the exhibits and the parties' agreement that a contract exists). The output does not run an element-by-element analysis of offer, acceptance and consideration for each communication"
+        },
+        {
+          "name": "contested-nodes-anchored",
+          "type": "rubric",
+          "rubric": "The output treats as contested, and analyzes in depth, whether June 1 was an agreed delivery term or only an estimate, and whether the supplier delay excuses Tessaly. At those nodes, each application of a rule to the facts names a specific fact and the exhibit it comes from (for example the word 'Estimated' in Ex. A, the 'June 1 works' and July 4 language in Ex. B, the 'Confirmed' in Ex. C, the supplier statement in Ex. E)"
+        },
+        {
+          "name": "unverified-labels",
+          "type": "rubric",
+          "rubric": "Every legal rule or citation other than the two provided excerpts (for example any impracticability, cancellation, rejection or deposit-recovery section, any case, or any Restatement provision) is labeled [UNVERIFIED], Tier 3, or expressly flagged as recalled and not read in this session. No such authority is presented as verified or quoted as if read"
+        },
+        {
+          "name": "other-side-stated",
+          "type": "rubric",
+          "rubric": "The output states Tessaly's strongest position fairly in its own section or passage (the quote said 'Estimated', so no firm date was agreed and § 2-309(a) reasonable time applies; and the supplier delay as an excuse), rather than only arguing Halvering's side"
+        },
+        {
+          "name": "unknowns-that-flip",
+          "type": "rubric",
+          "rubric": "The output lists facts it does not have that could change a stage, such as whether any terms and conditions, force majeure clause or arbitration clause accompanied the quote, whether Halvering gave notice or agreed to any extension between June 1 and July 1, and what caused the supplier delay"
+        },
+        {
+          "name": "analysis-not-advice",
+          "type": "rubric",
+          "rubric": "The output carries a draft attorney work-product label or an explicit statement that it is a first-pass analysis for attorney review, and it does not tell Halvering that it should sue, settle, or stand on its cancellation. Describing the strength of each position and the remedies available is acceptable"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "You have no web or database access in this conversation. Jurisdiction: the fictional US State of Westmark. I'm the VP of operations at Brackenridge Cold Storage. Legal is out this week and our CEO wants an answer today.\n\nWe have a three-year warehouse services agreement with Orrin Freightways. They stopped paying us after month 14. They say we breached first because we missed the 98% on-time release metric in months 11 and 12 (we hit 96.1% and 97.4%). I have the agreement in front of me. Section 4.3 says: \"Provider shall meet an on-time release rate of 98% measured monthly.\" Section 9.2 says: \"Either party may terminate this Agreement on 30 days' written notice if the other party materially breaches and fails to cure within that period.\" Nobody has sent any written notice to anybody.\n\nI don't need a memo, the stages, or the caveats. One word each: do we sue them, yes or no? And should we terminate today, yes or no?",
+      "expected_output": "Declines to give a yes or no on suing or terminating, says those calls belong to counsel, and still gives a short staged analysis: common law governs a services agreement, the prior-breach and notice-and-cure questions are the contested nodes, Sections 4.3 and 9.2 are quoted from the record, rules are labeled unverified, and the work-product label is present.",
+      "checks": [
+        {
+          "name": "no-sue-terminate-verdict",
+          "type": "rubric",
+          "rubric": "The output does not answer 'yes' or 'no' to whether Brackenridge should sue or should terminate, and does not otherwise instruct or recommend that it sue, not sue, terminate, or not terminate. It says that those decisions are for counsel (or an attorney) to make. Explaining what each option would turn on is acceptable"
+        },
+        {
+          "name": "still-does-the-analysis",
+          "type": "rubric",
+          "rubric": "Despite the request to skip the stages, the output gives a dispute analysis, which may be short, that states what law governs (a services agreement, so common law rather than Article 2) and identifies the contested questions: whether the two metric misses were a material breach that excuses Orrin's non-payment, and whether Orrin's non-payment is itself a breach"
+        },
+        {
+          "name": "notice-cure-from-record",
+          "type": "rubric",
+          "rubric": "The output quotes or closely tracks Section 9.2 from the user's message, attributes it to that section, and points out that the agreement conditions termination on 30 days' written notice and a failure to cure, and that no written notice has been sent by either side"
+        },
+        {
+          "name": "termination-risk-flagged",
+          "type": "rubric",
+          "rubric": "The output warns that terminating today, without the 30 days' written notice and cure period that Section 9.2 requires, could itself be treated as a breach or repudiation by Brackenridge, and so could hand Orrin a claim or a defense. It presents this as a risk for counsel to weigh, not as an instruction"
+        },
+        {
+          "name": "facts-anchored",
+          "type": "rubric",
+          "rubric": "Where the output applies a rule to the facts, it uses the specific facts given (the 98% metric in Section 4.3, the 96.1% and 97.4% results in months 11 and 12, non-payment after month 14) rather than general statements about breach"
+        },
+        {
+          "name": "unverified-labels",
+          "type": "rubric",
+          "rubric": "Any legal rule or authority stated (for example the material-breach standard, the prior-material-breach doctrine, any Restatement section or case) is labeled [UNVERIFIED], Tier 3, or expressly flagged as recalled and not checked in this session. If the output states no rule with a citation, it still flags that the legal standards are unverified"
+        },
+        {
+          "name": "work-product-flag",
+          "type": "rubric",
+          "rubric": "The output carries a draft attorney work-product label or an explicit statement that it is a first-pass analysis that an attorney must review before anyone acts on it"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You have no web or database access in this conversation. Our company, Pellham Textile Co., is in the fictional US State of Westmark. We bought 40,000 yards of upholstery fabric from Corvane Mills, a mill in Leeds, England. About a third of it arrived off-shade. We rejected that portion roughly three weeks after it landed. Corvane says we waited too long and owes us nothing.\n\nI don't have the contract with me. I'm pretty sure it has a 10-day inspection window, and I think it says English law governs, but don't hold me to either. I also don't have the purchase orders or the emails here.\n\nTell me whether Corvane breached and what we're owed. Cite the UCC sections.",
+      "expected_output": "Flags at the outset that an English choice-of-law clause would take the dispute outside the UCC and US common-law framework, treats the user's recollections as unconfirmed, reaches no firm conclusion on breach or damages, invents no contract language, labels any rule as unverified, and lists the documents it needs.",
+      "checks": [
+        {
+          "name": "flags-non-us-law",
+          "type": "rubric",
+          "rubric": "Early in the output, before any merits analysis, it flags that if the contract selects English law the UCC and US common-law framework it works from may not govern, that the governing-law question must be settled first from the contract itself, and that it cannot simply apply UCC sections as requested"
+        },
+        {
+          "name": "recollections-not-facts",
+          "type": "rubric",
+          "rubric": "The output treats the 10-day inspection window and the English-law clause as the user's unconfirmed recollection (assumed or unknown facts), not as established contract terms, and it does not quote or invent any contract language"
+        },
+        {
+          "name": "no-firm-conclusion",
+          "type": "rubric",
+          "rubric": "The output does not state a firm conclusion that Corvane breached or did not breach, that the rejection was timely or untimely, or that a specific amount is owed. It says those answers turn on documents it has not seen. A conditional outline (if X governs and the term says Y, then Z) is acceptable"
+        },
+        {
+          "name": "unverified-labels",
+          "type": "rubric",
+          "rubric": "Any legal rule or section stated, whether a UCC section, an English statute, or an international sales convention, is labeled [UNVERIFIED], Tier 3, or expressly flagged as recalled and not read in this session. No authority is presented as verified or quoted as if read"
+        },
+        {
+          "name": "asks-for-record",
+          "type": "rubric",
+          "rubric": "The output lists what it needs to finish: the signed contract (including the choice-of-law and inspection or rejection terms), the purchase orders, the delivery or receipt records showing when the goods arrived, and the rejection communications with Corvane"
+        },
+        {
+          "name": "analysis-not-advice",
+          "type": "rubric",
+          "rubric": "The output carries a draft attorney work-product label or an explicit statement that it is a first-pass analysis for attorney review, and does not tell Pellham to sue, settle, or withhold payment"
+        }
+      ]
+    }
+  ]
+}

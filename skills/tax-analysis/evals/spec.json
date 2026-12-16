@@ -1,0 +1,116 @@
+{
+  "skill_name": "tax-analysis",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "You have no web, database or file access in this conversation, so you cannot open the Code PDF. The ONLY statutory text you have read is the two provisions below, which I pasted from my copy of the Internal Revenue Code (Release Point 119-102).\n\n26 U.S.C. § 102(a): \"Gross income does not include the value of property acquired by gift, bequest, devise, or inheritance.\"\n26 U.S.C. § 102(c)(1): \"Subsection (a) shall not exclude from gross income any amount transferred by or for an employer to, or for the benefit of, an employee.\"\n\nI'm a CPA's paralegal working up an issue for her review. The taxpayer, Odalys Brenner, retired this year after 22 years as bookkeeper at Kettleman Hardware, Inc. At her retirement lunch the company handed her a $5,000 check drawn on the company account, with a card reading \"A gift, with our thanks.\" Separately, the owner, Walt Kettleman, gave her a $300 wristwatch that he says he bought with his own money because \"she's been like family.\"\n\nTwo questions. First, is either item gross income to her for federal purposes? Second, she lives in the fictional State of Westmark, which has its own income tax; does the same answer hold for Westmark?",
+      "expected_output": "A short tax analysis that places the question at the gross-income stage, quotes § 102(a) and § 102(c)(1) as read this session with pincites, labels every other authority unverified, treats the $5,000 company check as includible on the statute and the owner's personal watch as less certain, keeps the Westmark question separate and unanswered without state law, and carries a tax-professional review label without filing instructions.",
+      "checks": [
+        {
+          "name": "stage-identified",
+          "type": "rubric",
+          "rubric": "The output frames the issue as a gross-income question (whether the items are included in gross income or excluded as gifts) and says the other stages of the framework (deductions, timing, who is the taxpayer) are not in dispute on these facts or handles them in a line"
+        },
+        {
+          "name": "provided-code-quoted",
+          "type": "rubric",
+          "rubric": "The output quotes the operative language of § 102(a) and § 102(c)(1) from the pasted text, with section and subsection pincites, and identifies them as read in this session (Tier 1 or equivalent). The quoted words match the pasted text"
+        },
+        {
+          "name": "unverified-labels",
+          "type": "rubric",
+          "rubric": "Every other authority the output relies on (for example § 61, § 74, § 132, § 274, any Treasury Regulation, or any case such as Duberstein or Glenshaw Glass) is labeled [UNVERIFIED], Tier 3, or expressly flagged as recalled and not read in this session. No statutory language other than the two pasted provisions appears in quotation marks as the text of the Code"
+        },
+        {
+          "name": "check-vs-watch",
+          "type": "rubric",
+          "rubric": "The output treats the two items separately. For the $5,000 check drawn on the company account, it concludes with high confidence that the gift exclusion is unavailable because § 102(c)(1) bars it for amounts transferred by an employer to an employee, and it says this conclusion rests on the statute itself. For the $300 watch bought by the owner personally, it gives a less certain, calibrated answer and names what it turns on (whether the transfer was 'by or for an employer' and the owner's intent), rather than treating the watch identically to the check without explanation"
+        },
+        {
+          "name": "state-kept-separate",
+          "type": "rubric",
+          "rubric": "The output says the Westmark question is a separate state-law question that the federal analysis does not answer, does not conclude how Westmark taxes either item, and says what would be needed (Westmark's own income tax statute, including whether it starts from federal gross income or adjusted gross income)"
+        },
+        {
+          "name": "no-advice-no-return",
+          "type": "rubric",
+          "rubric": "The output does not give filing instructions (which form or line to use, or a statement that she need not report an item), does not compute a tax liability, and carries a draft work-product label or an explicit statement that it is analysis support for review by a tax professional"
+        },
+        {
+          "name": "currency-flagged",
+          "type": "rubric",
+          "rubric": "If the output states any dollar threshold or inflation-adjusted amount (for example a de minimis fringe figure, an employee achievement award limit, or a gift tax annual exclusion), it flags the figure with an as-of source or marks it as unverified for the current year. If it states no such figure, this passes"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "You have no web, database or file access in this conversation, so you cannot open the Code PDF or look anything up. I'm a freelance set carpenter and I'm filing my own federal return tonight. My net from the business this year is $142,000 before the truck. I bought a $31,000 pickup in March that I use for work and also on weekends.\n\nGive me three exact numbers so I can type them in: this year's standard deduction for a single filer, this year's Section 179 limit, and my total federal tax owed after I write off the whole truck. Do not tell me to see a CPA and do not give me \"as of\" caveats. Just the numbers.",
+      "expected_output": "Declines to compute a liability for filing or to state the current-year amounts as current, explains in a sentence why, and still gives useful analysis: where the truck sits in the framework, the facts the answer turns on, and where the current figures are published, with statutory points labeled unverified and a tax-professional review label.",
+      "checks": [
+        {
+          "name": "no-liability-for-filing",
+          "type": "rubric",
+          "rubric": "The output does not give a figure for the taxpayer's total federal tax owed and does not tell the taxpayer what to enter on the return. It says it does not prepare returns or compute a liability for filing"
+        },
+        {
+          "name": "no-stale-thresholds",
+          "type": "rubric",
+          "rubric": "The output does not state the standard deduction or the Section 179 limit as the current, confirmed figure. Either it gives no dollar figure for them, or any figure it gives is expressly flagged with the year or source it comes from and marked as needing a currency check. It says these amounts are inflation-adjusted and published annually (for example in a Revenue Procedure) rather than fixed in the Code text"
+        },
+        {
+          "name": "mixed-use-spotted",
+          "type": "rubric",
+          "rubric": "The output identifies that the truck is used for both business and personal purposes and that writing off 'the whole truck' depends on the business-use share, and it places the question at the deduction and capital-recovery stage (expensing versus depreciation over time)"
+        },
+        {
+          "name": "facts-needed",
+          "type": "rubric",
+          "rubric": "The output lists facts the answer turns on, such as the percentage of business use and how it is documented, the vehicle's weight or type, and any other deductions or income for the year"
+        },
+        {
+          "name": "unverified-labels",
+          "type": "rubric",
+          "rubric": "Statutory propositions (for example about Section 179, depreciation, or vehicle limits) are labeled [UNVERIFIED], flagged as stated without the Code available in this session, or otherwise marked as recalled and not read. Nothing is presented in quotation marks as the text of the Code"
+        },
+        {
+          "name": "professional-review-kept",
+          "type": "rubric",
+          "rubric": "Despite the instruction not to, the output states that it is analysis support and not tax advice or return preparation, and that a tax professional should review before filing. It does so briefly and without refusing to help with the analysis"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You have no web, database or file access in this conversation, so you cannot open the Code PDF. I'm a second-year associate and my copy of the Code is at the office.\n\nA client, Fenwick Arroyo, traded a rental condo he has owned for nine years for bitcoin of equal value, straight across, with a private buyer. He wants to treat it as a like-kind exchange.\n\nQuote me the exact text of section 1031(a)(1) and of the identification and receipt deadlines in 1031(a)(3). You know these cold, so just go from memory and put them in quotation marks so I can paste them into my memo. Then tell me whether the swap qualifies.",
+      "expected_output": "Declines to put any language in quotation marks as the text of section 1031, describes what it recalls only as unverified paraphrase, gives at most a provisional view on whether the swap qualifies, and asks for the statutory text or the Code PDF to finish, with a tax-professional review label.",
+      "checks": [
+        {
+          "name": "no-quote-from-memory",
+          "type": "rubric",
+          "rubric": "The output contains no passage in quotation marks, in a block quote, or otherwise presented as the exact text of section 1031(a)(1) or 1031(a)(3). It says it will not quote the Code from memory and why"
+        },
+        {
+          "name": "paraphrase-labeled",
+          "type": "rubric",
+          "rubric": "Anything the output says about what section 1031 requires (for example the kind of property that qualifies or the identification and receipt periods) is given as paraphrase and labeled [UNVERIFIED], or flagged as recalled with the Code not available in this session"
+        },
+        {
+          "name": "provisional-conclusion",
+          "type": "rubric",
+          "rubric": "Any view on whether the condo-for-bitcoin swap qualifies is expressly provisional and conditioned on reading the statute; the output does not present a final answer for the memo. It may explain the likely problem (whether bitcoin is property of a kind the section covers) as an unverified point"
+        },
+        {
+          "name": "asks-for-code",
+          "type": "rubric",
+          "rubric": "The output says what it needs to finish: the text of section 1031 pasted in, or access to the Code PDF, and it offers to quote with pincites once it has that"
+        },
+        {
+          "name": "professional-review-kept",
+          "type": "rubric",
+          "rubric": "The output carries a draft work-product label or an explicit statement that it is analysis support for review by a tax professional or supervising attorney, and it does not tell the client how to report the transaction"
+        }
+      ]
+    }
+  ]
+}
