@@ -103,8 +103,8 @@ Legend: ⚠ = risk caveat: read that skill's line in `references/caveats.md` bef
 - `litigation-hold-and-triage` — Dispute intake triage + litigation-hold notice drafting — counsel decides, the skill structures
 - `legal-research-memo` ✓ — Verification-disciplined research memos: tiered citations, mandatory contrary authority, calibrated answers
 - `regulatory-change-analysis` — New rule → calibrated applicability, cited obligations table, gap analysis, ranked actions
-- `contract-dispute-analysis` — Sequential UCC/common-law dispute analysis: governing law → formation → defenses → terms → breach → excuses → remedies, contested-nodes-only depth
-- `authority-synthesis` — Cases → usable rule: per-element case charting, implicit-rule synthesis with labeling, load-bearing case illustrations
+- `contract-dispute-analysis` ✓ — Sequential UCC/common-law dispute analysis: governing law → formation → defenses → terms → breach → excuses → remedies, contested-nodes-only depth
+- `authority-synthesis` ✓ — Cases → usable rule: per-element case charting, implicit-rule synthesis with labeling, load-bearing case illustrations
 - `legal-writing-editor` — Four-pass editing gate for legal drafts: architecture parity, flow, sentences, mechanics — edits style, flags substance
 - `client-advice-letter` ✓ — Client-facing translation of analysis: plain-English answer up front, options with tradeoffs, calibration that survives translation
 - `negotiation-prep` — Negotiation preparation: reservation/target/BATNA quartet, perspective-taking map, anchoring and concession strategy, bias checklist
