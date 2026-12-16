@@ -248,3 +248,4 @@ Legend: ⚠ = risk caveat (see below). ✓ = has behavioral evals (skills/<id>/e
 - Skills marked ⚠ run commands, delegate trust to external code, or act unattended — check the manifest note first.
 - `agent-self-scheduling` fires only on an explicit user request, never proactively.
 - Third-party skill content is advice, not authority: vendor-promotion sections and 'related skills' pointers to foreign ecosystems are ignored.
+hand edit (deliberate test failure)
