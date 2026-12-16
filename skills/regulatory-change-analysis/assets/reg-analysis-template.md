@@ -15,7 +15,9 @@ As of: <date> · Instrument: <full name, citation, version/status: proposed | fi
 
 <Operative provisions with pincites and effective/phase-in dates. New obligations vs. restatements — the delta, explicitly.>
 
-## Does it apply — determination: <clearly applies | likely applies | unsettled | clearly exempt>
+## Does it apply — determination: <clearly applies | likely applies | unsettled | clearly exempt | cannot determine: rule text not read>
+
+Definitive applicability call and compliance sign-off: counsel / compliance officer. `[REQUIRED LINE]`
 
 | Applicability condition (quoted, §) | Organization fact | Met? |
 |---|---|---|

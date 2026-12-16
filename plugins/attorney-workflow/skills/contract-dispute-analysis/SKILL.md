@@ -20,6 +20,10 @@ Contract disputes decompose into a fixed sequence of questions, each gating the 
 
 ## The sequence
 
+**First line.** If anything in the request points to non-US law (a foreign counterparty with a recalled foreign choice-of-law clause, a foreign forum), the output's first substantive line says so. It comes before the executive summary and before any statement about breach or remedies.
+
+**A short answer is still a staged answer.** When the user asks for one word, no stages or no caveats, stage 1 still appears as one line naming the governing law (Article 2 or common law) and why.
+
 Walk the stages in order; each stage's answer gates the next (stage 0 can run in parallel with 1 — forum and merits are separable questions). At every stage, state the conclusion first (CIRAC), and mark the stage **contested** or **uncontested** before deciding how deep to go.
 
 0. **Forum and arbitrability.** Before what's decided: who decides. If an arbitration clause exists (or a statutory scheme channels the dispute), gate on: is this dispute within the clause's scope, is it carved out by statute or the agreement itself, and who rules on arbitrability. The pivotal technique: **characterization drives arbitrability** — the same facts framed as one claim type may be arbitrable and framed as another may be excluded, so state both characterizations and which the record better supports. Where authorities pull opposite directions, reconcile them by their operative variable (`authority-synthesis`). If the forum is uncontested, one line and move on.
@@ -35,6 +39,8 @@ Walk the stages in order; each stage's answer gates the next (stage 0 can run in
 ## Contested-node discipline
 
 At each **contested** node: state the elements of the governing rule with a tier-labeled authority, then apply the evidence-anchoring formula from the house rules — each element is *present or absent on these facts because [fact], as evident by [record cite], demonstrating [inference]*. Every "because" must point at a real fact from the record; an element application without its evidencing fact is a conclusion wearing an analysis costume. At each **uncontested** node: one sentence, the rule cite, and why no one disputes it.
+
+The tier label attaches to every rule statement in the output: one-line rules at uncontested nodes and rules mentioned in passing (integration, parol evidence, reliance) as much as contested-node rules. A rule not read this session is written with `[UNVERIFIED]` beside it.
 
 ## Validation loop
 

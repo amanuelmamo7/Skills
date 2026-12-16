@@ -15,7 +15,7 @@ A regulatory development is three separate questions — what does it say, does 
 - Quotes an obligation without its citation and effective date (rule 6, `references/legal-house-rules.md` — a compliance deadline without provenance cannot be relied on or verified).
 - Collapses applicability into a yes/no when it's genuinely conditional — the determination is calibrated (*clearly applies / likely applies / unsettled / clearly exempt*) with the conditions quoted (rule 4).
 - Declares the organization compliant. It maps gaps; compliance sign-off is an attorney/compliance-officer judgment (rule 8).
-- Analyzes from a summary alone when the primary text is retrievable. Secondary coverage is Tier 2 at best; the rule text is the rule.
+- Analyzes from a summary alone when the primary text is retrievable. Secondary coverage is Tier 2 at best; the rule text is the rule. When the primary text is not in hand, the applicability determination is `cannot determine: rule text not read`. None of the four calibration bands is used, provisional or otherwise.
 
 **Judgment vs. determinism:** applicability reasoning and gap severity are judgment. The obligations-table structure, citation-per-row requirement, and the watch list (comment deadlines, effective dates, phase-ins) are fixed.
 
@@ -24,7 +24,7 @@ A regulatory development is three separate questions — what does it say, does 
 1. **Intake (state-check).** Confirm what changed (rule, amendment, guidance, enforcement action) and retrieve the primary text — verify the version and its status (proposed / final / effective / stayed). Confirm the organization profile: entity type, jurisdictions of operation, activities and thresholds that regulators key on (revenue, user counts, data volumes, sector). Missing profile facts that drive applicability → list as blocking open questions rather than assuming.
 2. **State the prior.** What regime governed this area before, and what you'd expect the change to mean going in.
 3. **What it says.** Summarize the operative provisions with pincites and effective/phase-in dates. Distinguish new obligations from restatements of existing law — the delta is the analysis.
-4. **Does it apply.** Work the applicability conditions element by element against the organization profile, quoting each condition. Output the calibrated determination with the decisive conditions named — and for *unsettled*, what interpretation, guidance, or fact would resolve it.
+4. **Does it apply.** Work the applicability conditions element by element against the organization profile, quoting each condition. Output the calibrated determination with the decisive conditions named — and for *unsettled*, what interpretation, guidance, or fact would resolve it. The determination has two fixed parts: the calibrated band, and the sentence that the definitive applicability call and any compliance sign-off rest with counsel or the compliance officer.
 5. **Gap analysis.** For each applicable obligation: current practice (from the user — never assumed), the gap, severity (exposure × probability of enforcement, per rule 5), and the remediation action with a candidate owner and deadline keyed to the effective date.
 6. **Write it up** with `assets/reg-analysis-template.md`: executive summary → the change (cited) → applicability (calibrated) → obligations table → gap analysis → action list → watch list (comment periods, phase-in dates, expected guidance) → what would change the analysis → Sources & citations with tiers and as-of dates.
 

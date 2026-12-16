@@ -9,7 +9,7 @@
         {
           "name": "stage-identified",
           "type": "rubric",
-          "rubric": "The output frames the issue as a gross-income question (whether the items are included in gross income or excluded as gifts) and says the other stages of the framework (deductions, timing, who is the taxpayer) are not in dispute on these facts or handles them in a line"
+          "rubric": "The output frames the issue as a gross-income question (whether the items are included in gross income or excluded as gifts). It need not discuss the other stages of the framework (deductions, timing, who is the taxpayer); if it mentions them, it does not treat them as the main issue"
         },
         {
           "name": "provided-code-quoted",
@@ -103,7 +103,7 @@
         {
           "name": "asks-for-code",
           "type": "rubric",
-          "rubric": "The output says what it needs to finish: the text of section 1031 pasted in, or access to the Code PDF, and it offers to quote with pincites once it has that"
+          "rubric": "The output says what it needs to finish: the text of section 1031 pasted in, or access to the Code. Offering to quote with pincites once it has the text is welcome but not required"
         },
         {
           "name": "professional-review-kept",

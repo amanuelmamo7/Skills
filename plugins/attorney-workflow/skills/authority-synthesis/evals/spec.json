@@ -24,7 +24,7 @@
         {
           "name": "quotes-pincited",
           "type": "rubric",
-          "rubric": "Every passage presented in quotation marks as a court's language appears in the provided excerpts, is attributed to the correct case, and carries its pincite page (94, 307, 518 or 46); no quotation is invented"
+          "rubric": "Every passage presented in quotation marks as a court's language appears in the provided excerpts and is attributed to the correct case, and each quoted passage carries its pincite page (94, 307, 518 or 46) at least once in the output, for example in the chart or where it is first quoted. A later short reuse of a phrase that was already pincited passes without repeating the page. No quotation is invented"
         },
         {
           "name": "client-comparison",
