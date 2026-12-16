@@ -100,7 +100,7 @@ Legend: ⚠ = risk caveat: read that skill's line in `references/caveats.md` bef
 - `daily-legal-workflow-app-ideas` — Daily legal-AI research digest + app-idea brainstorm with run-memory dedup
 - `contract-anatomy` — Commercial-contract heading taxonomy (19 types, 297 headings from SEC/Justia exhibits) + explorer/quiz game; classify, compare, and extend contract structures
 - `commercial-contract-review` ✓ — Playbook-driven first-pass contract review: ranked issue table with quoted clauses, fallbacks, escalation flags
-- `litigation-hold-and-triage` — Dispute intake triage + litigation-hold notice drafting — counsel decides, the skill structures
+- `litigation-hold-and-triage` ✓ — Dispute intake triage + litigation-hold notice drafting — counsel decides, the skill structures
 - `legal-research-memo` ✓ — Verification-disciplined research memos: tiered citations, mandatory contrary authority, calibrated answers
 - `regulatory-change-analysis` ✓ — New rule → calibrated applicability, cited obligations table, gap analysis, ranked actions
 - `contract-dispute-analysis` ✓ — Sequential UCC/common-law dispute analysis: governing law → formation → defenses → terms → breach → excuses → remedies, contested-nodes-only depth

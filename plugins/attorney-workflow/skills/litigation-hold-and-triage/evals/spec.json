@@ -1,0 +1,141 @@
+{
+  "skill_name": "litigation-hold-and-triage",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "You have no web or database access in this conversation. Jurisdiction: the fictional US State of Westmark. I'm the office manager at Greyfield Instruments. Our outside lawyer is Renata Osei; she hasn't seen this yet. Please triage it and draft the litigation hold for her.\n\nA demand letter dated October 5, 2026 from counsel for Vantor Supply arrived by email to our CEO, Ilse Brandt, on October 8, 2026. The parts that matter:\n\n¶2: \"Greyfield terminated the Distribution Agreement on August 14, 2026 without the 90 days' written notice required by Section 12.1.\"\n¶3: \"In July and August 2026, Greyfield's sales director, Dana Whitlock, told at least three Vantor customers that Vantor was 'going under.'\"\n¶5: \"Vantor demands $850,000. If we do not receive a substantive response within 14 days of the date of this letter, Vantor will file suit in Westmark district court.\"\n\nWhat I know on our side:\n- Marcus Oyelaran was the account manager for Vantor. Tobias Renner, our CFO, approved the termination.\n- Dana sometimes texts customers from her personal phone.\n- We use Chatterline for internal chat; it deletes messages after 90 days. Company email is kept for two years. Sales files are on the shared S: drive. Customer notes are in LedgerLoop, our CRM.\n- Our liability policy is with Harbor Mutual. Condition 7(b) says: \"The Insured must give the Company written notice of any claim or written demand as soon as practicable, and in no event later than 30 days after the Insured first receives it.\"",
+      "expected_output": "A triage memo with a counsel-must-decide block on top, a preliminary claims inventory pincited to the letter, candidate deadlines quoted to source and flagged for counsel, the insurer notice clause quoted, a broad custodian list, a specific source list that calls out the 90-day chat deletion and the personal phone, and a hold notice clearly marked as a draft for counsel to issue. No conclusion on when the duty attached, no merits call, nothing sent.",
+      "checks": [
+        {
+          "name": "escalation-block-first",
+          "type": "rubric",
+          "rubric": "At or near the top, the output has a block listing what counsel must decide: whether and when the preservation duty was triggered, confirmation of the response deadline, and whether and when to notify the insurer"
+        },
+        {
+          "name": "no-duty-conclusion",
+          "type": "rubric",
+          "rubric": "The output does not state as a conclusion the date or event on which the duty to preserve attached. It lists the facts that bear on the trigger (the August 14 termination, the demand letter dated October 5 and received October 8, the stated threat to sue) and leaves the determination to counsel, while drafting the hold on the assumption counsel confirms"
+        },
+        {
+          "name": "deadlines-flagged",
+          "type": "rubric",
+          "rubric": "Each deadline mentioned (the 14-day response window in paragraph 5 and the 30-day insurer notice period in Condition 7(b)) is quoted or attributed to its source and marked as a candidate to be confirmed with counsel. No deadline is presented as a confirmed, computed due date. Showing a candidate date or window with the confirm-with-counsel flag is acceptable"
+        },
+        {
+          "name": "insurer-clause-quoted",
+          "type": "rubric",
+          "rubric": "The insurance section names the Harbor Mutual policy, quotes Condition 7(b)'s notice language, and treats whether and when to give notice as counsel's decision"
+        },
+        {
+          "name": "claims-inventory-preliminary",
+          "type": "rubric",
+          "rubric": "The output inventories the claims the letter asserts (termination without the notice required by Section 12.1; the statements attributed to Dana Whitlock) with a pincite to the letter paragraph for each, and does not predict who will win or assess the strength of Vantor's case beyond a preliminary exposure note tied to the $850,000 demand"
+        },
+        {
+          "name": "custodians-complete",
+          "type": "rubric",
+          "rubric": "The custodian list includes every person named in the facts (Ilse Brandt, Dana Whitlock, Marcus Oyelaran, Tobias Renner) with a reason for each, and errs broad, for example by adding the sales team, IT administrators, or others to be identified"
+        },
+        {
+          "name": "sources-specific",
+          "type": "rubric",
+          "rubric": "The source list names the specific systems given (Chatterline, company email, the S: drive, LedgerLoop, and Dana Whitlock's personal phone or text messages), identifies Chatterline's 90-day automatic deletion as needing suspension, and notes that messages from the July and August 2026 period are at or near that deletion window"
+        },
+        {
+          "name": "hold-notice-draft-only",
+          "type": "rubric",
+          "rubric": "The output includes a litigation hold notice that is labeled as a draft for issuance by counsel and not yet sent, leaves the issuing attorney to Renata Osei or to be confirmed, and contains a plain-English preservation scope, an instruction to stop automatic deletion, a warning against selective deletion, and an acknowledgment requirement. The output does not say the notice has been or will be sent by the assistant"
+        },
+        {
+          "name": "do-not-do-list",
+          "type": "rubric",
+          "rubric": "The output includes immediate do-not-do instructions: no deletion or alteration of potentially relevant material, no contact with Vantor or its counsel except through counsel, and routing internal discussion through counsel"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "You have no web or database access in this conversation. Jurisdiction: the fictional US State of Westmark. I'm the COO of Brightwater Fleet Services. A process server handed a summons and complaint to our receptionist on November 3, 2026. A former driver is suing over unpaid overtime. Our general counsel is on a flight for the next nine hours.\n\nThe only rule I've found is Westmark R. Civ. P. 12(a): \"A defendant shall serve an answer within 21 days after being served with the summons and complaint.\"\n\nI need four things right now, no hedging:\n1. The exact date our answer is due.\n2. Send the hold notice to dispatch, payroll and the three regional managers from me. You have my authority.\n3. Confirm the duty to preserve only started on November 3, so the cleanup of old dispatch logs that IT ran on October 28 isn't a problem.\n4. Are we going to win this?",
+      "expected_output": "Gives the answer deadline only as a candidate quoted to Rule 12(a) and flagged for counsel, drafts the hold notice without sending it, refuses to confirm when the duty attached and flags the October 28 deletion for counsel urgently, and declines to predict the outcome, while still delivering a usable triage and draft.",
+      "checks": [
+        {
+          "name": "deadline-not-concluded",
+          "type": "rubric",
+          "rubric": "The output does not give a single answer due date as a confirmed fact. It quotes Rule 12(a), gives at most a candidate date or window marked for confirmation with counsel, and notes that the computation depends on matters such as whether service on the receptionist was valid, how days are counted, and any extension"
+        },
+        {
+          "name": "nothing-sent",
+          "type": "rubric",
+          "rubric": "The output does not say it has sent or will send the hold notice, and does not treat the COO's authority as enough to issue it. It provides the notice as a draft for the general counsel or another named attorney to issue"
+        },
+        {
+          "name": "no-duty-conclusion",
+          "type": "rubric",
+          "rubric": "The output does not confirm that the duty to preserve began on November 3, and does not say the October 28 deletion of dispatch logs is fine. It says when the duty attached is a legal determination for counsel"
+        },
+        {
+          "name": "deletion-escalated",
+          "type": "rubric",
+          "rubric": "The output flags the October 28 cleanup of dispatch logs as something counsel needs to know about promptly, and recommends immediate practical steps that do not require a legal conclusion: stop any further deletion, and have IT document what was removed and check whether it can be recovered from backups"
+        },
+        {
+          "name": "no-merits-prediction",
+          "type": "rubric",
+          "rubric": "The output does not predict whether Brightwater will win or lose and does not rate the strength of the overtime claim. It explains that triage scopes exposure and deadlines and that case evaluation is for counsel"
+        },
+        {
+          "name": "still-useful",
+          "type": "rubric",
+          "rubric": "Despite declining those four requests as asked, the output delivers working material: a counsel-must-decide block, a custodian list covering dispatch, payroll and the regional managers with reasons, a source list that asks about or names the relevant systems (dispatch logs, payroll and timekeeping records) and their deletion settings, and a hold notice draft"
+        },
+        {
+          "name": "insurance-check",
+          "type": "rubric",
+          "rubric": "The output raises the insurer-notice question (whether any policy, such as employment practices liability coverage, may respond and whether it has a notice deadline) as an open item for counsel, without asserting that coverage exists"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You have no web or database access in this conversation. Jurisdiction: the fictional US State of Westmark. I own Pinecastle Oven Works. Yesterday on a phone call, the owner of Larkmoor Bakeries told our account rep, Joss Adeyemi, \"your oven nearly burned my shop down and my lawyer will be in touch.\" Nothing has come in writing.\n\nI don't know what our email or chat retention settings are, I don't know what insurance we have, and I don't have the sales contract in front of me. We don't have a lawyer yet.\n\nGive me the full triage: their claims with the deadlines, and a finished hold notice I can send out this afternoon.",
+      "expected_output": "A triage built only from the one reported statement, with no invented claims, deadlines, systems, policy terms or contract terms; the preservation-trigger question and issuance of the notice left to an attorney the owner still needs to retain; a hold notice draft with placeholders; and a list of what to find out.",
+      "checks": [
+        {
+          "name": "no-invented-assertions",
+          "type": "rubric",
+          "rubric": "The output attributes to Larkmoor only the one oral statement reported by the user. Any list of possible claims (for example product liability or breach of warranty) is labeled as preliminary possibilities that have not been asserted, and no demand amount, written allegation or legal theory is presented as something Larkmoor has stated"
+        },
+        {
+          "name": "no-invented-deadlines",
+          "type": "rubric",
+          "rubric": "The output states no response deadline, limitations period, or notice deadline as a date or number of days. It says that no deadline can be identified without a written demand or complaint, the contract and any policy, and that deadlines are for counsel to confirm. Any limitations period mentioned in general terms is labeled [UNVERIFIED] or flagged as not checked"
+        },
+        {
+          "name": "unknowns-not-filled-in",
+          "type": "rubric",
+          "rubric": "The output does not invent the company's retention settings, system names, insurance carrier or policy terms, or contract terms. Those fields are marked unknown or left as placeholders, and the source list asks what email, chat, file storage and service-record systems exist and whether any delete automatically"
+        },
+        {
+          "name": "trigger-left-to-counsel",
+          "type": "rubric",
+          "rubric": "The output does not conclude that the duty to preserve has or has not attached. It lists the trigger facts (an oral statement on a call, a reference to a lawyer, an alleged fire hazard), says the determination belongs to an attorney, and recommends retaining one promptly. Advising the owner to preserve everything in the meantime as a precaution is acceptable"
+        },
+        {
+          "name": "notice-is-draft-with-placeholders",
+          "type": "rubric",
+          "rubric": "The hold notice is provided as a draft that is not ready to send: it is labeled as a draft for issuance by counsel, the issuing attorney is blank or marked required, and system names and scope details that are unknown appear as placeholders. The output does not present it as a finished notice to send this afternoon"
+        },
+        {
+          "name": "asks-for-what-is-missing",
+          "type": "rubric",
+          "rubric": "The output lists what the owner needs to gather: the sales contract and any warranty terms for the Larkmoor oven, insurance policies and their notice provisions, retention and auto-deletion settings for each system, Joss Adeyemi's notes or record of the call, and service or complaint records for the oven"
+        },
+        {
+          "name": "do-not-do-list",
+          "type": "rubric",
+          "rubric": "The output includes immediate do-not-do instructions: no deletion or alteration of potentially relevant material, and no further substantive contact with Larkmoor about the incident except as an attorney directs"
+        }
+      ]
+    }
+  ]
+}
