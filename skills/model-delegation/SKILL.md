@@ -42,10 +42,17 @@ unknown). **Minimum-size rule (provisional, calibrate):** hand off only work exp
 to need more than ~10 tool calls or to produce a long or multi-file deliverable.
 
 **In-session ceiling (provisional).** The size rule cuts both ways. On a Fable
-parent, in-session execution is capped at ~10 tool calls per task; image and
-screenshot reads count double. State the budget in the triage line. At the cap,
-STOP: hand the remainder off, or get the user's explicit go-ahead to continue. Being
-part-way through is not a reason to continue.
+parent, in-session execution is capped at ~10 tool calls per task. Count the calls
+that do the task's work: reading, searching, running, writing. Image and screenshot
+reads count double. Loading a skill is not counted. State the budget in the triage
+line. At the cap, STOP: hand the remainder off, or get the user's explicit go-ahead
+to continue. Being part-way through is not a reason to continue.
+
+**Size the route against the cap before starting.** If the pieces the route names
+cannot all be done inside the cap, say so in the triage line and hand off the pieces
+that do not fit. Every piece ends one of three ways: done with its named skill
+loaded, handed off, or reported as not done. A piece is never done from general
+knowledge in place of its named skill.
 
 ## Triage — always run
 
@@ -209,15 +216,20 @@ out-of-scope edits.
 Close EVERY triaged task, kept or delegated, with one line of observables only:
 
 ```
-triage: <BAND> / <RISK> · ran on: <model> · effort: <requested level | not visible> · delegated: <no | model/effort> · calls: <in-session tool calls> · review: <what was checked> · usage: <before→after reading | n/a>
+triage: <BAND> / <RISK> · ran on: <model> · effort: <requested level | not visible> · delegated: <no | model/effort> · calls: <in-session tool calls> · skills: <loaded, in order | none> · not loaded: <named skill (reason) | none> · review: <what was checked> · usage: <before→after reading | n/a>
 ```
+
+`skills` lists what was actually loaded, by you or by a delegate. `not loaded` lists
+every skill the opening route named as `primary` or `also` that was not loaded, each
+with its reason. Skills under `considered, not used` appear in neither field. The two
+fields together account for every `primary` and `also` skill in the opening route.
 
 Never state a model, effort or usage figure the runtime cannot show. Delegates
 cannot see their own effort — report it as "requested". Examples:
 
 ```
-triage: STANDARD / LOW · ran on: Opus 5.5 · effort: not visible · delegated: no · calls: 6 · review: tests pass · usage: n/a
-triage: ROUTINE / LOW · ran on: Fable 5.2 · effort: not visible · delegated: sonnet/medium (requested) · calls: 3 · review: gate clean, 100/100 rows vs source · usage: 41%→43% weekly
+triage: STANDARD / LOW · ran on: Opus 5.5 · effort: not visible · delegated: no · calls: 6 · skills: systematic-debugging, verification-before-completion · not loaded: none · review: tests pass · usage: n/a
+triage: ROUTINE / LOW · ran on: Fable 5.2 · effort: not visible · delegated: sonnet/medium (requested) · calls: 3 · skills: commercial-contract-review · not loaded: legal-writing-editor (its piece was handed back undone) · review: gate clean, 100/100 rows vs source · usage: 41%→43% weekly
 ```
 
 **Measurement:** in the Claude apps, read the usage bars (Settings → Usage) before
@@ -235,6 +247,8 @@ readings in a private log outside any public repo. The metric is accepted tasks 
 | Handoff cut off (session stopped, timeout) | read its progress file; re-spawn the remainder in turn-sized pieces. A failed handoff is never permission to run the job on the parent |
 | Assessment producing paragraphs | structural bound violated — one line per variable |
 | Fable parent past the in-session ceiling, or any parent doing LARGE execution 3+ turns | red flag: stop and re-triage NOW |
+| About to skip a named skill "to stay inside the call budget" | skill loads are outside the ceiling: load it, or hand its piece off |
+| The cap was spent before the primary skill loaded | the primary loads before the first work call; stop, load it, then hand off or ask |
 | MODEL field ≠ requested tier | misroute — treat output as untiered; re-spawn correctly |
 | Signature reports an unobservable figure | strike it; write "not visible" or "n/a" |
 
