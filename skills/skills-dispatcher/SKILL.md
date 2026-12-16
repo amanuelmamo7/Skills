@@ -109,7 +109,7 @@ Legend: ⚠ = risk caveat: read that skill's line in `references/caveats.md` bef
 - `client-advice-letter` ✓ — Client-facing translation of analysis: plain-English answer up front, options with tradeoffs, calibration that survives translation
 - `negotiation-prep` — Negotiation preparation: reservation/target/BATNA quartet, perspective-taking map, anchoring and concession strategy, bias checklist
 - `mediation-prep` — Party-side mediation preparation: mediation statement, interest map, settlement ranges, caucus strategy, process readiness
-- `tax-analysis` — Federal income tax four-stage framework (income, deductions, timing, attribution) + SALT constitutional overlay + Subchapter K entity overlay…
+- `tax-analysis` ✓ — Federal income tax four-stage framework (income, deductions, timing, attribution) + SALT constitutional overlay + Subchapter K entity overlay…
 
 ### general
 - `bulletmind` — Any input into clean hierarchical bullet notes
