@@ -21,9 +21,13 @@ Tax questions decompose into a fixed sequence — is it income, is it deductible
 
 ## The Code-reading protocol (run before analysis)
 
-1. Locate the taxpayer's IRC PDF. Default expectation: a local copy configured by the user (ask once and remember for the session if not found). No PDF available → proceed on the framework but mark every statutory proposition `[UNVERIFIED — Code not available this session]`.
+1. Get the text of each section the answer turns on from the first source on this ladder that is available:
+   - **(a) Text the user supplied** in the request. Quote it.
+   - **(b) The local IRC PDF**, through the page index (step 2). Ask once per session where it is if it is not found.
+   - **(c) The current Code online**, if a web search or fetch tool is available. Retrieve the section from the Office of the Law Revision Counsel's U.S. Code site (uscode.house.gov), or another source that reproduces the Code text, and record the source and the date it is current through. A section read this way is Tier 1.
+   - **(d) None of these.** Ask the user for the text, naming each section needed and why. The reply names the issue, the framework stage it sits in, and the facts the answer will turn on. It states no conclusion on the question, calibrated or otherwise, until the text arrives. Anything it says about what a section requires is paraphrase marked `[UNVERIFIED — Code not read this session]`.
 2. For each section the analysis needs: look up its page in `assets/irc-page-index.tsv` (1,896 sections mapped, format: `section<TAB>pdf-page<TAB>title`), Read that page range of the PDF, and quote the operative language with section and subsection pincites.
-3. Note the Release Point printed on the page — that is the snapshot's currency marker. Anything the question dates after it, verify externally.
+3. Note the Release Point printed on the page, or the current-through date of an online source — that is the text's currency marker. Anything the question dates after it, verify externally.
 
 ## The sequence
 
