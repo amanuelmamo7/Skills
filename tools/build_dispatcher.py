@@ -80,7 +80,7 @@ def main() -> None:
         "   - Combinations: if you selected a skill listed there and the request reaches its partner's piece, add the partner.",
         "   - Layer skills: add one whenever the output falls in its scope.",
         "   - Dependencies and risk caveats.",
-        "   - Pieces: every piece from step 1 has a skill, or is listed under `no skill for`. A skill goes under `considered, not used` only when another entry covers its piece.",
+        "   - Pieces: every piece from step 1 has a skill, or is listed under `no skill for`. A skill goes under `considered, not used` only when another entry covers its piece. `no skill for` means the library has nothing for that piece; a piece whose skill will load later goes under `also`.",
         "5. LOAD the primary before the first call that does the work. Load each supporting or layer skill before its piece starts, not all at once. A piece ends one of three ways: done with its skill loaded, handed off, or reported as not done. Never do a piece from general knowledge in place of its named skill.",
         "6. STATE the route (first standing rule).",
         "",
