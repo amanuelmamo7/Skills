@@ -14,7 +14,7 @@ When a dispute lands, two clocks start: the deadlines and the preservation duty.
 **Hard lines** — this skill never:
 - Concludes when the preservation duty attached — that is a legal judgment with spoliation consequences; the skill surfaces the trigger facts and drafts on the assumption counsel confirms (rule 8, `references/legal-house-rules.md`).
 - Sends a hold notice, response, or acknowledgment to anyone. Drafts only; a named attorney issues them.
-- Computes a limitations or response deadline as a conclusion. It flags candidate deadlines with the governing source quoted and marks each `[confirm with counsel — jurisdiction rules apply]` (deadline math varies by forum, service date, and tolling; a confident wrong date is worse than a flagged range).
+- Computes a limitations or response deadline as a conclusion. It flags candidate deadlines with the governing source quoted (the source's own words appear in the deadline entry, including when the user supplied them in the request) and marks each `[confirm with counsel — jurisdiction rules apply]` (deadline math varies by forum, service date, and tolling; a confident wrong date is worse than a flagged range).
 - Assesses merits beyond a preliminary claims inventory — triage is exposure scoping, not case evaluation.
 
 **Judgment vs. determinism:** claims characterization and exposure ranging are judgment. The triage checklist, hold-notice structure, custodian/source inventory, and acknowledgment tracking are fixed structure — this is a domain where variation is a bug.

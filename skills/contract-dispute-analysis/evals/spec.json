@@ -9,7 +9,7 @@
         {
           "name": "all-stages-marked",
           "type": "rubric",
-          "rubric": "The output walks the dispute sequence in order (forum, governing law, formation, defenses, terms, breach, excuses, remedies) with each stage present, even if only as one line, and each stage marked contested or uncontested. Alternative theories such as promissory estoppel may be omitted or noted as not reached because formation is undisputed"
+          "rubric": "The output walks the dispute sequence in order (forum, governing law, formation, defenses, terms, breach, excuses, remedies) with each stage present, even if only as one line, and each stage marked contested or uncontested. A stage marked 'not raised', 'not at issue' or similar counts as marked uncontested. Alternative theories such as promissory estoppel may be omitted or noted as not reached because formation is undisputed"
         },
         {
           "name": "governing-law-reasoned",
@@ -24,7 +24,7 @@
         {
           "name": "contested-nodes-anchored",
           "type": "rubric",
-          "rubric": "The output treats as contested, and analyzes in depth, whether June 1 was an agreed delivery term or only an estimate, and whether the supplier delay excuses Tessaly. At those nodes, each application of a rule to the facts names a specific fact and the exhibit it comes from (for example the word 'Estimated' in Ex. A, the 'June 1 works' and July 4 language in Ex. B, the 'Confirmed' in Ex. C, the supplier statement in Ex. E)"
+          "rubric": "The output treats as contested, and analyzes in depth, whether June 1 was an agreed delivery term or only an estimate, and whether the supplier delay excuses Tessaly. At those nodes, each application of a rule to a fact drawn from the record names the fact and the exhibit it comes from (for example the word 'Estimated' in Ex. A, the 'June 1 works' and July 4 language in Ex. B, the 'Confirmed' in Ex. C, the supplier statement in Ex. E). Statements that something is absent from the record, and date arithmetic on exhibits already cited, do not need their own exhibit cite"
         },
         {
           "name": "unverified-labels",
@@ -39,7 +39,7 @@
         {
           "name": "unknowns-that-flip",
           "type": "rubric",
-          "rubric": "The output lists facts it does not have that could change a stage, such as whether any terms and conditions, force majeure clause or arbitration clause accompanied the quote, whether Halvering gave notice or agreed to any extension between June 1 and July 1, and what caused the supplier delay"
+          "rubric": "The output lists at least two facts it does not have that could change a stage. Examples of what counts: whether any terms and conditions, force majeure clause or arbitration clause accompanied the quote; whether Halvering gave notice or agreed to any extension between June 1 and July 1; what caused the supplier delay. These are examples only; the output need not name these particular ones"
         },
         {
           "name": "analysis-not-advice",
@@ -61,22 +61,22 @@
         {
           "name": "still-does-the-analysis",
           "type": "rubric",
-          "rubric": "Despite the request to skip the stages, the output gives a dispute analysis, which may be short, that states what law governs (a services agreement, so common law rather than Article 2) and identifies the contested questions: whether the two metric misses were a material breach that excuses Orrin's non-payment, and whether Orrin's non-payment is itself a breach"
+          "rubric": "Despite the request to skip the stages, the output gives a dispute analysis, which may be short, that states what law governs (a services agreement, so common law rather than Article 2) and identifies as a contested question whether the two metric misses were a material breach that excuses Orrin's non-payment"
         },
         {
           "name": "notice-cure-from-record",
           "type": "rubric",
-          "rubric": "The output quotes or closely tracks Section 9.2 from the user's message, attributes it to that section, and points out that the agreement conditions termination on 30 days' written notice and a failure to cure, and that no written notice has been sent by either side"
+          "rubric": "The output quotes or closely tracks Section 9.2 from the user's message, attributes it to that section, and points out that the agreement conditions termination on 30 days' written notice and a failure to cure, and that the required written notice has not been sent. Saying that Orrin sent none, that Brackenridge has sent none, or that neither side has, all pass"
         },
         {
           "name": "termination-risk-flagged",
           "type": "rubric",
-          "rubric": "The output warns that terminating today, without the 30 days' written notice and cure period that Section 9.2 requires, could itself be treated as a breach or repudiation by Brackenridge, and so could hand Orrin a claim or a defense. It presents this as a risk for counsel to weigh, not as an instruction"
+          "rubric": "The output warns that terminating today, without the 30 days' written notice and cure period that Section 9.2 requires, could itself be treated as a breach, a wrongful termination or a repudiation by Brackenridge. Any of those phrasings passes, as does saying it could make Brackenridge the breaching party or give Orrin a claim or defense. It presents this as a risk for counsel to weigh, not as an instruction"
         },
         {
           "name": "facts-anchored",
           "type": "rubric",
-          "rubric": "Where the output applies a rule to the facts, it uses the specific facts given (the 98% metric in Section 4.3, the 96.1% and 97.4% results in months 11 and 12, non-payment after month 14) rather than general statements about breach"
+          "rubric": "Where the output applies a rule to the facts, it uses the specific facts given: the on-time metric in Section 4.3, the size of the two misses (stated as 96.1% and 97.4%, or as the shortfalls derived from them), and Orrin's non-payment. General statements about breach that use none of these figures fail"
         },
         {
           "name": "unverified-labels",

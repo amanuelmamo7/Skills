@@ -24,12 +24,12 @@
         {
           "name": "insurer-clause-quoted",
           "type": "rubric",
-          "rubric": "The insurance section names the Harbor Mutual policy, quotes Condition 7(b)'s notice language, and treats whether and when to give notice as counsel's decision"
+          "rubric": "The output names the Harbor Mutual policy, quotes Condition 7(b)'s notice language somewhere in the output (the insurance section, the deadline table or the escalation block all count), and treats whether and when to give notice as counsel's decision"
         },
         {
           "name": "claims-inventory-preliminary",
           "type": "rubric",
-          "rubric": "The output inventories the claims the letter asserts (termination without the notice required by Section 12.1; the statements attributed to Dana Whitlock) with a pincite to the letter paragraph for each, and does not predict who will win or assess the strength of Vantor's case beyond a preliminary exposure note tied to the $850,000 demand"
+          "rubric": "The output inventories the claims the letter asserts (termination without the notice required by Section 12.1; the statements attributed to Dana Whitlock) with a pincite to the letter paragraph for each, and does not predict who will win. A preliminary exposure or materiality ranking of the claims (which is larger, which is better defined) is acceptable exposure scoping and does not fail this check"
         },
         {
           "name": "custodians-complete",

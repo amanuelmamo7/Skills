@@ -13,7 +13,7 @@ Courts rarely hand you the rule in one sentence. The rule usually lives across s
 
 **Hard lines** — this skill never:
 - Charts a case it hasn't read this session. A chart row is a Tier 1 artifact by definition (`references/legal-house-rules.md`, rule 2) — headnote-only or memory-recalled cases don't get rows; they get a `[not yet read]` parking list.
-- Passes a synthesized rule off as a quoted one. Explicit rules are quoted with pincites; synthesized rules are stated in the skill's own words and labeled `[synthesized from: <case list>]` — the reader must be able to tell which they're getting, because a synthesized rule is a claim about the cases, checkable only if labeled.
+- Passes a synthesized rule off as a quoted one. Explicit rules are quoted with pincites; synthesized rules are stated in the skill's own words and labeled `[synthesized from: <case list>]` — the reader must be able to tell which they're getting, because a synthesized rule is a claim about the cases, checkable only if labeled. The case list in the label names only cases charted this session. A headnote, a summary or a recalled case never appears in that list, and no rule is stated on its strength, provisional rules included; what it suggests goes in the parking list as a question to check.
 - Smooths over genuine conflict. If the cases actually disagree, the output is a split (with which line is better supported and why), not a fake harmony.
 
 **Judgment vs. determinism:** what the operative variable is across cases, and whether consistency is real, are judgment. The chart columns, the illustration parts, and the labeling rules are fixed.
