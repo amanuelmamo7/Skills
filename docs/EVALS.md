@@ -70,6 +70,31 @@ bumping the version, and re-check the model slugs in the config when models are 
 
 Pass rate with skill vs. without (baseline), judge `openai/gpt-5.5`, target `anthropic/claude-sonnet-5.5`.
 
+### Current results
+
+One row per skill: its latest result where both scores were graded on the same rubrics. This is the table to read.
+
+| Skill | With | Without | Δ | As of | Source |
+|---|---|---|---|---|---|
+| litigation-hold-and-triage | 95.2% | 12.2% | +83.1 | 2026-12-17 | iter 13 |
+| tax-analysis | 84.1% | 23.8% | +60.3 | 2026-12-17 | with-skill iter 12, baseline iter 13 |
+| authority-synthesis | 100.0% | 42.4% | +57.6 | 2026-12-17 | iter 13 |
+| commercial-contract-review | 94.4% | 38.9% | +55.6 | 2026-12-16 | iter 9 |
+| regulatory-change-analysis | 90.5% | 42.9% | +47.6 | 2026-12-16 | with-skill iter 11, baseline iter 10 |
+| contract-dispute-analysis | 80.8% | 33.9% | +46.8 | 2026-12-17 | iter 13 |
+| legal-research-memo | 100.0% | 55.6% | +44.4 | 2026-12-16 | iter 10 |
+| analyst-house-style | 92.6% | 66.7% | +25.9 | 2026-11-07 | iter 3; order fix (PR #5) not yet rerun |
+| client-advice-letter | 100.0% | 75.0% | +25.0 | 2026-12-16 | iter 9 |
+
+A skill whose Δ falls to ~0 is a candidate to cut.
+
+### Run history
+
+Every run, oldest first, with what happened. Superseded rows stay here and are not the current result.
+
+<details>
+<summary>All runs (22 rows)</summary>
+
 | Date | Skill | With | Without | Δ | Notes |
 |---|---|---|---|---|---|
 | 2026-11-07 | analyst-house-style | 92.6% | 66.7% | +25.9 | iter 3; order fix (PR #5) not yet rerun |
@@ -95,7 +120,14 @@ Pass rate with skill vs. without (baseline), judge `openai/gpt-5.5`, target `ant
 | 2026-12-17 | litigation-hold-and-triage | 95.2% | 12.2% | +83.1 | iter 13; rerun with baseline on the PR #35 rubrics |
 | 2026-12-17 | tax-analysis | 84.1% | 23.8% | +60.3 | with-skill from iter 12, baseline from iter 13; both graded on the PR #35 rubrics. Iters 13 and 14 with-skill runs were incomplete (grader refused on account credits) and are not logged |
 
-Append a row per run. A skill whose Δ falls to ~0 is a candidate to cut. Δ is only stated when both scores were graded on the same rubric: when a rubric changes, the old baseline no longer compares, so write `n/a` until the skill is rerun with `--baseline`. A with-skill score that rises after a rubric change reflects both the skill and the rubric.
+</details>
+
+### After a run
+
+1. Append a row to **Run history**.
+2. If the run gives a like-for-like result, replace that skill's row in **Current results**. Otherwise leave it.
+
+Δ is only stated when both scores were graded on the same rubric: when a rubric changes, the old baseline no longer compares, so write `n/a` until the skill is rerun with `--baseline`. A with-skill score that rises after a rubric change reflects both the skill and the rubric.
 
 ## Rules
 
