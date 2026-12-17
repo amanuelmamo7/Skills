@@ -143,10 +143,11 @@ triage: STANDARD / LOW · ran on: Opus 5.5 · effort: not visible · delegated: 
 triage: ROUTINE / LOW · ran on: Fable 5.2 · effort: not visible · delegated: sonnet/medium (requested) · calls: 3 · skills: commercial-contract-review · not loaded: legal-writing-editor (its piece was handed back undone) · review: gate clean, 100/100 rows vs source · usage: 41%→43% weekly
 ```
 
-**Measurement:** in the Claude apps, read the usage bars (Settings → Usage) before
-and after a task; in Claude Code use the usage command's session figures. Keep
-readings in a private log outside any public repo. The metric is accepted tasks per
-1% of weekly allowance — not number of delegations.
+**Measurement:** if a usage snapshot file is readable (`~/UsageMonitor/usage-snapshot.json`
+by default), fill `usage:` by following `references/usage-snapshot.md`. Otherwise, in the
+Claude apps read the usage bars (Settings → Usage) before and after a task; in Claude Code
+use the usage command's session figures. Keep readings in a private log outside any public
+repo. The metric is accepted tasks per 1% of weekly allowance — not number of delegations.
 
 ## Failure modes
 
