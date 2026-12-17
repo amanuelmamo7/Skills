@@ -93,6 +93,7 @@ Pass rate with skill vs. without (baseline), judge `openai/gpt-5.5`, target `ant
 | 2026-12-17 | authority-synthesis | 100.0% | 42.4% | +57.6 | iter 13; rerun with baseline on the PR #35 rubrics; first like-for-like Δ since the rubric change |
 | 2026-12-17 | contract-dispute-analysis | 80.8% | 33.9% | +46.8 | iter 13; rerun with baseline on the PR #35 rubrics; baseline rose from 22.8% on the looser rubrics |
 | 2026-12-17 | litigation-hold-and-triage | 95.2% | 12.2% | +83.1 | iter 13; rerun with baseline on the PR #35 rubrics |
+| 2026-12-17 | tax-analysis | 84.1% | 23.8% | +60.3 | with-skill from iter 12, baseline from iter 13; both graded on the PR #35 rubrics. Iters 13 and 14 with-skill runs were incomplete (grader refused on account credits) and are not logged |
 
 Append a row per run. A skill whose Δ falls to ~0 is a candidate to cut. Δ is only stated when both scores were graded on the same rubric: when a rubric changes, the old baseline no longer compares, so write `n/a` until the skill is rerun with `--baseline`. A with-skill score that rises after a rubric change reflects both the skill and the rubric.
 
