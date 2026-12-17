@@ -89,6 +89,7 @@ Pass rate with skill vs. without (baseline), judge `openai/gpt-5.5`, target `ant
 | 2026-12-16 | litigation-hold-and-triage | 85.7% | 19.6% | +66.1 | iter 11; after PR #35; baseline from iter 10; flat within run-to-run noise |
 | 2026-12-16 | regulatory-change-analysis | 90.5% | 42.9% | +47.6 | iter 11; after PR #35; baseline from iter 10; flat within run-to-run noise |
 | 2026-12-16 | tax-analysis | 80.0% | 19.8% | +60.2 | iter 11; after PR #35; baseline from iter 10; missing-data case gave a firm answer without the Code |
+| 2026-12-16 | tax-analysis | 84.1% | 19.8% | +64.3 | iter 12; after PR #37 (source ladder for Code text); baseline from iter 10; missing-data case 5/5 |
 
 Append a row per run. A skill whose Δ falls to ~0 is a candidate to cut.
 
