@@ -194,7 +194,7 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [`frontend-developer`](skills/frontend-developer/SKILL.md) | Frontend engineering persona and capability catalog |
 | [`nextjs-app-router-patterns`](skills/nextjs-app-router-patterns/SKILL.md) | Next.js App Router patterns and playbook |
 | [`nextjs-best-practices`](skills/nextjs-best-practices/SKILL.md) | Next.js App Router principles and best practices |
-| [`react-best-practices`](skills/react-best-practices/SKILL.md) | Vercel Engineering's React performance guide (47 rules) |
+| [`react-best-practices`](skills/react-best-practices/SKILL.md) | React and Next.js performance guide adapted from Vercel's published guidance (45 rules) |
 | [`seo-audit`](skills/seo-audit/SKILL.md) | Diagnostic-only SEO audit framework |
 | [`shadcn`](skills/shadcn/SKILL.md) | shadcn/ui component workflows via the official CLI — ⚠ see manifest |
 | [`tailwind-patterns`](skills/tailwind-patterns/SKILL.md) | Tailwind CSS v4 patterns and reference |
@@ -242,7 +242,7 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [obra/superpowers](https://github.com/obra/superpowers) @ `522986d` | 4 skills: verification-before-completion, systematic-debugging, test-driven-development (dev-operations), writing-skills (agent-infrastructure, locally modified) (intake 2026-12-12, MIT) |
 | [ngmeyer/skills](https://github.com/ngmeyer/skills) @ `a6a070d` | 2 general skills: adversarial-review (locally modified), council-review (intake 2026-12-12, MIT; skillforge rejected, see manifest.json) |
 
-**Last upstream sync: 2026-11-19.** 31 Agentic Awesome Skills entries were diff-reviewed and re-pinned to `444f05e`; one (`react-best-practices`) is held at its earlier pin, with the reason and trigger in [DEFERRED.md](DEFERRED.md). Three others held at that sync (`gemini-deep-research`, `audio-transcriber`, `mcp-builder`) were retired on 2026-12-09; reasons and restore steps are under `retired` in [manifest.json](manifest.json). The commits in the table above are the original intake commits; the current pin for every third-party skill is in [manifest.json](manifest.json). One adopted update changed a skill's character rather than its details: upstream rewrote `frontend-design`, dropping its opinionated anti-template stance. It is adopted on trial, and the revert steps and trigger are in [DEFERRED.md](DEFERRED.md).
+**Last upstream sync: 2026-11-19.** 31 Agentic Awesome Skills entries were diff-reviewed and re-pinned to `444f05e`; one (`react-best-practices`) was held at its earlier pin and adopted on 2026-12-17 after a full read of the rewritten guide (now pinned to `d09d0c6`). Three others held at that sync (`gemini-deep-research`, `audio-transcriber`, `mcp-builder`) were retired on 2026-12-09; reasons and restore steps are under `retired` in [manifest.json](manifest.json). The commits in the table above are the original intake commits; the current pin for every third-party skill is in [manifest.json](manifest.json). One adopted update changed a skill's character rather than its details: upstream rewrote `frontend-design`, dropping its opinionated anti-template stance. It is adopted on trial, and the revert steps and trigger are in [DEFERRED.md](DEFERRED.md).
 
 Originals were copied, never moved. Scripts keep machine-specific paths as working references.
 

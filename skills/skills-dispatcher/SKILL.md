@@ -144,7 +144,7 @@ Legend: ⚠ = risk caveat: read that skill's line in `references/caveats.md` bef
 - `frontend-developer` — Frontend engineering persona and capability catalog
 - `nextjs-app-router-patterns` — Next.js App Router patterns and playbook
 - `nextjs-best-practices` — Next.js App Router principles and best practices
-- `react-best-practices` — Vercel Engineering's React performance guide (47 rules)
+- `react-best-practices` — React and Next.js performance guide adapted from Vercel's published guidance (45 rules)
 - `seo-audit` — Diagnostic-only SEO audit framework
 - `shadcn` ⚠ — shadcn/ui component workflows via the official CLI
 - `tailwind-patterns` — Tailwind CSS v4 patterns and reference

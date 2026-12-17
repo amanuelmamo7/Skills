@@ -404,7 +404,7 @@
       "buckets": [
         "web-application"
       ],
-      "description": "Vercel Engineering's React performance guide (47 rules)",
+      "description": "React and Next.js performance guide adapted from Vercel's published guidance (45 rules)",
       "review_date": "2026-07-15",
       "risk": "third-party, markdown-only advisory"
     },
