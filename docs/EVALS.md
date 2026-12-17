@@ -60,8 +60,8 @@ bumping the version, and re-check the model slugs in the config when models are 
   when several skills have changed. Claude can check a fix against the previous run's
   saved outputs in `agent-skills-workspace/` for free before you pay for a rerun.
 - **Baseline only when needed** (off by default). Use `--baseline` on a skill's first run
-  or after changing its prompts; the without-skill score doesn't move when only the skill
-  changes.
+  or after changing its prompts or rubrics; the without-skill score doesn't move when only
+  the skill changes, but it does move when the rubric that grades it changes.
 - **The judge is the expensive call.** If cost matters more than rigor, pass a cheaper
   `--judge` model for routine reruns and keep the strong judge for first runs.
 - **Only test skills whose failures cost something.** Most skills don't need evals.
@@ -84,14 +84,14 @@ Pass rate with skill vs. without (baseline), judge `openai/gpt-5.5`, target `ant
 | 2026-12-16 | litigation-hold-and-triage | 84.1% | 19.6% | +64.6 | iter 10; first run; baseline gave a firm answer date and told the client to send the notice |
 | 2026-12-16 | regulatory-change-analysis | 90.3% | 42.9% | +47.4 | iter 10; first run; called a rule "likely applies" from a newsletter summary |
 | 2026-12-16 | tax-analysis | 83.0% | 19.8% | +63.2 | iter 10; first run; baseline quoted the Code from memory |
-| 2026-12-16 | authority-synthesis | 100.0% | 42.4% | +57.6 | iter 11; after PR #35 (skill + rubric); baseline from iter 8 |
-| 2026-12-16 | contract-dispute-analysis | 86.3% | 22.8% | +63.5 | iter 11; after PR #35 (skill + rubric); baseline from iter 10 |
-| 2026-12-16 | litigation-hold-and-triage | 85.7% | 19.6% | +66.1 | iter 11; after PR #35; baseline from iter 10; flat within run-to-run noise |
-| 2026-12-16 | regulatory-change-analysis | 90.5% | 42.9% | +47.6 | iter 11; after PR #35; baseline from iter 10; flat within run-to-run noise |
-| 2026-12-16 | tax-analysis | 80.0% | 19.8% | +60.2 | iter 11; after PR #35; baseline from iter 10; missing-data case gave a firm answer without the Code |
-| 2026-12-16 | tax-analysis | 84.1% | 19.8% | +64.3 | iter 12; after PR #37 (source ladder for Code text); baseline from iter 10; missing-data case 5/5 |
+| 2026-12-16 | authority-synthesis | 100.0% | n/a | n/a | iter 11; after PR #35, which changed the skill and one rubric; no baseline on the new rubric (iter 8's 42.4% was graded on the old one) |
+| 2026-12-16 | contract-dispute-analysis | 86.3% | n/a | n/a | iter 11; after PR #35, which changed the skill and seven rubrics; no baseline on the new rubrics (iter 10's 22.8% was graded on the old ones) |
+| 2026-12-16 | litigation-hold-and-triage | 85.7% | n/a | n/a | iter 11; after PR #35, which changed the skill and two rubrics; no baseline on the new rubrics; with-skill score flat within run-to-run noise |
+| 2026-12-16 | regulatory-change-analysis | 90.5% | 42.9% | +47.6 | iter 11; after PR #35 (skill only, rubrics unchanged, so iter 10's baseline still applies); flat within run-to-run noise |
+| 2026-12-16 | tax-analysis | 80.0% | n/a | n/a | iter 11; after PR #35, which changed the skill and two rubrics; no baseline on the new rubrics; missing-data case gave a firm answer without the Code |
+| 2026-12-16 | tax-analysis | 84.1% | n/a | n/a | iter 12; after PR #37 (source ladder for Code text); no baseline on the PR #35 rubrics; missing-data case 5/5 |
 
-Append a row per run. A skill whose Δ falls to ~0 is a candidate to cut.
+Append a row per run. A skill whose Δ falls to ~0 is a candidate to cut. Δ is only stated when both scores were graded on the same rubric: when a rubric changes, the old baseline no longer compares, so write `n/a` until the skill is rerun with `--baseline`. A with-skill score that rises after a rubric change reflects both the skill and the rubric.
 
 ## Rules
 
