@@ -70,12 +70,12 @@
     {
       "skill": "react-best-practices",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills",
-      "source_path": "plugins/agentic-bundle-aas-web-app-builder/skills/react-best-practices",
-      "pinned_commit": "bdacd76ed9e388733b5f91a5c75a4e8183a7c0b5",
+      "source_path": "skills/react-best-practices",
+      "pinned_commit": "d09d0c647a932c5200b3dc71d1b94e0c33f08b51",
       "reviewed_by": "Amanuel (assisted by Claude diff-review vs prior pin)",
-      "review_date": "2026-10-05",
+      "review_date": "2026-12-17",
       "license": "MIT",
-      "risk_notes": "Markdown only (SKILL.md + 47 rule files), advisory. Upstream author: Vercel Engineering. One benign 'npx svgo' example. Update 2026-10-05: frontmatter moved under metadata.aas-* / risk tag only; body unchanged. Drift 2026-11-19: upstream changed; update DEFERRED (see DEFERRED.md), local copy remains at the pinned commit.",
+      "risk_notes": "Markdown only (SKILL.md + 47 rule files), advisory. Upstream author: Vercel Engineering. One benign 'npx svgo' example. Update 2026-10-05: frontmatter moved under metadata.aas-* / risk tag only; body unchanged. Update 2026-12-17: adopted the upstream catalog adaptation (full read of the diff; scan clean). Rewritten as an adaptation of Vercel guidance with safety caveats: auth and authorization notes, removal of the cookie-based isLoggedIn cache, the dangerouslySetInnerHTML theme script and session-cookie logging; speed multipliers replaced with 'workload-dependent'. Still markdown only, no scripts; no new link hosts; the svgo example now says to use a reviewed project-local version. Source path moved upstream to the canonical skills/ path.",
       "buckets": [
         "web-application"
       ]
