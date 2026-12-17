@@ -76,9 +76,9 @@ One row per skill: its latest result where both scores were graded on the same r
 
 | Skill | With | Without | Δ | As of | Source |
 |---|---|---|---|---|---|
-| authority-synthesis | 100.0% | 42.4% | +57.6 | 2026-12-17 | iter 13 |
 | litigation-hold-and-triage | 95.2% | 12.2% | +83.1 | 2026-12-17 | iter 13 |
 | tax-analysis | 84.1% | 23.8% | +60.3 | 2026-12-17 | with-skill iter 12, baseline iter 13 |
+| authority-synthesis | 100.0% | 42.4% | +57.6 | 2026-12-17 | iter 13 |
 | commercial-contract-review | 94.4% | 38.9% | +55.6 | 2026-12-16 | iter 9 |
 | regulatory-change-analysis | 90.5% | 42.9% | +47.6 | 2026-12-16 | with-skill iter 11, baseline iter 10 |
 | contract-dispute-analysis | 80.8% | 33.9% | +46.8 | 2026-12-17 | iter 13 |
