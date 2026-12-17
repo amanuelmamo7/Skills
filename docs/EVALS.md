@@ -122,6 +122,16 @@ Every run, oldest first, with what happened. Superseded rows stay here and are n
 
 </details>
 
+### Chain tests
+
+Manual runs of one fictional matter through several skills in one conversation, graded on
+the seams between them. The design, prompts and grading sheet are in
+[`chain-test-legal.md`](chain-test-legal.md). A chain passes only if every seam check passes.
+
+| Date | Chain | Model | Route | Step | Seam | Result | Notes |
+|---|---|---|---|---|---|---|---|
+| 2026-12-17 | authority-synthesis → legal-research-memo → legal-writing-editor → client-advice-letter | Opus 5.5 (Claude app) | 4/4 | 9/9 | 10/10 | Pass | S7 and S10 borderline, ruled pass by the owner; three findings deferred |
+
 ### After a run
 
 1. Append a row to **Run history**.
