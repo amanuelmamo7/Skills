@@ -49,6 +49,11 @@ stop-and-ask, whatever the triage says. Skipping delegation and skipping triage 
 plain conversational exchanges needing neither real reasoning nor real execution
 bypass triage. No task is exempt merely because the answer is short or has few steps.
 
+**Usage reading, before.** Right after the triage line and before the first work call,
+read the usage snapshot (see "Usage readings" below). Read it again right before the
+signature. Both reads are part of every triaged task and neither counts toward the
+in-session ceiling.
+
 ## Phase 1 — Assessment (structurally bounded)
 
 One word or one line each — if you are writing paragraphs, you have left assessment:
@@ -127,7 +132,7 @@ finished.
 Close EVERY triaged task, kept or delegated, with one line of observables only:
 
 ```
-triage: <BAND> / <RISK> · ran on: <model> · effort: <requested level | not visible> · delegated: <no | model/effort> · calls: <in-session tool calls> · skills: <loaded, in order | none> · not loaded: <named skill (reason) | none> · review: <what was checked> · usage: <before→after reading | n/a>
+triage: <BAND> / <RISK> · ran on: <model> · effort: <requested level | not visible> · delegated: <no | model/effort> · calls: <in-session tool calls> · skills: <loaded, in order | none> · not loaded: <named skill (reason) | none> · review: <what was checked> · usage: <5h a%→b% · 7d a%→b% · 7d fable a%→b% (as of HH:MM) | n/a (snapshot unreadable: reason)>
 ```
 
 `skills` lists what was actually loaded, by you or by a delegate. `not loaded` lists
@@ -139,15 +144,32 @@ Never state a model, effort or usage figure the runtime cannot show. Delegates
 cannot see their own effort — report it as "requested". Examples:
 
 ```
-triage: STANDARD / LOW · ran on: Opus 5.5 · effort: not visible · delegated: no · calls: 6 · skills: systematic-debugging, verification-before-completion · not loaded: none · review: tests pass · usage: n/a
-triage: ROUTINE / LOW · ran on: Fable 5.2 · effort: not visible · delegated: sonnet/medium (requested) · calls: 3 · skills: commercial-contract-review · not loaded: legal-writing-editor (its piece was handed back undone) · review: gate clean, 100/100 rows vs source · usage: 41%→43% weekly
+triage: STANDARD / LOW · ran on: Opus 5.5 · effort: not visible · delegated: no · calls: 6 · skills: systematic-debugging, verification-before-completion · not loaded: none · review: tests pass · usage: n/a (snapshot unreadable: no shell on the user's Mac in this session)
+triage: ROUTINE / LOW · ran on: Fable 5.2 · effort: not visible · delegated: sonnet/medium (requested) · calls: 3 · skills: commercial-contract-review · not loaded: legal-writing-editor (its piece was handed back undone) · review: gate clean, 100/100 rows vs source · usage: 5h 11%→14% · 7d 41%→43% · 7d fable 30%→31% (as of 17:32)
 ```
 
-**Measurement:** if a usage snapshot file is readable (`~/UsageMonitor/usage-snapshot.json`
-by default), fill `usage:` by following `references/usage-snapshot.md`. Otherwise, in the
-Claude apps read the usage bars (Settings → Usage) before and after a task; in Claude Code
-use the usage command's session figures. Keep readings in a private log outside any public
-repo. The metric is accepted tasks per 1% of weekly allowance — not number of delegations.
+**Usage readings (both reads are required, every triaged task).** The snapshot is a small
+JSON file on the user's Mac, `~/UsageMonitor/usage-snapshot.json` by default. Try these in
+order and stop at the first that returns the file:
+
+1. A shell or file-read tool that runs on the Mac itself (Desktop Commander, a local terminal): `cat ~/UsageMonitor/usage-snapshot.json`
+2. The device shell's folder mount: `cat ~/mnt/UsageMonitor/usage-snapshot.json`
+3. If the folder is not connected, request access to `~/UsageMonitor` once, then retry step 2.
+
+Report all three figures when present: `quotas.five_hour.pct`, `quotas.seven_day.pct` and
+`quotas.seven_day_fable.pct`. On a Fable parent the Fable figure is the one that matters
+most. Format, staleness and the file's shape are in `references/usage-snapshot.md`.
+
+`n/a` is allowed only as `n/a (snapshot unreadable: <reason>)`, where the reason comes
+from a read that was actually attempted in this task (no tool reaches the Mac, the Mac is
+offline, file missing, bad JSON). A read that was skipped is not unreadable: do it now.
+If the before-reading was missed, take the after-reading anyway and report it as
+`<after> (no before-reading)`. Never estimate a figure or fill one from memory.
+
+With no snapshot at all, the user can read the usage bars (Settings → Usage) before and
+after a task; in Claude Code use the usage command's session figures. Keep readings in a
+private log outside any public repo. The metric is accepted tasks per 1% of weekly
+allowance — not number of delegations.
 
 ## Failure modes
 
@@ -157,7 +179,8 @@ repo. The metric is accepted tasks per 1% of weekly allowance — not number of 
 | Fable parent past the in-session ceiling, or any parent doing LARGE execution 3+ turns | red flag: stop and re-triage NOW |
 | About to skip a named skill "to stay inside the call budget" | skill loads are outside the ceiling: load it, or hand its piece off |
 | The cap was spent before the primary skill loaded | the primary loads before the first work call; stop, load it, then hand off or ask |
-| Signature reports an unobservable figure | strike it; write "not visible" or "n/a" |
+| Signature reports an unobservable figure | strike it; write "not visible", or for usage `n/a (snapshot unreadable: <reason>)` |
+| About to write `usage: n/a` without having tried to read the snapshot | a skipped read is not a result: run the read order under "Usage readings" now |
 
 Handoff failures (wrong output after two rounds, a stalled or cut-off delegate, a model mismatch) are in `references/handoff.md`.
 
