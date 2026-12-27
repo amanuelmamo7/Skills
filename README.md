@@ -111,7 +111,7 @@ Buckets are metadata, not folders — a skill can live in more than one.
 | [`solo-founder-build-plan`](skills/solo-founder-build-plan/SKILL.md) | Contract-files discipline, build vs review phases, when to buy expert review |
 | [`workflow-automation`](skills/workflow-automation/SKILL.md) | Workflow-engine patterns: n8n, Temporal, Inngest |
 | [`verification-before-completion`](skills/verification-before-completion/SKILL.md) | No claim that work is done, fixed or passing without running the check first and reading its output |
-| [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | Find the root cause before proposing any fix; question the design after three failed fixes — ⚠ see manifest |
+| [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | Find the root cause before proposing any fix; question the design after two failed fixes — ⚠ see manifest |
 | [`test-driven-development`](skills/test-driven-development/SKILL.md) | Write a failing test first, watch it fail, then write the minimum code to pass |
 
 ### personal-assistant (from Bari + Cowork, plus reviewed third-party)

@@ -219,6 +219,12 @@ When writing or changing any test, read [writing-good-tests.md](writing-good-tes
 - Keep test-only code in test utilities, out of production classes
 - Understand a dependency's side effects before mocking it
 
+**Two-edit test for "tests real behavior":** once the test is green, make each edit, run the test, then undo the edit.
+1. Break the result the code produces. The test must fail.
+2. Change only the internals and keep the result the same. The test must still pass.
+
+Expected values come from the requirement, never from the code under test.
+
 ## Common Rationalizations
 
 | Excuse | Reality |
@@ -328,3 +334,9 @@ Otherwise → not TDD
 ```
 
 No exceptions without your human partner's permission.
+
+## Local modifications
+
+This copy differs from obra/superpowers at commit `522986d`:
+
+- 2026-12-26: Good Tests has a two-edit test for "tests real behavior", and says expected values come from the requirement.

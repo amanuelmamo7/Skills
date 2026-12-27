@@ -43,6 +43,13 @@ The manifest exists so a fresh session (or a health check) can verify reality ag
 - Naming: labels `com.<agent>.<job>`, scripts `<job>.sh` in the agent's workspace, logs `/tmp/<agent>-<job>.log`.
 - Confirm the host timezone (`date`) before choosing schedule hours.
 
+## Re-runs, failures and limits
+
+- **Ask what happens if the job runs twice.** A wake, a reload or a manual dry-run can fire it again. Each step starts from the state that exists (check for the output before producing it), and lock files, temp files and partial outputs carry a date or process id so a later run can recognise them as stale.
+- **Log which kind of failure it was:** *could not start* (missing token, `jq` or folder permission), *ran and failed* (the job ran and its output is wrong or absent), or *temporary* (timeout, network, gateway restarting).
+- **Retry a temporary failure at most twice,** then alert the user with the log path and stop. The other two kinds go to the user without a retry; running the same thing again does not fix them.
+- **A job that starts an agent sets hard limits** on turns, tool calls and wall-clock time, in the script or the agent's config rather than in the prompt.
+
 ## Install / change procedure
 
 1. Back up current state first: `crontab -l > /tmp/crontab-backup-<stamp>.txt` and copy any plist you're replacing.

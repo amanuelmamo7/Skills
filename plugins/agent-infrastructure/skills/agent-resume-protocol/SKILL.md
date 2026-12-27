@@ -47,7 +47,12 @@ Trigger the protocol when the user message is one of: "continue", "continue wher
 
    If genuinely uncertain (multiple plausible resume points, no clear in-flight task), ask ONE short clarifying question instead of guessing. Do NOT produce a generic status digest — that is the classic failure mode: told "continue," the agent summarizes recent activity instead of resuming the in-flight task.
 
-4. **Proceed with the next step only** — not the whole task. Re-verify each subsequent step against disk state, not memory (the breadcrumb's expected output may or may not exist; check).
+4. **Check that the interrupted step is safe to run again.** Ask what happens if it runs twice: start from the state on disk, and compare leftovers with the time of the step's `[intent]` line. An output older than that line belongs to an earlier run; a newer one may be partial, so check that it is complete before using it. Then name how the earlier turn ended:
+   - *Could not start* (missing tool, credential or approval) → fix or report the cause; re-running alone will not help.
+   - *Ran and failed* (finished with a wrong or missing result) → report it; do not repeat it unchanged.
+   - *Temporary* (timeout, watchdog kill, network) → retry at most twice, counting the `[intent]` breadcrumbs for that step, then hand to a person.
+
+5. **Proceed with the next step only** — not the whole task. Re-verify each subsequent step against disk state, not memory (the breadcrumb's expected output may or may not exist; check).
 
 ## Part 4 — Avoid getting killed in the first place
 
@@ -60,10 +65,14 @@ Synchronous silent waits are the main watchdog hazard. Prefer:
 
 If you're about to wait silently, ask whether you can poll instead.
 
+The watchdog only catches silence. Any unattended run also needs hard limits on turns, tool calls and wall-clock time, set by whatever spawns it, so that a run that keeps printing cannot go on forever.
+
 ## Checklist
 
 - [ ] Breadcrumb written before every >30s operation, including expected output path
 - [ ] Resume signal detection covers both the phrase and evidence of a dead turn
 - [ ] Reconstruction stated to the user before any action
 - [ ] Uncertain inference → one clarifying question, never a status digest
+- [ ] Interrupted step checked for "what happens if it runs twice"; failure kind named; at most two retries before a person takes over
+- [ ] Unattended runs have hard limits on turns, tool calls and time
 - [ ] Resume executes the next step only, verifying against disk each step

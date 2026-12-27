@@ -38,3 +38,11 @@ These classes are conceptual fragments with missing imports/types/adapters/helpe
 Tool-name session approval authorizes too broadly: bind authorization to the concrete action, target, data and limits, reusing existing user authorization within scope. Read tools can expose secrets, and npm/python/node/git can execute arbitrary code; allowlisting their names or setting cwd/HOME does not sandbox them. Enforce filesystem/network/process boundaries outside model control, reject escaping/symlink paths, validate schemas and budget all tool/LLM calls and outputs. Approval UI and substring command checks alone provide no security boundary.
 
 File edits need original-content conflict checks and atomic safe replacement; checkpoints require validated session IDs, private atomic files and a real workspace snapshot/restore strategy. Git status/ref alone cannot restore uncommitted content. Bound file sizes/context, exclude credentials and mark external content as untrusted data. Browser TreeWalker text is not an accessibility tree or guaranteed visible text; networkidle and approximate coordinates do not establish action correctness. Use current observed UI targets and verify results. No agent, tool, browser or generated server ran during review.
+
+## Local modifications
+
+This copy differs from sickn33/agentic-awesome-skills at commit `444f05e`:
+
+- 2026-12-26: `references/detailed-guide.md` section 1.2 uses tier placeholders in place of dated model names.
+- 2026-12-26: `references/detailed-guide.md` section 3 binds approval to the concrete action instead of the tool name, and says that prompts and name allowlists are not a security boundary.
+- 2026-12-26: `references/detailed-guide.md` section 1.2 routes planning to the strongest tier.

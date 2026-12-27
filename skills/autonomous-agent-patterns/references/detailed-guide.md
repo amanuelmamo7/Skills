@@ -74,21 +74,21 @@ class AgentLoop:
 class MultiModelAgent:
     """
     Use different models for different purposes:
-    - Fast model for planning
-    - Powerful model for complex reasoning
+    - Fast model for quick, low-stakes decisions
+    - Strongest model for planning and complex reasoning
     - Specialized model for code generation
     """
 
     def __init__(self):
         self.models = {
-            "fast": "gpt-3.5-turbo",      # Quick decisions
-            "smart": "gpt-4-turbo",        # Complex reasoning
-            "code": "claude-3-sonnet",     # Code generation
+            "fast": "<fast-tier-model>",        # Quick decisions
+            "smart": "<strongest-tier-model>",  # Complex reasoning
+            "code": "<code-capable-model>",     # Code generation
         }
 
     def select_model(self, task_type: str) -> str:
         if task_type == "planning":
-            return self.models["fast"]
+            return self.models["smart"]
         elif task_type == "analysis":
             return self.models["smart"]
         elif task_type == "code":
@@ -266,12 +266,14 @@ class EditFileTool(Tool):
 
 ### 3.1 Permission Levels
 
+A tool name only selects how often to ask. It grants nothing: approval binds to the concrete action (tool, target, data, limits), and neither an approval prompt nor an allowlist of tool names is a security boundary. Enforce filesystem, network and process limits outside the model.
+
 ```python
 class PermissionLevel(Enum):
-    # Fully automatic - no user approval needed
+    # No prompt, but only for a target that passes the scope check
     AUTO = "auto"
 
-    # Ask once per session
+    # Ask once per concrete action (same tool, target and arguments)
     ASK_ONCE = "ask_once"
 
     # Ask every time
@@ -281,12 +283,12 @@ class PermissionLevel(Enum):
     NEVER = "never"
 
 PERMISSION_CONFIG = {
-    # Low risk - can auto-approve
+    # Lower risk - no prompt when in scope (reads can still expose secrets)
     "read_file": PermissionLevel.AUTO,
     "list_directory": PermissionLevel.AUTO,
     "search_code": PermissionLevel.AUTO,
 
-    # Medium risk - ask once
+    # Medium risk - ask once per concrete action
     "write_file": PermissionLevel.ASK_ONCE,
     "edit_file": PermissionLevel.ASK_ONCE,
 
@@ -312,7 +314,7 @@ class ApprovalManager:
     def request_approval(self, tool_name: str, args: dict) -> bool:
         level = self.config.get(tool_name, PermissionLevel.ASK_EACH)
 
-        if level == PermissionLevel.AUTO:
+        if level == PermissionLevel.AUTO and self._in_scope(tool_name, args):
             return True
 
         if level == PermissionLevel.NEVER:
@@ -320,8 +322,9 @@ class ApprovalManager:
             return False
 
         if level == PermissionLevel.ASK_ONCE:
-            if tool_name in self.session_approvals:
-                return self.session_approvals[tool_name]
+            action = self._action_key(tool_name, args)
+            if action in self.session_approvals:
+                return self.session_approvals[action]
 
         # Show approval dialog
         approved = self.ui.show_approval_dialog(
@@ -331,12 +334,19 @@ class ApprovalManager:
         )
 
         if level == PermissionLevel.ASK_ONCE:
-            self.session_approvals[tool_name] = approved
+            self.session_approvals[action] = approved
 
         return approved
 
+    def _action_key(self, tool_name: str, args: dict) -> str:
+        """Identify the concrete action, so approving one call never approves another"""
+        return json.dumps([tool_name, args], sort_keys=True)
+
+    def _in_scope(self, tool_name: str, args: dict) -> bool:
+        raise NotImplementedError("Check the concrete target against workspace and secret-path rules")
+
     def _assess_risk(self, tool_name: str, args: dict) -> str:
-        """Analyze specific call for risk level"""
+        """Label for the dialog only; a substring match is not a safety check"""
         if tool_name == "run_command":
             cmd = args.get("command", "")
             if any(danger in cmd for danger in ["rm -rf", "sudo", "chmod"]):
@@ -364,7 +374,7 @@ class SandboxedExecution:
         return os.path.commonpath([real_path, workspace_real]) == workspace_real
 
     def validate_command(self, command: str) -> bool:
-        """Check if command is allowed"""
+        """First filter only: an allowed command name can still run arbitrary code"""
         cmd_parts = shlex.split(command)
         if not cmd_parts:
             return False

@@ -10,6 +10,8 @@ enforcement. This skill converts "the protocol should be followed" into mechanic
 substantive edits fail until triage is recorded. Design stance, in order: fail-open
 (the gate must never be what breaks a session), auditable (every gate event is
 logged for the weekly quality review), removable (one command, no residue).
+Fail-open is a stopgap here, not an acceptable final design for a gate that
+enforces a security rule.
 
 ## Architecture — five thin layers
 

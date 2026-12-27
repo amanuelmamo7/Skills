@@ -140,7 +140,7 @@
       "reviewed_by": "Amanuel (assisted by Claude diff-review vs prior pin)",
       "review_date": "2026-11-19",
       "license": "MIT",
-      "risk_notes": "Markdown only. Code is illustrative, never instructed to run. Contains one risky pattern (hot-loading LLM-written MCP servers) presented as an example, not a directive. Self-labeled risk: critical — honest for the topic. Update 2026-10-05: Upstream 2026-09-05 restructure: body moved to references/detailed-guide.md, content preserved. Update 2026-11-19: Reference code hardened (shell=False, commonpath containment, request timeouts, no hot-loading generated MCP servers); labeled as conceptual fragments.",
+      "risk_notes": "Markdown only. Code is illustrative, never instructed to run. Contains one risky pattern (hot-loading LLM-written MCP servers) presented as an example, not a directive. Self-labeled risk: critical — honest for the topic. Update 2026-10-05: Upstream 2026-09-05 restructure: body moved to references/detailed-guide.md, content preserved. Update 2026-11-19: Reference code hardened (shell=False, commonpath containment, request timeouts, no hot-loading generated MCP servers); labeled as conceptual fragments. LOCALLY MODIFIED 2026-12-26: references/detailed-guide.md uses tier placeholders instead of dated model names and binds approval to the concrete action instead of the tool name; a Local modifications section was added to SKILL.md. Drift updates are manual merges. Also 2026-12-26: the guide routes planning to the strongest tier.",
       "buckets": [
         "agent-infrastructure"
       ]
@@ -166,7 +166,7 @@
       "reviewed_by": "Amanuel (assisted by Claude diff-review vs prior pin)",
       "review_date": "2026-11-19",
       "license": "MIT (upstream: davidondrej/skills)",
-      "risk_notes": "HIGH CONSEQUENCE. Teaches scheduling unattended recurring agent runs with pre-approved permissions (--allowedTools incl. Bash) — removes human oversight from executions. Self-declared risk: critical; includes loop-safety guardrails. Policy: only invoke on explicit user request, never proactively. Update 2026-11-19: Upstream now requires a direct user request to schedule, narrows the example --allowedTools from Read,Edit,Bash to Read, and removes the unbounded while/sleep loop example.",
+      "risk_notes": "HIGH CONSEQUENCE. Teaches scheduling unattended recurring agent runs with pre-approved permissions (--allowedTools incl. Bash) — removes human oversight from executions. Self-declared risk: critical; includes loop-safety guardrails. Policy: only invoke on explicit user request, never proactively. Update 2026-11-19: Upstream now requires a direct user request to schedule, narrows the example --allowedTools from Read,Edit,Bash to Read, and removes the unbounded while/sleep loop example. LOCALLY MODIFIED 2026-12-26: SKILL.md gained a \"Re-runs, failures and limits\" section (runs-twice test, failure kinds, at most two retries, hard limits), and a Local modifications section was added. Drift updates are manual merges. Also 2026-12-26: the host scheduler is preferred only if it outlives the session.",
       "buckets": [
         "agent-infrastructure"
       ]
@@ -244,7 +244,7 @@
       "reviewed_by": "Amanuel (assisted by Claude diff-review vs prior pin)",
       "review_date": "2026-11-19",
       "license": "MIT",
-      "risk_notes": "Markdown only, prompt-crafting method. IGNORE line 58's ghost 'DeepAPI POST /v1/research/deep' reference — no such endpoint ships or is explained. Limitations section properly requires approval for active steps. Update 2026-10-05: frontmatter moved under metadata.aas-* / risk tag only; body unchanged. Update 2026-11-19: Upstream removed the pointer to DeepAPI POST /v1/research/deep; drafting a prompt no longer implies executing it.",
+      "risk_notes": "Markdown only, prompt-crafting method. IGNORE line 58's ghost 'DeepAPI POST /v1/research/deep' reference — no such endpoint ships or is explained. Limitations section properly requires approval for active steps. Update 2026-10-05: frontmatter moved under metadata.aas-* / risk tag only; body unchanged. Update 2026-11-19: Upstream removed the pointer to DeepAPI POST /v1/research/deep; drafting a prompt no longer implies executing it. LOCALLY MODIFIED 2026-12-26: the template's self-critique step is one bounded search round, matching the body; a Local modifications note was added to SKILL.md. Drift updates are manual merges.",
       "buckets": [
         "general"
       ]
@@ -413,7 +413,7 @@
       "reviewed_by": "Amanuel (assisted by Claude diff-review vs prior pin)",
       "review_date": "2026-11-19",
       "license": "MIT (upstream: davidondrej/skills)",
-      "risk_notes": "Markdown only, skill-authoring guide. Ships its own third-party-skill security checklist (§11) — aligns with this repo's intake process. Update 2026-10-05: frontmatter moved under metadata.aas-* / risk tag only; body unchanged. Update 2026-11-19: Upstream catalog review pass (v20.0.0): caveats, factual corrections and frontmatter moved to top-level risk/source/date_added; no new files, commands or network destinations.",
+      "risk_notes": "Markdown only, skill-authoring guide. Ships its own third-party-skill security checklist (§11) — aligns with this repo's intake process. Update 2026-10-05: frontmatter moved under metadata.aas-* / risk tag only; body unchanged. Update 2026-11-19: Upstream catalog review pass (v20.0.0): caveats, factual corrections and frontmatter moved to top-level risk/source/date_added; no new files, commands or network destinations. LOCALLY MODIFIED 2026-12-26: SKILL.md section 6 and the ship checklist gained two rules (no optional steps; every must-do rule names its enforcer), and a Local modifications section was added. Drift updates are manual merges.",
       "buckets": [
         "agent-infrastructure"
       ]
@@ -569,7 +569,7 @@
       "reviewed_by": "Amanuel (assisted by Claude scan + full read)",
       "review_date": "2026-12-12",
       "license": "MIT",
-      "risk_notes": "One markdown file, identical to the pin. No scripts, URLs or tool grants. Scanner: no findings. MIT LICENSE copied from the repo root into the skill folder.",
+      "risk_notes": "LOCALLY MODIFIED 2026-12-26: SKILL.md gate step 4 gained two results (\"inconclusive\", \"could not check\") and a rule to confirm the check itself before reporting a failure, and a Local modifications section was added; all other files identical to the pin. One markdown file. No scripts, URLs or tool grants. Scanner: no findings. MIT LICENSE copied from the repo root into the skill folder. Drift updates are manual merges.",
       "buckets": [
         "dev-operations"
       ]
@@ -582,7 +582,7 @@
       "reviewed_by": "Amanuel (assisted by Claude scan + full read)",
       "review_date": "2026-12-12",
       "license": "MIT",
-      "risk_notes": "Identical to the pin. Markdown, one example TypeScript file (not executed) and find-polluter.sh, which runs `npm test` once per matching test file and only checks whether a path appears; no network. Example commands include macOS `security` and `codesign` as illustrations. Refers to test-driven-development and verification-before-completion with a `superpowers:` prefix; both are vendored here under the same names. Scanner: no findings. MIT LICENSE copied from the repo root into the skill folder.",
+      "risk_notes": "LOCALLY MODIFIED 2026-12-26: SKILL.md questions the architecture after two failed fixes instead of three and requires the shared premise written down with one observation that would disprove it, and a Local modifications section was added; all other files identical to the pin. Markdown, one example TypeScript file (not executed) and find-polluter.sh, which runs `npm test` once per matching test file and only checks whether a path appears; no network. Example commands include macOS `security` and `codesign` as illustrations. Refers to test-driven-development and verification-before-completion with a `superpowers:` prefix; both are vendored here under the same names. Scanner: no findings. MIT LICENSE copied from the repo root into the skill folder. Drift updates are manual merges.",
       "buckets": [
         "dev-operations"
       ]
@@ -595,7 +595,7 @@
       "reviewed_by": "Amanuel (assisted by Claude scan + full read)",
       "review_date": "2026-12-12",
       "license": "MIT",
-      "risk_notes": "Two markdown files, identical to the pin. No scripts, URLs or tool grants. Behavior to know: it tells the agent to delete any code written before its test and start over, with exceptions only by the user's permission, and its description triggers on any feature or bugfix. Runs only the project's own test command. Scanner: no findings. MIT LICENSE copied from the repo root into the skill folder.",
+      "risk_notes": "LOCALLY MODIFIED 2026-12-26: SKILL.md gained a two-edit test for \"tests real behavior\" and the rule that expected values come from the requirement, and a Local modifications section was added; all other files identical to the pin. Two markdown files. No scripts, URLs or tool grants. Behavior to know: it tells the agent to delete any code written before its test and start over, with exceptions only by the user's permission, and its description triggers on any feature or bugfix. Runs only the project's own test command. Scanner: no findings. MIT LICENSE copied from the repo root into the skill folder. Drift updates are manual merges.",
       "buckets": [
         "dev-operations"
       ]
@@ -608,7 +608,7 @@
       "reviewed_by": "Amanuel (assisted by Claude scan + full read)",
       "review_date": "2026-12-12",
       "license": "MIT",
-      "risk_notes": "LOCALLY MODIFIED: (1) references/anthropic-best-practices.md omitted, because it is a copy of Anthropic's documentation page and not covered by the MIT licence; the pointer now links to Anthropic's site; (2) dead link to ../using-superpowers removed; (3) a Local modifications section added to SKILL.md. All other files identical to the pin. render-graphs.js runs Graphviz `dot` via execFileSync (no shell) and writes SVG/DOT files into a diagrams/ folder inside the target skill. The skill's test method uses pressure scenarios that tell a subagent the scenario is real; use it on skills, not on people. Scanner: one false positive (regex.exec read as exec), accepted in docs/scan-baseline.json. Drift updates are manual merges. MIT LICENSE copied from the repo root into the skill folder.",
+      "risk_notes": "LOCALLY MODIFIED: (1) references/anthropic-best-practices.md omitted, because it is a copy of Anthropic's documentation page and not covered by the MIT licence; the pointer now links to Anthropic's site; (2) dead link to ../using-superpowers removed; (3) a Local modifications section added to SKILL.md; (4) 2026-12-26: SKILL.md gained a \"Steps and Enforcers\" section with a matching checklist line and table entry, and its optional steps were removed or reworded; references/bulletproofing.md now says to add a check first where one can exist. All other files identical to the pin. render-graphs.js runs Graphviz `dot` via execFileSync (no shell) and writes SVG/DOT files into a diagrams/ folder inside the target skill. The skill's test method uses pressure scenarios that tell a subagent the scenario is real; use it on skills, not on people. Scanner: one false positive (regex.exec read as exec), accepted in docs/scan-baseline.json. Drift updates are manual merges. MIT LICENSE copied from the repo root into the skill folder. Also 2026-12-26: the description rule is what + when + how it differs, and a documented incident counts as the failing test for a first draft; references/discovery.md and the checklist follow the same description rule.",
       "buckets": [
         "agent-infrastructure"
       ]
@@ -621,7 +621,7 @@
       "reviewed_by": "Amanuel (assisted by Claude scan + full read)",
       "review_date": "2026-12-12",
       "license": "MIT",
-      "risk_notes": "LOCALLY MODIFIED: the `allowed-tools` frontmatter line (Read, Write, Edit, Bash, Glob, Grep, Agent) was removed so the skill cannot pre-approve its own tools; a Local modifications section was added. All other files identical to the pin. Runs `gh pr view` and `gh pr diff`, so pull-request text (untrusted) enters the agent's context; offers to write a report file. It suggests running itself on PRs in GitHub Actions: do not wire that up without a gha-security-review pass. tests/eval.sh only greps SKILL.md. Scanner: no findings. Drift updates are manual merges. MIT LICENSE copied from the repo root into the skill folder.",
+      "risk_notes": "LOCALLY MODIFIED: the `allowed-tools` frontmatter line (Read, Write, Edit, Bash, Glob, Grep, Agent) was removed so the skill cannot pre-approve its own tools; a Local modifications section was added. All other files identical to the pin. Runs `gh pr view` and `gh pr diff`, so pull-request text (untrusted) enters the agent's context; offers to write a report file. It suggests running itself on PRs in GitHub Actions: do not wire that up without a gha-security-review pass. tests/eval.sh only greps SKILL.md. Scanner: no findings. Drift updates are manual merges. MIT LICENSE copied from the repo root into the skill folder. LOCALLY MODIFIED 2026-12-26: tests/eval.sh header labels it a wording check, not a behavioral eval; a Local modifications note was added to SKILL.md.",
       "buckets": [
         "general"
       ]
@@ -634,7 +634,7 @@
       "reviewed_by": "Amanuel (assisted by Claude scan + full read)",
       "review_date": "2026-12-12",
       "license": "MIT",
-      "risk_notes": "Identical to the pin. Markdown plus tests/eval.sh, which only greps SKILL.md. Runs `gh pr view` and `git log`, reads README/CLAUDE.md for context, and spawns 5 (quick) to 12 subagents per run, up to 27 in adaptive mode: mind the cost. Research figures and citations in the skill are the author's and were not verified at intake. Scanner: no findings. MIT LICENSE copied from the repo root into the skill folder.",
+      "risk_notes": "LOCALLY MODIFIED 2026-12-26: SKILL.md step 2 requires the agent count, models and rough cost to be stated and approved before spawning, and a Local modifications section was added; all other files identical to the pin. Markdown plus tests/eval.sh, which only greps SKILL.md. Runs `gh pr view` and `git log`, reads README/CLAUDE.md for context, and spawns 5 (quick) to 12 subagents per run, up to 27 in adaptive mode: mind the cost. Research figures and citations in the skill are the author's and were not verified at intake. Scanner: no findings. MIT LICENSE copied from the repo root into the skill folder. Drift updates are manual merges. Also 2026-12-26: quick-mode call counts corrected to 5 and 12; tests/eval.sh labeled a wording check and its removed-flag assertion dropped; tests/README.md flag list updated.",
       "buckets": [
         "general"
       ]

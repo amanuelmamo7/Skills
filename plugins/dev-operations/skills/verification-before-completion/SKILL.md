@@ -28,8 +28,14 @@ BEFORE claiming any status or expressing satisfaction:
 2. RUN: Execute the FULL command (fresh, complete)
 3. READ: Full output, check exit code, count failures
 4. VERIFY: Does output confirm the claim?
-   - If NO: State actual status with evidence
+   - If NO: Confirm the check itself first (stale output, cached
+     result, wrong target), then state actual status with evidence
    - If YES: State claim WITH evidence
+   - If INCONCLUSIVE (the check ran but does not settle it):
+     Report "inconclusive" and what would settle it
+   - If COULD NOT CHECK (the check could not be run):
+     Report "could not check" and why
+   The last two are results of their own, never a pass
 5. ONLY THEN: Make the claim
 
 Skip any step = lying, not verifying
@@ -118,3 +124,10 @@ Skip any step = lying, not verifying
 - Paraphrases and synonyms
 - Implications of success
 - ANY communication suggesting completion/correctness
+
+## Local modifications
+
+This copy differs from obra/superpowers at commit `522986d`:
+
+- 2026-12-26: Gate step 4 has two more results, "inconclusive" and "could not check", each reported as such and never as a pass.
+- 2026-12-26: Gate step 4 says to confirm the check itself before reporting a failure.

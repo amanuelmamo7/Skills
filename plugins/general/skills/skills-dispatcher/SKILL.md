@@ -77,7 +77,7 @@ Legend: ⚠ = risk caveat: read that skill's line in `references/caveats.md` bef
 - `solo-founder-build-plan` — Contract-files discipline, build vs review phases, when to buy expert review
 - `workflow-automation` — Workflow-engine patterns: n8n, Temporal, Inngest
 - `verification-before-completion` — No claim that work is done, fixed or passing without running the check first and reading its output
-- `systematic-debugging` ⚠ — Find the root cause before proposing any fix; question the design after three failed fixes
+- `systematic-debugging` ⚠ — Find the root cause before proposing any fix; question the design after two failed fixes
 - `test-driven-development` — Write a failing test first, watch it fail, then write the minimum code to pass
 
 ### personal-assistant

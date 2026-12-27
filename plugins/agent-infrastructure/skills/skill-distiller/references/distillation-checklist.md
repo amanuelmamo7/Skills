@@ -22,6 +22,8 @@ Run this before calling any skill done. Each item exists because its absence has
 
 - [ ] Required output elements have template slots, not prose requests (prose skips the unfun parts; templates can't)
 - [ ] Each step that matters names the artifact proving it ran (presence of instructions is not evidence of execution)
+- [ ] No step is optional: each is required, or required under a condition the agent can observe (an agent under time pressure reads "optional" as "skip")
+- [ ] Every must-do rule names the script, hook, schema or test that enforces it, or is marked "(unenforced)" (a rule nothing enforces is only a request)
 - [ ] Destructive writes go through the proposed-diff gate (reversible until the moment of commit)
 - [ ] Setup is state-checked before use (assuming setup is the most common first-run failure)
 - [ ] Repeated-run skills have an append-only run log read at start (without run memory, the skill repeats itself)
