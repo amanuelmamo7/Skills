@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Structural eval for adversarial-review.
+# Wording check for adversarial-review. Not a behavioral eval: it only searches SKILL.md.
 #
 # adversarial-review is a prompt-only skill. Behavioral evaluation requires
 # fixture artifacts + LLM-as-judge against a recorded baseline — deferred.

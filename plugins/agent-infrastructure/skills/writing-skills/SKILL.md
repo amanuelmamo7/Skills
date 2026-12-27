@@ -92,8 +92,9 @@ skills/
 
 ## Writing SKILL.md
 
-A skill's `description` says only when to use it: triggering conditions and
-symptoms, starting with "Use when...". It never summarizes the skill's
+A skill's `description` says what the skill does in one phrase, when to use it
+(triggering conditions and symptoms), and how it differs from related skills.
+It never summarizes the skill's
 workflow, because an agent that reads a workflow summary follows it instead
 of reading the skill.
 
@@ -167,6 +168,10 @@ NO SKILL WITHOUT A FAILING TEST FIRST
 ```
 
 This applies to NEW skills AND EDITS to existing skills.
+
+A documented real incident (what was asked, what the agent did, what it should
+have done) counts as the failing test for a first draft. Testing the drafted
+skill is still required before it ships.
 
 Write skill before testing? Delete it. Start over.
 Edit skill without testing? Same violation.
@@ -251,7 +256,7 @@ Before writing guidance, classify the baseline failure. The form that bulletproo
 
 | Baseline failure | Right form | Wrong form |
 |---|---|---|
-| Skips/violates a rule under pressure (knows better, does it anyway) | Prohibition + rationalization table + red flags (see references/bulletproofing.md) | Soft guidance ("prefer...", "consider...") |
+| Skips/violates a rule under pressure (knows better, does it anyway) | A check that catches the skip (see Steps and Enforcers); where no check can exist, prohibition + rationalization table + red flags (see references/bulletproofing.md) | Soft guidance ("prefer...", "consider...") |
 | Complies, but output has the wrong shape (bloated prompt, buried verdict, restated spec) | Positive recipe or contract: state what the output IS — its parts, in order | Prohibition list ("don't restate", "never narrate") |
 | Omits a required element from something they already produce | Structural: REQUIRED field or slot in the template they fill in | Prose reminders near the template |
 | Behavior should depend on a condition | Conditional keyed to an observable predicate ("if the brief exists, reference it") | Unconditional rule + exemption clauses |
@@ -261,6 +266,14 @@ Before writing guidance, classify the baseline failure. The form that bulletproo
 **Rules for whichever form you pick:**
 - **No nuance clauses.** "Don't X unless it matters" reopens the negotiation — appending a single nuance clause to a winning recipe degraded it from consistent to noisy in the same wording tests. Express a real exception as its own conditional on an observable predicate.
 - **Exemption clauses don't scope.** "This limit doesn't apply to code blocks" still suppresses code blocks. If part of the output must be exempt, restructure so the rule can't reach it.
+
+## Steps and Enforcers
+
+- **No optional steps in a procedure.** A step is required or it is deleted. A step that applies only sometimes is required under a condition the agent can observe.
+- **Every must-do rule names what enforces it:** a script, hook, schema or test. If nothing does, write "(unenforced)" beside the rule so nobody mistakes it for a guarantee.
+- **When a rule is skipped, add a check, not stronger wording.**
+
+These three are unenforced here; the checklist below is the only reminder.
 
 ## Bulletproofing Against Rationalization
 
@@ -299,7 +312,7 @@ Full pressure-scenario runs are the final gate, but they are slow and expensive 
 1. **One fresh-context sample per call** — a raw API call, or a single-shot subagent if you don't have API access. System prompt = the realistic context the guidance will live in (the full skill or prompt template, not the guidance in isolation); user message = a task that tempts the failure.
 2. **Always include a no-guidance control.** If the control doesn't exhibit the failure, there is nothing to fix — stop, don't author the guidance.
 3. **5+ reps per variant.** Single samples lie.
-4. **Manually read every flagged match.** Score programmatically if you like, but template echoes and quoted counter-examples masquerade as hits; automated counts alone overstate both failure and success.
+4. **Manually read every flagged match.** A programmatic score does not replace the read: template echoes and quoted counter-examples masquerade as hits; automated counts alone overstate both failure and success.
 5. **Variance is a metric.** When guidance lands, reps converge on the same shape. Five different interpretations across five reps means the wording isn't binding — tighten the form before adding words.
 
 Micro-tests verify wording; they do not replace pressure scenarios for discipline skills.
@@ -356,7 +369,7 @@ Deploying untested skills = deploying untested code. It's a violation of quality
 **GREEN Phase - Write Minimal Skill:**
 - [ ] `name` uses only lowercase letters, digits, and hyphens (no leading, trailing, or doubled hyphens), matches the directory name, and is at most 64 chars
 - [ ] YAML frontmatter with required `name` and `description` fields (`description` max 1024 chars; see [spec](https://agentskills.io/specification))
-- [ ] Description starts with "Use when..." and includes specific triggers/symptoms
+- [ ] Description says what, when ("Use when..." with specific triggers/symptoms) and how it differs
 - [ ] Description written in third person
 - [ ] Keywords throughout for search (errors, symptoms, tools)
 - [ ] Clear overview with core principle
@@ -380,10 +393,10 @@ Deploying untested skills = deploying untested code. It's a violation of quality
 - [ ] Common mistakes section
 - [ ] No narrative storytelling
 - [ ] Supporting files only for tools or heavy reference
+- [ ] No optional steps; every must-do rule names its enforcer or is marked "(unenforced)"
 
 **Deployment:**
 - [ ] Commit skill to git and push to your fork (if configured)
-- [ ] Consider contributing back via PR (if broadly useful)
 
 ## Discovery Workflow
 
@@ -405,3 +418,8 @@ This copy differs from obra/superpowers at commit `522986d`:
 - `references/anthropic-best-practices.md` is not included. It is a copy of Anthropic's documentation page, which is not covered by this skill's MIT licence; the pointer to it now links to Anthropic's site.
 - The link to `../using-superpowers/references/gemini-tools.md` was removed, because that skill is not vendored here.
 - Skills named with the `superpowers:` prefix are in this library under the same names without that prefix.
+- 2026-12-26: Added "Steps and Enforcers" (no optional steps, every must-do rule names its enforcer, a skipped rule gets a check), with a matching checklist line and table entry.
+- 2026-12-26: Removed the optional "contribute back via PR" checklist step, and reworded the optional scoring remark in the micro-test steps.
+- 2026-12-26: `references/bulletproofing.md` says to add a check first where one can exist; its wording techniques are for rules no check can reach.
+- 2026-12-26: The description rule is what + when + how it differs (was: only when to use), and a documented incident counts as the failing test for a first draft.
+- 2026-12-26: `references/discovery.md` and the checklist line follow the same description rule.

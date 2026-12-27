@@ -282,3 +282,4 @@ This is a prompt-only skill. The shipped `tests/eval.sh` asserts the structural 
 This copy differs from ngmeyer/skills at commit `a6a070d`:
 
 - The `allowed-tools` frontmatter line was removed. It pre-approved Read, Write, Edit, Bash and subagents while the skill is active; this library does not let a skill grant itself tools.
+- 2026-12-26: `tests/eval.sh` header labels it a wording check, not a behavioral eval.

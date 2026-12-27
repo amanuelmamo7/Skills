@@ -173,6 +173,12 @@ The single biggest output quality improvement: state a verify → fix → re-ver
 - Code skills: tests pass + zero type errors before completion
 - Data skills: schema validation before output
 
+### Require a step or delete it
+A procedure has no optional steps. If a step applies only sometimes, state the condition the agent can check, and make the step required when it holds.
+
+### Name the enforcer of every must-do rule
+Say which script, hook, schema or test enforces it. If nothing does, mark the rule "(unenforced)". When a rule gets skipped, add a check rather than stronger wording.
+
 ### State-check before action
 Don't assume setup is done. Instruct the agent to verify state, then branch:
 ```
@@ -308,6 +314,8 @@ Before publishing a skill:
 - [ ] Relative paths only
 - [ ] State-check before action where applicable
 - [ ] Validation loop documented
+- [ ] No optional steps in procedures
+- [ ] Every must-do rule names its enforcer or is marked "(unenforced)"
 - [ ] Output format documented if relevant
 - [ ] Tested with weak and strong models
 - [ ] Tested for both correct triggering and correct execution
@@ -332,3 +340,10 @@ Before publishing a skill:
 
 - Adapted from `davidondrej/skills`; verify local paths, tools, credentials, and agent features before acting.
 - For commands, remote access, scheduling, browser automation, or file-changing workflows, get explicit user approval and confirm the target environment first.
+
+## Local modifications
+
+This copy differs from sickn33/agentic-awesome-skills at commit `444f05e`:
+
+- 2026-12-26: Section 6 says a procedure step is required or deleted; ship checklist line added.
+- 2026-12-26: Section 6 says every must-do rule names its enforcer, and a skipped rule gets a check rather than stronger wording; ship checklist line added.

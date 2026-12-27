@@ -15,7 +15,7 @@ Read the line for a skill before invoking it, then its note in manifest.json.
 - `build-mcp-app` — third-party (Anthropic, official), markdown only; RUNS COMMANDS: guides npm installs and npx mcp-remote for testing
 - `build-mcpb` — third-party (Anthropic, official), markdown only; RUNS COMMANDS: guides npm/pip installs and npx @anthropic-ai/mcpb pack/sign
 - `skill-scanner` — third-party (Sentry), RUNS SCRIPTS: bundled Python scanner, locally modified to be stdlib-only, read-only, no network
-- `gha-security-review` — third-party (Sentry), markdown only; RUNS COMMANDS: read-only grep/ls over workflow files; declares Bash and Task
+- `gha-security-review` — third-party (Sentry), markdown only; RUNS COMMANDS: read-only grep/ls over workflow files; tool pre-approval line removed locally
 - `systematic-debugging` — third-party, RUNS SCRIPTS: bundles find-polluter.sh, which runs npm test once per test file
 - `writing-skills` — third-party, RUNS SCRIPTS: bundles render-graphs.js, which runs Graphviz dot and writes SVG files; locally modified
 - `adversarial-review` — third-party, RUNS COMMANDS: gh pr view/diff pulls pull-request text into the agent; locally modified

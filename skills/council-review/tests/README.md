@@ -10,7 +10,7 @@ longer matches the implementation.
 
 - All 5 advisor personas named in SKILL.md (Contrarian, First Principles, Expansionist, Outsider, Executor)
 - All 5 DMAD reasoning methods named (Inversion, Decomposition, Analogy, Naive questioning, Dependency graphing)
-- Both mode flags documented (`--quick`, `--adversarial`)
+- Mode flags documented (`--quick`, `--adaptive`, `--confidence`, `--measure-diversity`)
 - All 6 execution steps present (Step 0 through Step 5)
 - Anonymization invariant present (non-negotiable per CLAUDE.md)
 - Scope validation guard present

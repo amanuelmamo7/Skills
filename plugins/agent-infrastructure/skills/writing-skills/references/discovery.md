@@ -8,8 +8,8 @@ describe and size a skill so agents find it and read it.
 **Frontmatter (YAML):**
 - Two required fields: `name` and `description` (see [agentskills.io/specification](https://agentskills.io/specification) for all supported fields)
 - `name`: Max 64 characters; lowercase letters, digits, and hyphens only, matching the directory name, with no leading, trailing, or doubled hyphens (no uppercase, parentheses, or special chars)
-- `description`: Max 1,024 characters; third-person, describes ONLY when to use (NOT what it does)
-  - Start with "Use when..." to focus on triggering conditions
+- `description`: Max 1,024 characters; third-person, says what it does in one phrase, when to use it, and how it differs from related skills (never HOW it works)
+  - Include a "Use when..." clause for the triggering conditions
   - Include specific symptoms, situations, and contexts
   - **NEVER summarize the skill's process or workflow** (see Skill Discovery Optimization below for why)
   - Keep under 500 characters if possible
@@ -57,7 +57,7 @@ Concrete results
 
 **Purpose:** Your agent reads the description to decide which skills to load for a given task. Make it answer: "Should I read this skill right now?"
 
-**Format:** Start with "Use when..." to focus on triggering conditions
+**Format:** One phrase for what it does, then "Use when..." for the triggering conditions, then how it differs
 
 **CRITICAL: Description = When to Use, NOT What the Skill Does**
 

@@ -34,7 +34,7 @@ The council is for questions where **being wrong is expensive**.
 
 | Flag | Effect |
 |------|--------|
-| `--quick` | Lite mode: 3 advisors + chairman, no peer review (4 calls instead of 11) |
+| `--quick` | Lite mode: 3 advisors + devil's advocate + chairman, no peer review (5 calls instead of 12) |
 | `--adaptive` | KS-statistic adaptive stopping. Run multi-round debate; halt when response distributions converge below epsilon for two consecutive rounds. Up to 94.5% cost cut on convergent questions. |
 | `--confidence` | Confidence-modulated synthesis. Each advisor rates own confidence (1–10) and rates each peer's confidence. Chairman synthesis is confidence-weighted, not majority-vote. Surfaces low-confidence consensus as a yellow flag. |
 | `--measure-diversity` | After advisors respond, score reasoning-footprint overlap across the responses. Report when the council agreed despite different reasoning methods — that's a signal the consensus may be theatrical. |
@@ -109,6 +109,8 @@ WHAT'S AT STAKE:
 Don't add your own opinion. Don't steer toward an answer. If too vague, ask ONE clarifying question before proceeding.
 
 ### Step 2: Convene the Council (5 agents in parallel)
+
+**Before spawning anything, in every mode,** tell the user the total number of agents for the chosen flags (see Cost Budget), the model each group uses, and the rough cost, then wait for approval. Five at once is above the parallel limit of about three in this library's `model-delegation` skill, so its standing authorization to delegate does not cover a council.
 
 Launch all 5 advisors **simultaneously** using the Agent tool. Each advisor runs in parallel. Use a lightweight model (`haiku`) for advisors — they're doing focused analysis, not complex reasoning.
 
@@ -389,3 +391,11 @@ Optimized via `skillforge optimize`. Outcome-research brief: the V2 outcome-rese
 - **(V2) Jury-of-judges:** [LLM-as-Judge best practices 2026](https://futureagi.com/blog/llm-as-judge-best-practices-2026) (PoLL-style panels)
 - V2 optimize pass + outcome research: the V2 outcome-research brief
 - Skill by: **Neal Meyer**
+
+## Local modifications
+
+This copy differs from ngmeyer/skills at commit `a6a070d`:
+
+- 2026-12-26: Step 2 requires stating the agent count, models and rough cost, and getting approval, before any agent is spawned.
+- 2026-12-26: Quick-mode call counts in the flags table corrected to 5 and 12, matching Cost Budget.
+- 2026-12-26: `tests/eval.sh` is labeled a wording check and no longer asserts the removed `--adversarial` flag; `tests/README.md` lists the current flags.

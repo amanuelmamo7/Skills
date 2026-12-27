@@ -36,6 +36,8 @@ Writing the workflow first and bolting on caveats later produces happy-path skil
 - **Template over prose.** If the output has required elements, give it a template with a slot for each — a slot for the prior, a slot for the sources footer, a slot for the falsifier. Structure enforces what prose skips.
 - **State-check before action.** Verify setup exists before using it; branch to setup instructions if not.
 - **Evidence of execution, not presence of instructions.** "The instruction is in the skill" is not evidence it ran — the log line, the file on disk, the checkable artifact is. For each step that matters, name the artifact that proves it happened, and have the skill check it.
+- **No optional steps.** A step is required or deleted, because an agent under time pressure reads "optional" as "skip". If it applies only sometimes, name the observable condition that makes it required.
+- **Name the enforcer.** Every must-do rule says which script, hook, schema or test enforces it; a rule with none is marked "(unenforced)", so a reader knows it is only a request. When a rule is skipped, add a check, not stronger wording.
 - **Destructive writes go through a proposed-diff gate.** Write to `<file>.proposed`, show the diff, apply on approval. Reversible until the moment of commit.
 - **Run memory is append-only.** If the skill runs repeatedly and must not repeat itself, give it an append-only log it reads at start and appends to at end — never rewrites.
 - **Explain why, not just what.** Every constraint in the body should carry its reason in-line. Models follow understood rules better than bare imperatives, and future maintainers can tell load-bearing rules from incidental ones.

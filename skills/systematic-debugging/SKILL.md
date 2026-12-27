@@ -191,11 +191,16 @@ You MUST complete each phase before proceeding to the next.
 4. **If Fix Doesn't Work**
    - STOP
    - Count: How many fixes have you tried?
-   - If < 3: Return to Phase 1, re-analyze with new information
-   - **If ≥ 3: STOP and question the architecture (step 5 below)**
-   - DON'T attempt Fix #4 without architectural discussion
+   - If < 2: Return to Phase 1, re-analyze with new information
+   - **If ≥ 2: STOP and question the shared premise and the architecture (step 5 below)**
+   - DON'T attempt Fix #3 without architectural discussion
 
-5. **If 3+ Fixes Failed: Question Architecture**
+5. **If 2+ Fixes Failed: Question the Shared Premise and the Architecture**
+
+   **Write down the premise the failed fixes shared:**
+   - One sentence: what did every failed fix assume to be true?
+   - One observation that would differ if that premise were false
+   - Make that observation before proposing another fix
 
    **Pattern indicating architectural problem:**
    - Each fix reveals new shared state/coupling/problem in different place
@@ -209,7 +214,7 @@ You MUST complete each phase before proceeding to the next.
 
    **Discuss with your human partner before attempting more fixes**
 
-   This is NOT a failed hypothesis - this is a wrong architecture.
+   This is NOT a failed hypothesis - this is a wrong premise or a wrong architecture.
 
 ## Red Flags - STOP and Follow Process
 
@@ -228,7 +233,7 @@ If you catch yourself thinking:
 
 **ALL of these mean: STOP. Return to Phase 1.**
 
-**If 3+ fixes failed:** Question the architecture (see Phase 4, step 5)
+**If 2+ fixes failed:** Question the shared premise and the architecture (see Phase 4, step 5)
 
 ## your human partner's Signals You're Doing It Wrong
 
@@ -252,7 +257,7 @@ If you catch yourself thinking:
 | "Multiple fixes at once saves time" | Can't isolate what worked. Causes new bugs. |
 | "Reference too long, I'll adapt the pattern" | Partial understanding guarantees bugs. Read it completely. |
 | "I see the problem, let me fix it" | Seeing symptoms ≠ understanding root cause. |
-| "One more fix attempt" (after 2+ failures) | 3+ failures = architectural problem. Question pattern, don't fix again. |
+| "One more fix attempt" (after 2+ failures) | 2+ failures = wrong shared premise or architectural problem. Write the premise down and test it, don't fix again. |
 
 ## Quick Reference
 
@@ -281,3 +286,10 @@ These techniques are part of systematic debugging and available in this director
 - **`root-cause-tracing.md`** - Trace bugs backward through call stack to find original trigger
 - **`defense-in-depth.md`** - Add validation at multiple layers after finding root cause
 - **`condition-based-waiting.md`** - Replace arbitrary timeouts with condition polling
+
+## Local modifications
+
+This copy differs from obra/superpowers at commit `522986d`:
+
+- 2026-12-26: The threshold for questioning the architecture is two failed fixes, not three.
+- 2026-12-26: Phase 4 step 5 requires the premise the failed fixes shared, written as one sentence, with one observation that would differ if it were false.

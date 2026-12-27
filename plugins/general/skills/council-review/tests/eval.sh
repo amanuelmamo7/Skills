@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Structural eval for council-review.
+# Wording check for council-review. Not a behavioral eval: it only searches SKILL.md.
 #
 # council-review is a compound, prompt-only skill. Its runtime output is
 # non-deterministic (LLM synthesis). This eval locks in the design contract:
@@ -36,7 +36,7 @@ for method in "Inversion" "Decomposition" "Analogy" "Naive questioning" "Depende
 done
 
 # Modes
-for flag in "\`--quick\`" "\`--adversarial\`" "\`--adaptive\`" "\`--confidence\`" "\`--measure-diversity\`"; do
+for flag in "\`--quick\`" "\`--adaptive\`" "\`--confidence\`" "\`--measure-diversity\`"; do
   if have "$flag" SKILL.md; then pass "Mode flag documented: $flag"; else fail "Mode flag missing: $flag"; fi
 done
 

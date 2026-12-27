@@ -23,7 +23,7 @@ license_source: "https://github.com/davidondrej/skills/blob/main/LICENSE"
 
 Scheduling requires a direct user request; a guide or task-list entry is not permission to create background work. Preserve timezone, cadence, notification preferences and stop conditions; update an existing matching job instead of duplicating it. External messages and posting require explicit authorization.
 
-First inspect the actual host: prefer its supported scheduler/heartbeat when available (including Codex automations); otherwise use an explicitly authorized external clock. Host capabilities are not determined solely by the runtime name.
+First inspect the actual host: prefer its supported scheduler/heartbeat when available (including Codex automations), but only if it keeps running after the session ends (a session-scoped scheduler is not for production jobs); otherwise use an explicitly authorized external clock. Host capabilities are not determined solely by the runtime name.
 
 Traditional five-field cron has one-minute granularity; other schedulers differ. Prefer event-driven checks and an appropriate cadence. Avoid tight LLM timers and indefinite loops.
 
@@ -78,6 +78,18 @@ Hermes-unique: **zero-token mode** (run a script, deliver stdout verbatim — us
 
 One fast recurring tick gates many slower per-task checks: the tick reads a task list + per-task `last_run` timestamps and only acts on tasks that are due. In Hermes use a recurring job (zero-token mode when nothing's due); in Camp A use a while-sleep loop. Define active-hours, and stay silent when nothing is due — no empty noise.
 
+## Re-runs, failures and limits
+
+Settle these before installing the schedule:
+
+1. **What happens if it runs twice?** Each step reads the state that exists and continues from there, instead of assuming a clean start. Leftovers (locks, partial files, `last_run` marks) carry a run ID or timestamp so the next run can tell they are stale.
+2. **Which kind of failure was it?** The wrapper records one of three:
+   - *Could not start:* missing credential, approval or tool. Report it; do not retry.
+   - *Ran and failed:* the run finished without the expected result. Report it with its output; do not retry.
+   - *Temporary:* timeout, rate limit or network. Retry.
+3. **Retry at most twice,** then hand to a person with the failure kind and the log location.
+4. **Hard limits on every unattended run:** maximum turns, tool calls and wall-clock time, enforced by the host or the wrapper. If the host cannot enforce one of them, say which when reporting the setup.
+
 ## Verify it fires (before reporting success)
 
 1. Camp A: log file grows after one interval, or run the wrapped command once by hand → clean JSON, exit 0.
@@ -89,3 +101,10 @@ One fast recurring tick gates many slower per-task checks: the tick reads a task
 
 - Adapted from `davidondrej/skills`; verify local paths, tools, credentials, and agent features before acting.
 - For commands, remote access, scheduling, browser automation, or file-changing workflows, get explicit user approval and confirm the target environment first.
+
+## Local modifications
+
+This copy differs from sickn33/agentic-awesome-skills at commit `444f05e`:
+
+- 2026-12-26: Added "Re-runs, failures and limits": the runs-twice test, three failure kinds, at most two retries, and hard limits on turns, tool calls and time.
+- 2026-12-26: The host's scheduler is preferred only if it keeps running after the session ends.

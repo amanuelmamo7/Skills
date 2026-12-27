@@ -1377,7 +1377,7 @@
       ],
       "description": "Review GitHub Actions workflows for attacks an outsider could run, with traced exploit paths (Sentry)",
       "review_date": "2026-12-10",
-      "risk": "third-party (Sentry), markdown only; RUNS COMMANDS: read-only grep/ls over workflow files; declares Bash and Task"
+      "risk": "third-party (Sentry), markdown only; RUNS COMMANDS: read-only grep/ls over workflow files; tool pre-approval line removed locally"
     },
     {
       "id": "src-obra-superpowers",
@@ -1410,7 +1410,7 @@
       "buckets": [
         "dev-operations"
       ],
-      "description": "Find the root cause before proposing any fix; question the design after three failed fixes",
+      "description": "Find the root cause before proposing any fix; question the design after two failed fixes",
       "review_date": "2026-12-12",
       "risk": "third-party, RUNS SCRIPTS: bundles find-polluter.sh, which runs npm test once per test file"
     },
