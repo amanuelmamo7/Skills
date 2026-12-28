@@ -27,8 +27,11 @@ much as the model.
 unknown). **Minimum-size rule (provisional, calibrate):** hand off only work expected
 to need more than ~10 tool calls or to produce a long or multi-file deliverable.
 
-**In-session ceiling (provisional).** The size rule cuts both ways. On a Fable
-parent, in-session execution is capped at ~10 tool calls per task. Count the calls
+**In-session ceiling (provisional).** On a Fable parent, in-session execution is
+capped at ~20 tool calls per task (raised from ~10 on 2026-12-28 by the owner: the
+lower cap stopped ordinary tasks part-way). Work between ~10 and ~20 calls may stay
+in-session or be handed off; the minimum-size rule above decides when handing off
+is worth it. Count the calls
 that do the task's work: reading, searching, running, writing. Image and screenshot
 reads count double. Loading a skill is not counted. State the budget in the triage
 line. At the cap, STOP: hand the remainder off, or get the user's explicit go-ahead
