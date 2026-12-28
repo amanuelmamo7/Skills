@@ -41,7 +41,7 @@ skill's routing, never-delegate list, confidentiality gate, or minimum-size rule
 says to, and say which. Tool-permission and approval rules are unchanged.
 
 If this conversation's model or effort is plainly wrong for the task, say so in one
-line before starting. On a Fable conversation, stop at about ten tool calls of
+line before starting. On a Fable conversation, stop at about twenty tool calls of
 in-session execution and hand the rest off or ask me. Re-triage whenever the plan or
 scope changes.
 
